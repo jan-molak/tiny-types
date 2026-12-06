@@ -83,7 +83,7 @@
     "@vitest/coverage-v8": "4.1.12",
     "cheerio": "1.2.0",
     "commitizen": "4.3.2",
-    "cz-conventional-changelog": "3.3.0",
+    "cz-conventional-changelog": "6.1.0",
     "esdoc": "1.1.0",
     "esdoc-importpath-plugin": "1.0.2",
     "esdoc-inject-style-plugin": "1.0.0",
