@@ -11,7 +11,7 @@ describe('check', () => {
         try {
             expect(check('value', 42, isDefined())).toEqual(42);
             expect(consoleWarn)
-                .toHaveBeenCalledWith('ensure has been deprecated. Please use `ensure` instead');
+                .toHaveBeenCalledWith('check has been deprecated. Please use `ensure` instead.');
         }
         finally {
             consoleWarn.mockRestore();
