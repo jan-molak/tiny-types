@@ -106,7 +106,6 @@ jobs:
   site:
     needs: [ verify, build, doc ]
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/master'
     permissions:
       contents: write
 
@@ -119,7 +118,7 @@ jobs:
 
       - name: Publish website
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/master'
         with:
           branch: gh-pages
           folder: docs
