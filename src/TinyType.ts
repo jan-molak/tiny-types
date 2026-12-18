@@ -14,7 +14,7 @@ const TINY_TYPE_BRAND = Symbol.for('tiny-types/TinyType');
  * This is needed because TinyType has a protected constructor, but we still need
  * to be able to use it with instanceof checks.
  */
-// eslint-disable-next-line @typescript-eslint/ban-types
+// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 type TinyTypeConstructor<T extends TinyType = TinyType> = Function & { prototype: T };
 
 /**

@@ -22,9 +22,9 @@ describe('predicates', () => {
         });
 
         it.each([
-            function () {},                     // eslint-disable-line @typescript-eslint/no-empty-function
-            () => {},                           // eslint-disable-line @typescript-eslint/no-empty-function
-            async function asyncFunction() {},  // eslint-disable-line @typescript-eslint/no-empty-function
+            function () {},
+            () => {},
+            async function asyncFunction() {},
             Array,
             Date,
             Object,

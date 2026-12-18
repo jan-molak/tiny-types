@@ -54,7 +54,6 @@ describe('predicates', () => {
 
             it('returns false for non-TinyType values', () => {
                 expect(isTinyType(null)).toBe(false);
-                // eslint-disable-next-line unicorn/no-useless-undefined
                 expect(isTinyType(undefined)).toBe(false);
                 expect(isTinyType({})).toBe(false);
                 expect(isTinyType(42)).toBe(false);

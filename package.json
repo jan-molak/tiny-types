@@ -34,7 +34,7 @@
   },
   "scripts": {
     "clean": "rimraf docs lib esm reports",
-    "lint": "eslint --ext ts --config .eslintrc.yml .",
+    "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
     "test": "node --import tsx node_modules/vitest/vitest.mjs run",
     "test:coverage": "node --import tsx node_modules/vitest/vitest.mjs run --coverage",
@@ -77,9 +77,9 @@
     "node": "^22 || ^24 || ^26"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.1.0",
     "@types/node": "22.20.8",
-    "@typescript-eslint/eslint-plugin": "8.76.0",
-    "@typescript-eslint/parser": "8.76.0",
     "@vitest/coverage-v8": "5.1.2",
     "cheerio": "1.2.0",
     "commitizen": "6.1.0",
@@ -97,6 +97,7 @@
     "semantic-release": "26.0.2",
     "tsx": "^4.19.2",
     "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
   },
   "config": {

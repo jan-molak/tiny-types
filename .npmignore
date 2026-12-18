@@ -15,6 +15,6 @@ reports
 .github
 .qlty
 .esdoc.json
-.eslintrc.yml
+eslint.config.mjs
 .mocharc.yml
 tsconfig*.json

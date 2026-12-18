@@ -19,7 +19,7 @@ export function equal(v1: any, v2: any): boolean {  // eslint-disable-line @type
     return false;
 }
 
-const areObjects     = (_: any) => new Object(_) === _;
+const areObjects     = (_: any) => new Object(_) === _;    // eslint-disable-line no-constant-binary-expression -- new Object(o) returns o when o is an object
 const areDates       = (_: any) => _ instanceof Date;
 const arePrimitives  = (_: any) => ! areObjects(_); // arrays are objects
 

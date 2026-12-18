@@ -26,5 +26,5 @@ export function stringify(v: unknown): string {
 }
 
 function isObject(value: any): value is object {
-    return new Object(value) === value;
+    return new Object(value) === value;   // eslint-disable-line no-constant-binary-expression -- new Object(o) returns o when o is an object
 }
