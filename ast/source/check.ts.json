@@ -1,28 +1,28 @@
 {
   "type": "File",
   "start": 0,
-  "end": 248,
+  "end": 348,
   "loc": {
     "start": {
       "line": 1,
       "column": 0
     },
     "end": {
-      "line": 8,
+      "line": 10,
       "column": 0
     }
   },
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 248,
+    "end": 348,
     "loc": {
       "start": {
         "line": 1,
         "column": 0
       },
       "end": {
-        "line": 8,
+        "line": 10,
         "column": 0
       }
     },
@@ -31,7 +31,7 @@
       {
         "type": "ImportDeclaration",
         "start": 0,
-        "end": 34,
+        "end": 37,
         "loc": {
           "start": {
             "line": 1,
@@ -39,7 +39,7 @@
           },
           "end": {
             "line": 1,
-            "column": 34
+            "column": 37
           }
         },
         "specifiers": [
@@ -96,7 +96,7 @@
         "source": {
           "type": "StringLiteral",
           "start": 23,
-          "end": 33,
+          "end": 36,
           "loc": {
             "start": {
               "line": 1,
@@ -104,20 +104,20 @@
             },
             "end": {
               "line": 1,
-              "column": 33
+              "column": 36
             }
           },
           "extra": {
-            "rawValue": "./ensure",
-            "raw": "'./ensure'"
+            "rawValue": "./ensure.js",
+            "raw": "'./ensure.js'"
           },
-          "value": "./ensure"
+          "value": "./ensure.js"
         }
       },
       {
         "type": "ImportDeclaration",
-        "start": 35,
-        "end": 74,
+        "start": 38,
+        "end": 86,
         "loc": {
           "start": {
             "line": 2,
@@ -125,14 +125,14 @@
           },
           "end": {
             "line": 2,
-            "column": 39
+            "column": 48
           }
         },
         "specifiers": [
           {
             "type": "ImportSpecifier",
-            "start": 44,
-            "end": 54,
+            "start": 47,
+            "end": 57,
             "loc": {
               "start": {
                 "line": 2,
@@ -145,8 +145,8 @@
             },
             "imported": {
               "type": "Identifier",
-              "start": 44,
-              "end": 54,
+              "start": 47,
+              "end": 57,
               "loc": {
                 "start": {
                   "line": 2,
@@ -162,8 +162,8 @@
             },
             "local": {
               "type": "Identifier",
-              "start": 44,
-              "end": 54,
+              "start": 47,
+              "end": 57,
               "loc": {
                 "start": {
                   "line": 2,
@@ -181,8 +181,8 @@
         ],
         "source": {
           "type": "StringLiteral",
-          "start": 62,
-          "end": 73,
+          "start": 65,
+          "end": 85,
           "loc": {
             "start": {
               "line": 2,
@@ -190,21 +190,21 @@
             },
             "end": {
               "line": 2,
-              "column": 38
+              "column": 47
             }
           },
           "extra": {
-            "rawValue": "./objects",
-            "raw": "'./objects'"
+            "rawValue": "./objects/index.js",
+            "raw": "'./objects/index.js'"
           },
-          "value": "./objects"
+          "value": "./objects/index.js"
         },
         "trailingComments": [
           {
             "type": "CommentBlock",
             "value": "*\n * @desc This function has been deprecated. Please use {@link ensure} instead\n * @deprecated\n ",
-            "start": 75,
-            "end": 175,
+            "start": 87,
+            "end": 187,
             "loc": {
               "start": {
                 "line": 3,
@@ -220,53 +220,53 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 176,
-        "end": 247,
+        "start": 188,
+        "end": 347,
         "loc": {
           "start": {
             "line": 7,
             "column": 0
           },
           "end": {
-            "line": 7,
-            "column": 71
+            "line": 9,
+            "column": 3
           }
         },
         "specifiers": [],
         "source": null,
         "declaration": {
           "type": "VariableDeclaration",
-          "start": 183,
-          "end": 247,
+          "start": 195,
+          "end": 347,
           "loc": {
             "start": {
               "line": 7,
               "column": 7
             },
             "end": {
-              "line": 7,
-              "column": 71
+              "line": 9,
+              "column": 3
             }
           },
           "declarations": [
             {
               "type": "VariableDeclarator",
-              "start": 189,
-              "end": 246,
+              "start": 201,
+              "end": 346,
               "loc": {
                 "start": {
                   "line": 7,
                   "column": 13
                 },
                 "end": {
-                  "line": 7,
-                  "column": 70
+                  "line": 9,
+                  "column": 2
                 }
               },
               "id": {
                 "type": "Identifier",
-                "start": 189,
-                "end": 194,
+                "start": 201,
+                "end": 206,
                 "loc": {
                   "start": {
                     "line": 7,
@@ -283,22 +283,22 @@
               },
               "init": {
                 "type": "CallExpression",
-                "start": 197,
-                "end": 246,
+                "start": 209,
+                "end": 346,
                 "loc": {
                   "start": {
                     "line": 7,
                     "column": 21
                   },
                   "end": {
-                    "line": 7,
-                    "column": 70
+                    "line": 9,
+                    "column": 2
                   }
                 },
                 "callee": {
                   "type": "CallExpression",
-                  "start": 197,
-                  "end": 238,
+                  "start": 209,
+                  "end": 251,
                   "loc": {
                     "start": {
                       "line": 7,
@@ -306,13 +306,13 @@
                     },
                     "end": {
                       "line": 7,
-                      "column": 62
+                      "column": 63
                     }
                   },
                   "callee": {
                     "type": "Identifier",
-                    "start": 197,
-                    "end": 207,
+                    "start": 209,
+                    "end": 219,
                     "loc": {
                       "start": {
                         "line": 7,
@@ -329,8 +329,8 @@
                   "arguments": [
                     {
                       "type": "StringLiteral",
-                      "start": 208,
-                      "end": 237,
+                      "start": 220,
+                      "end": 250,
                       "loc": {
                         "start": {
                           "line": 7,
@@ -338,34 +338,253 @@
                         },
                         "end": {
                           "line": 7,
-                          "column": 61
+                          "column": 62
                         }
                       },
                       "extra": {
-                        "rawValue": "Please use `ensure` instead",
-                        "raw": "'Please use `ensure` instead'"
+                        "rawValue": "Please use `ensure` instead.",
+                        "raw": "'Please use `ensure` instead.'"
                       },
-                      "value": "Please use `ensure` instead"
+                      "value": "Please use `ensure` instead."
                     }
                   ]
                 },
                 "arguments": [
                   {
-                    "type": "Identifier",
-                    "start": 239,
-                    "end": 245,
+                    "type": "FunctionExpression",
+                    "start": 252,
+                    "end": 345,
                     "loc": {
                       "start": {
                         "line": 7,
-                        "column": 63
+                        "column": 64
                       },
                       "end": {
-                        "line": 7,
-                        "column": 69
-                      },
-                      "identifierName": "ensure"
+                        "line": 9,
+                        "column": 1
+                      }
                     },
-                    "name": "ensure"
+                    "id": {
+                      "type": "Identifier",
+                      "start": 261,
+                      "end": 266,
+                      "loc": {
+                        "start": {
+                          "line": 7,
+                          "column": 73
+                        },
+                        "end": {
+                          "line": 7,
+                          "column": 78
+                        },
+                        "identifierName": "check"
+                      },
+                      "name": "check"
+                    },
+                    "generator": false,
+                    "expression": false,
+                    "async": false,
+                    "params": [
+                      {
+                        "type": "Identifier",
+                        "start": 267,
+                        "end": 271,
+                        "loc": {
+                          "start": {
+                            "line": 7,
+                            "column": 79
+                          },
+                          "end": {
+                            "line": 7,
+                            "column": 83
+                          },
+                          "identifierName": "name"
+                        },
+                        "name": "name"
+                      },
+                      {
+                        "type": "Identifier",
+                        "start": 273,
+                        "end": 278,
+                        "loc": {
+                          "start": {
+                            "line": 7,
+                            "column": 85
+                          },
+                          "end": {
+                            "line": 7,
+                            "column": 90
+                          },
+                          "identifierName": "value"
+                        },
+                        "name": "value"
+                      },
+                      {
+                        "type": "RestElement",
+                        "start": 280,
+                        "end": 293,
+                        "loc": {
+                          "start": {
+                            "line": 7,
+                            "column": 92
+                          },
+                          "end": {
+                            "line": 7,
+                            "column": 105
+                          }
+                        },
+                        "argument": {
+                          "type": "Identifier",
+                          "start": 283,
+                          "end": 293,
+                          "loc": {
+                            "start": {
+                              "line": 7,
+                              "column": 95
+                            },
+                            "end": {
+                              "line": 7,
+                              "column": 105
+                            },
+                            "identifierName": "predicates"
+                          },
+                          "name": "predicates"
+                        }
+                      }
+                    ],
+                    "body": {
+                      "type": "BlockStatement",
+                      "start": 295,
+                      "end": 345,
+                      "loc": {
+                        "start": {
+                          "line": 7,
+                          "column": 107
+                        },
+                        "end": {
+                          "line": 9,
+                          "column": 1
+                        }
+                      },
+                      "body": [
+                        {
+                          "type": "ReturnStatement",
+                          "start": 301,
+                          "end": 343,
+                          "loc": {
+                            "start": {
+                              "line": 8,
+                              "column": 4
+                            },
+                            "end": {
+                              "line": 8,
+                              "column": 46
+                            }
+                          },
+                          "argument": {
+                            "type": "CallExpression",
+                            "start": 308,
+                            "end": 342,
+                            "loc": {
+                              "start": {
+                                "line": 8,
+                                "column": 11
+                              },
+                              "end": {
+                                "line": 8,
+                                "column": 45
+                              }
+                            },
+                            "callee": {
+                              "type": "Identifier",
+                              "start": 308,
+                              "end": 314,
+                              "loc": {
+                                "start": {
+                                  "line": 8,
+                                  "column": 11
+                                },
+                                "end": {
+                                  "line": 8,
+                                  "column": 17
+                                },
+                                "identifierName": "ensure"
+                              },
+                              "name": "ensure"
+                            },
+                            "arguments": [
+                              {
+                                "type": "Identifier",
+                                "start": 315,
+                                "end": 319,
+                                "loc": {
+                                  "start": {
+                                    "line": 8,
+                                    "column": 18
+                                  },
+                                  "end": {
+                                    "line": 8,
+                                    "column": 22
+                                  },
+                                  "identifierName": "name"
+                                },
+                                "name": "name"
+                              },
+                              {
+                                "type": "Identifier",
+                                "start": 321,
+                                "end": 326,
+                                "loc": {
+                                  "start": {
+                                    "line": 8,
+                                    "column": 24
+                                  },
+                                  "end": {
+                                    "line": 8,
+                                    "column": 29
+                                  },
+                                  "identifierName": "value"
+                                },
+                                "name": "value"
+                              },
+                              {
+                                "type": "SpreadElement",
+                                "start": 328,
+                                "end": 341,
+                                "loc": {
+                                  "start": {
+                                    "line": 8,
+                                    "column": 31
+                                  },
+                                  "end": {
+                                    "line": 8,
+                                    "column": 44
+                                  }
+                                },
+                                "argument": {
+                                  "type": "Identifier",
+                                  "start": 331,
+                                  "end": 341,
+                                  "loc": {
+                                    "start": {
+                                      "line": 8,
+                                      "column": 34
+                                    },
+                                    "end": {
+                                      "line": 8,
+                                      "column": 44
+                                    },
+                                    "identifierName": "predicates"
+                                  },
+                                  "name": "predicates"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "directives": []
+                    }
                   }
                 ]
               },
@@ -377,8 +596,8 @@
             {
               "type": "CommentBlock",
               "value": "*\n * @desc This function has been deprecated. Please use {@link ensure} instead\n * @deprecated\n ",
-              "start": 75,
-              "end": 175,
+              "start": 87,
+              "end": 187,
               "loc": {
                 "start": {
                   "line": 3,
@@ -397,8 +616,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc This function has been deprecated. Please use {@link ensure} instead\n * @deprecated\n ",
-            "start": 75,
-            "end": 175,
+            "start": 87,
+            "end": 187,
             "loc": {
               "start": {
                 "line": 3,
@@ -419,8 +638,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc This function has been deprecated. Please use {@link ensure} instead\n * @deprecated\n ",
-      "start": 75,
-      "end": 175,
+      "start": 87,
+      "end": 187,
       "loc": {
         "start": {
           "line": 3,
@@ -577,9 +796,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./ensure",
+      "value": "./ensure.js",
       "start": 23,
-      "end": 33,
+      "end": 36,
       "loc": {
         "start": {
           "line": 1,
@@ -587,7 +806,7 @@
         },
         "end": {
           "line": 1,
-          "column": 33
+          "column": 36
         }
       }
     },
@@ -604,16 +823,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 33,
-      "end": 34,
+      "start": 36,
+      "end": 37,
       "loc": {
         "start": {
           "line": 1,
-          "column": 33
+          "column": 36
         },
         "end": {
           "line": 1,
-          "column": 34
+          "column": 37
         }
       }
     },
@@ -632,8 +851,8 @@
         "updateContext": null
       },
       "value": "import",
-      "start": 35,
-      "end": 41,
+      "start": 38,
+      "end": 44,
       "loc": {
         "start": {
           "line": 2,
@@ -657,8 +876,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 42,
-      "end": 43,
+      "start": 45,
+      "end": 46,
       "loc": {
         "start": {
           "line": 2,
@@ -683,8 +902,8 @@
         "binop": null
       },
       "value": "deprecated",
-      "start": 44,
-      "end": 54,
+      "start": 47,
+      "end": 57,
       "loc": {
         "start": {
           "line": 2,
@@ -708,8 +927,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 55,
-      "end": 56,
+      "start": 58,
+      "end": 59,
       "loc": {
         "start": {
           "line": 2,
@@ -734,8 +953,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 57,
-      "end": 61,
+      "start": 60,
+      "end": 64,
       "loc": {
         "start": {
           "line": 2,
@@ -760,9 +979,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./objects",
-      "start": 62,
-      "end": 73,
+      "value": "./objects/index.js",
+      "start": 65,
+      "end": 85,
       "loc": {
         "start": {
           "line": 2,
@@ -770,7 +989,7 @@
         },
         "end": {
           "line": 2,
-          "column": 38
+          "column": 47
         }
       }
     },
@@ -787,24 +1006,24 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 73,
-      "end": 74,
+      "start": 85,
+      "end": 86,
       "loc": {
         "start": {
           "line": 2,
-          "column": 38
+          "column": 47
         },
         "end": {
           "line": 2,
-          "column": 39
+          "column": 48
         }
       }
     },
     {
       "type": "CommentBlock",
       "value": "*\n * @desc This function has been deprecated. Please use {@link ensure} instead\n * @deprecated\n ",
-      "start": 75,
-      "end": 175,
+      "start": 87,
+      "end": 187,
       "loc": {
         "start": {
           "line": 3,
@@ -831,8 +1050,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 176,
-      "end": 182,
+      "start": 188,
+      "end": 194,
       "loc": {
         "start": {
           "line": 7,
@@ -859,8 +1078,8 @@
         "updateContext": null
       },
       "value": "const",
-      "start": 183,
-      "end": 188,
+      "start": 195,
+      "end": 200,
       "loc": {
         "start": {
           "line": 7,
@@ -885,8 +1104,8 @@
         "binop": null
       },
       "value": "check",
-      "start": 189,
-      "end": 194,
+      "start": 201,
+      "end": 206,
       "loc": {
         "start": {
           "line": 7,
@@ -912,8 +1131,8 @@
         "updateContext": null
       },
       "value": "=",
-      "start": 195,
-      "end": 196,
+      "start": 207,
+      "end": 208,
       "loc": {
         "start": {
           "line": 7,
@@ -938,8 +1157,8 @@
         "binop": null
       },
       "value": "deprecated",
-      "start": 197,
-      "end": 207,
+      "start": 209,
+      "end": 219,
       "loc": {
         "start": {
           "line": 7,
@@ -963,8 +1182,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 207,
-      "end": 208,
+      "start": 219,
+      "end": 220,
       "loc": {
         "start": {
           "line": 7,
@@ -989,9 +1208,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "Please use `ensure` instead",
-      "start": 208,
-      "end": 237,
+      "value": "Please use `ensure` instead.",
+      "start": 220,
+      "end": 250,
       "loc": {
         "start": {
           "line": 7,
@@ -999,7 +1218,7 @@
         },
         "end": {
           "line": 7,
-          "column": 61
+          "column": 62
         }
       }
     },
@@ -1015,16 +1234,16 @@
         "postfix": false,
         "binop": null
       },
-      "start": 237,
-      "end": 238,
+      "start": 250,
+      "end": 251,
       "loc": {
         "start": {
           "line": 7,
-          "column": 61
+          "column": 62
         },
         "end": {
           "line": 7,
-          "column": 62
+          "column": 63
         }
       }
     },
@@ -1040,16 +1259,328 @@
         "postfix": false,
         "binop": null
       },
-      "start": 238,
-      "end": 239,
+      "start": 251,
+      "end": 252,
       "loc": {
         "start": {
           "line": 7,
-          "column": 62
+          "column": 63
         },
         "end": {
           "line": 7,
-          "column": 63
+          "column": 64
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "function",
+        "keyword": "function",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "function",
+      "start": 252,
+      "end": 260,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 64
+        },
+        "end": {
+          "line": 7,
+          "column": 72
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "check",
+      "start": 261,
+      "end": 266,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 73
+        },
+        "end": {
+          "line": 7,
+          "column": 78
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "(",
+        "beforeExpr": true,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 266,
+      "end": 267,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 78
+        },
+        "end": {
+          "line": 7,
+          "column": 79
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "name",
+      "start": 267,
+      "end": 271,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 79
+        },
+        "end": {
+          "line": 7,
+          "column": 83
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ",",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 271,
+      "end": 272,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 83
+        },
+        "end": {
+          "line": 7,
+          "column": 84
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "value",
+      "start": 273,
+      "end": 278,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 85
+        },
+        "end": {
+          "line": 7,
+          "column": 90
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ",",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 278,
+      "end": 279,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 90
+        },
+        "end": {
+          "line": 7,
+          "column": 91
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "...",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 280,
+      "end": 283,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 92
+        },
+        "end": {
+          "line": 7,
+          "column": 95
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "predicates",
+      "start": 283,
+      "end": 293,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 95
+        },
+        "end": {
+          "line": 7,
+          "column": 105
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ")",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 293,
+      "end": 294,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 105
+        },
+        "end": {
+          "line": 7,
+          "column": 106
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "{",
+        "beforeExpr": true,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 295,
+      "end": 296,
+      "loc": {
+        "start": {
+          "line": 7,
+          "column": 107
+        },
+        "end": {
+          "line": 7,
+          "column": 108
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "return",
+        "keyword": "return",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "value": "return",
+      "start": 301,
+      "end": 307,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 4
+        },
+        "end": {
+          "line": 8,
+          "column": 10
         }
       }
     },
@@ -1066,16 +1597,197 @@
         "binop": null
       },
       "value": "ensure",
-      "start": 239,
-      "end": 245,
+      "start": 308,
+      "end": 314,
       "loc": {
         "start": {
-          "line": 7,
-          "column": 63
+          "line": 8,
+          "column": 11
         },
         "end": {
-          "line": 7,
-          "column": 69
+          "line": 8,
+          "column": 17
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "(",
+        "beforeExpr": true,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 314,
+      "end": 315,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 17
+        },
+        "end": {
+          "line": 8,
+          "column": 18
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "name",
+      "start": 315,
+      "end": 319,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 18
+        },
+        "end": {
+          "line": 8,
+          "column": 22
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ",",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 319,
+      "end": 320,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 22
+        },
+        "end": {
+          "line": 8,
+          "column": 23
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "value",
+      "start": 321,
+      "end": 326,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 24
+        },
+        "end": {
+          "line": 8,
+          "column": 29
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ",",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 326,
+      "end": 327,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 29
+        },
+        "end": {
+          "line": 8,
+          "column": 30
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "...",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 328,
+      "end": 331,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 31
+        },
+        "end": {
+          "line": 8,
+          "column": 34
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "predicates",
+      "start": 331,
+      "end": 341,
+      "loc": {
+        "start": {
+          "line": 8,
+          "column": 34
+        },
+        "end": {
+          "line": 8,
+          "column": 44
         }
       }
     },
@@ -1091,16 +1803,16 @@
         "postfix": false,
         "binop": null
       },
-      "start": 245,
-      "end": 246,
+      "start": 341,
+      "end": 342,
       "loc": {
         "start": {
-          "line": 7,
-          "column": 69
+          "line": 8,
+          "column": 44
         },
         "end": {
-          "line": 7,
-          "column": 70
+          "line": 8,
+          "column": 45
         }
       }
     },
@@ -1117,16 +1829,92 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 246,
-      "end": 247,
+      "start": 342,
+      "end": 343,
       "loc": {
         "start": {
-          "line": 7,
-          "column": 70
+          "line": 8,
+          "column": 45
         },
         "end": {
-          "line": 7,
-          "column": 71
+          "line": 8,
+          "column": 46
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "}",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 344,
+      "end": 345,
+      "loc": {
+        "start": {
+          "line": 9,
+          "column": 0
+        },
+        "end": {
+          "line": 9,
+          "column": 1
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ")",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "start": 345,
+      "end": 346,
+      "loc": {
+        "start": {
+          "line": 9,
+          "column": 1
+        },
+        "end": {
+          "line": 9,
+          "column": 2
+        }
+      }
+    },
+    {
+      "type": {
+        "label": ";",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "start": 346,
+      "end": 347,
+      "loc": {
+        "start": {
+          "line": 9,
+          "column": 2
+        },
+        "end": {
+          "line": 9,
+          "column": 3
         }
       }
     },
@@ -1143,15 +1931,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 248,
-      "end": 248,
+      "start": 348,
+      "end": 348,
       "loc": {
         "start": {
-          "line": 8,
+          "line": 10,
           "column": 0
         },
         "end": {
-          "line": 8,
+          "line": 10,
           "column": 0
         }
       }

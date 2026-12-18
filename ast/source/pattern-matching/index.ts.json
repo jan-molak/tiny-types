@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 135,
+  "end": 147,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 135,
+    "end": 147,
     "loc": {
       "start": {
         "line": 1,
@@ -31,7 +31,7 @@
       {
         "type": "ExportAllDeclaration",
         "start": 0,
-        "end": 34,
+        "end": 37,
         "loc": {
           "start": {
             "line": 1,
@@ -39,13 +39,13 @@
           },
           "end": {
             "line": 1,
-            "column": 34
+            "column": 37
           }
         },
         "source": {
           "type": "StringLiteral",
           "start": 14,
-          "end": 33,
+          "end": 36,
           "loc": {
             "start": {
               "line": 1,
@@ -53,20 +53,20 @@
             },
             "end": {
               "line": 1,
-              "column": 33
+              "column": 36
             }
           },
           "extra": {
-            "rawValue": "./IdentityMatcher",
-            "raw": "'./IdentityMatcher'"
+            "rawValue": "./IdentityMatcher.js",
+            "raw": "'./IdentityMatcher.js'"
           },
-          "value": "./IdentityMatcher"
+          "value": "./IdentityMatcher.js"
         }
       },
       {
         "type": "ExportAllDeclaration",
-        "start": 35,
-        "end": 67,
+        "start": 38,
+        "end": 73,
         "loc": {
           "start": {
             "line": 2,
@@ -74,13 +74,13 @@
           },
           "end": {
             "line": 2,
-            "column": 32
+            "column": 35
           }
         },
         "source": {
           "type": "StringLiteral",
-          "start": 49,
-          "end": 66,
+          "start": 52,
+          "end": 72,
           "loc": {
             "start": {
               "line": 2,
@@ -88,20 +88,20 @@
             },
             "end": {
               "line": 2,
-              "column": 31
+              "column": 34
             }
           },
           "extra": {
-            "rawValue": "./ObjectMatcher",
-            "raw": "'./ObjectMatcher'"
+            "rawValue": "./ObjectMatcher.js",
+            "raw": "'./ObjectMatcher.js'"
           },
-          "value": "./ObjectMatcher"
+          "value": "./ObjectMatcher.js"
         }
       },
       {
         "type": "ExportAllDeclaration",
-        "start": 68,
-        "end": 101,
+        "start": 74,
+        "end": 110,
         "loc": {
           "start": {
             "line": 3,
@@ -109,13 +109,13 @@
           },
           "end": {
             "line": 3,
-            "column": 33
+            "column": 36
           }
         },
         "source": {
           "type": "StringLiteral",
-          "start": 82,
-          "end": 100,
+          "start": 88,
+          "end": 109,
           "loc": {
             "start": {
               "line": 3,
@@ -123,20 +123,20 @@
             },
             "end": {
               "line": 3,
-              "column": 32
+              "column": 35
             }
           },
           "extra": {
-            "rawValue": "./PatternMatcher",
-            "raw": "'./PatternMatcher'"
+            "rawValue": "./PatternMatcher.js",
+            "raw": "'./PatternMatcher.js'"
           },
-          "value": "./PatternMatcher"
+          "value": "./PatternMatcher.js"
         }
       },
       {
         "type": "ExportAllDeclaration",
-        "start": 102,
-        "end": 134,
+        "start": 111,
+        "end": 146,
         "loc": {
           "start": {
             "line": 4,
@@ -144,13 +144,13 @@
           },
           "end": {
             "line": 4,
-            "column": 32
+            "column": 35
           }
         },
         "source": {
           "type": "StringLiteral",
-          "start": 116,
-          "end": 133,
+          "start": 125,
+          "end": 145,
           "loc": {
             "start": {
               "line": 4,
@@ -158,14 +158,14 @@
             },
             "end": {
               "line": 4,
-              "column": 31
+              "column": 34
             }
           },
           "extra": {
-            "rawValue": "./StringMatcher",
-            "raw": "'./StringMatcher'"
+            "rawValue": "./StringMatcher.js",
+            "raw": "'./StringMatcher.js'"
           },
-          "value": "./StringMatcher"
+          "value": "./StringMatcher.js"
         }
       }
     ],
@@ -267,9 +267,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./IdentityMatcher",
+      "value": "./IdentityMatcher.js",
       "start": 14,
-      "end": 33,
+      "end": 36,
       "loc": {
         "start": {
           "line": 1,
@@ -277,7 +277,7 @@
         },
         "end": {
           "line": 1,
-          "column": 33
+          "column": 36
         }
       }
     },
@@ -294,129 +294,129 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 33,
-      "end": 34,
+      "start": 36,
+      "end": 37,
       "loc": {
         "start": {
           "line": 1,
-          "column": 33
+          "column": 36
         },
         "end": {
           "line": 1,
+          "column": 37
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "export",
+        "keyword": "export",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "value": "export",
+      "start": 38,
+      "end": 44,
+      "loc": {
+        "start": {
+          "line": 2,
+          "column": 0
+        },
+        "end": {
+          "line": 2,
+          "column": 6
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "*",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 10,
+        "updateContext": null
+      },
+      "value": "*",
+      "start": 45,
+      "end": 46,
+      "loc": {
+        "start": {
+          "line": 2,
+          "column": 7
+        },
+        "end": {
+          "line": 2,
+          "column": 8
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "name",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null
+      },
+      "value": "from",
+      "start": 47,
+      "end": 51,
+      "loc": {
+        "start": {
+          "line": 2,
+          "column": 9
+        },
+        "end": {
+          "line": 2,
+          "column": 13
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "string",
+        "beforeExpr": false,
+        "startsExpr": true,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "value": "./ObjectMatcher.js",
+      "start": 52,
+      "end": 72,
+      "loc": {
+        "start": {
+          "line": 2,
+          "column": 14
+        },
+        "end": {
+          "line": 2,
           "column": 34
         }
       }
     },
     {
       "type": {
-        "label": "export",
-        "keyword": "export",
-        "beforeExpr": false,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null,
-        "updateContext": null
-      },
-      "value": "export",
-      "start": 35,
-      "end": 41,
-      "loc": {
-        "start": {
-          "line": 2,
-          "column": 0
-        },
-        "end": {
-          "line": 2,
-          "column": 6
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "*",
-        "beforeExpr": true,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": 10,
-        "updateContext": null
-      },
-      "value": "*",
-      "start": 42,
-      "end": 43,
-      "loc": {
-        "start": {
-          "line": 2,
-          "column": 7
-        },
-        "end": {
-          "line": 2,
-          "column": 8
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "name",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null
-      },
-      "value": "from",
-      "start": 44,
-      "end": 48,
-      "loc": {
-        "start": {
-          "line": 2,
-          "column": 9
-        },
-        "end": {
-          "line": 2,
-          "column": 13
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "string",
-        "beforeExpr": false,
-        "startsExpr": true,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null,
-        "updateContext": null
-      },
-      "value": "./ObjectMatcher",
-      "start": 49,
-      "end": 66,
-      "loc": {
-        "start": {
-          "line": 2,
-          "column": 14
-        },
-        "end": {
-          "line": 2,
-          "column": 31
-        }
-      }
-    },
-    {
-      "type": {
         "label": ";",
         "beforeExpr": true,
         "startsExpr": false,
@@ -428,16 +428,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 66,
-      "end": 67,
+      "start": 72,
+      "end": 73,
       "loc": {
         "start": {
           "line": 2,
-          "column": 31
+          "column": 34
         },
         "end": {
           "line": 2,
-          "column": 32
+          "column": 35
         }
       }
     },
@@ -456,8 +456,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 68,
-      "end": 74,
+      "start": 74,
+      "end": 80,
       "loc": {
         "start": {
           "line": 3,
@@ -483,8 +483,8 @@
         "updateContext": null
       },
       "value": "*",
-      "start": 75,
-      "end": 76,
+      "start": 81,
+      "end": 82,
       "loc": {
         "start": {
           "line": 3,
@@ -509,8 +509,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 77,
-      "end": 81,
+      "start": 83,
+      "end": 87,
       "loc": {
         "start": {
           "line": 3,
@@ -535,9 +535,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./PatternMatcher",
-      "start": 82,
-      "end": 100,
+      "value": "./PatternMatcher.js",
+      "start": 88,
+      "end": 109,
       "loc": {
         "start": {
           "line": 3,
@@ -545,7 +545,7 @@
         },
         "end": {
           "line": 3,
-          "column": 32
+          "column": 35
         }
       }
     },
@@ -562,65 +562,65 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 100,
-      "end": 101,
-      "loc": {
-        "start": {
-          "line": 3,
-          "column": 32
-        },
-        "end": {
-          "line": 3,
-          "column": 33
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "export",
-        "keyword": "export",
-        "beforeExpr": false,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null,
-        "updateContext": null
-      },
-      "value": "export",
-      "start": 102,
-      "end": 108,
-      "loc": {
-        "start": {
-          "line": 4,
-          "column": 0
-        },
-        "end": {
-          "line": 4,
-          "column": 6
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "*",
-        "beforeExpr": true,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": 10,
-        "updateContext": null
-      },
-      "value": "*",
       "start": 109,
       "end": 110,
       "loc": {
         "start": {
+          "line": 3,
+          "column": 35
+        },
+        "end": {
+          "line": 3,
+          "column": 36
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "export",
+        "keyword": "export",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "value": "export",
+      "start": 111,
+      "end": 117,
+      "loc": {
+        "start": {
+          "line": 4,
+          "column": 0
+        },
+        "end": {
+          "line": 4,
+          "column": 6
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "*",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 10,
+        "updateContext": null
+      },
+      "value": "*",
+      "start": 118,
+      "end": 119,
+      "loc": {
+        "start": {
           "line": 4,
           "column": 7
         },
@@ -643,8 +643,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 111,
-      "end": 115,
+      "start": 120,
+      "end": 124,
       "loc": {
         "start": {
           "line": 4,
@@ -669,9 +669,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./StringMatcher",
-      "start": 116,
-      "end": 133,
+      "value": "./StringMatcher.js",
+      "start": 125,
+      "end": 145,
       "loc": {
         "start": {
           "line": 4,
@@ -679,7 +679,7 @@
         },
         "end": {
           "line": 4,
-          "column": 31
+          "column": 34
         }
       }
     },
@@ -696,16 +696,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 133,
-      "end": 134,
+      "start": 145,
+      "end": 146,
       "loc": {
         "start": {
           "line": 4,
-          "column": 31
+          "column": 34
         },
         "end": {
           "line": 4,
-          "column": 32
+          "column": 35
         }
       }
     },
@@ -722,8 +722,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 135,
-      "end": 135,
+      "start": 147,
+      "end": 147,
       "loc": {
         "start": {
           "line": 5,

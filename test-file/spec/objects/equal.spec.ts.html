@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,24 +74,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/objects/equal.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
-import { given } from &apos;mocha-testdata&apos;;
-
-import { TinyType, TinyTypeOf } from &apos;../../src&apos;;
+import { isTinyType, TinyType, TinyTypeOf } from &apos;../../src&apos;;
 import { equal } from &apos;../../src/objects&apos;;
-import { expect } from &apos;../expect&apos;;
+
+// Symbol used to brand TinyType instances - must match the one in TinyType.ts
+const TINY_TYPE_BRAND = Symbol.for(&apos;tiny-types/TinyType&apos;);
+
+/**
+ * Creates a mock TinyType-like object that simulates an instance
+ * created from a different module format (ESM vs CJS).
+ * The object has the TinyType brand but a different constructor reference.
+ */
+function createCrossModuleInstance&lt;T&gt;(className: string, value: T): object {
+    // Create a class with the specified name to simulate a cross-module class
+    const CrossModuleClass = { [className]: class {
+        value = value;
+    } }[className];
+
+    const instance = new CrossModuleClass();
+    // Brand it as a TinyType
+    (instance as any)[TINY_TYPE_BRAND] = true;
+    return instance;
+}
 
 /** @test {equal} */
 describe(&apos;equal&apos;, () =&gt; {
     describe(&apos;when used with primitives&apos;, () =&gt; {
 
-        given&lt;any&gt;(undefined, null, false, &apos;string&apos;, 42).
-        it(&apos;is reflexive&apos;, (primitive: any) =&gt; {
-            expect(equal(primitive, primitive)).to.be.true;                  // tslint:disable-line:no-unused-expression
+        it.each&lt;any&gt;([
+            undefined,
+            null,
+            false,
+            &apos;string&apos;,
+            42
+        ])(&apos;is reflexive&apos;, (primitive: any) =&gt; {
+            expect(equal(primitive, primitive)).toEqual(true);
         });
 
-        given&lt;{ v1: any, v2: any }&gt;(
+        it.each&lt;{ v1: any, v2: any }&gt;([
             { v1: false,    v2: false             },
             { v1: false,    v2: Boolean(false)    },
             { v1: &apos;string&apos;, v2: &apos;string&apos;          },
@@ -98,32 +122,29 @@ describe(&apos;equal&apos;, () =&gt; {
             { v1: 42,       v2: Number(42)        },
             { v1: 42,       v2: 42              },
             { v1: 42,       v2: Number(42)      },
-        ).
-        it(&apos;is symmetric&apos;, ({ v1, v2 }) =&gt; {
-            expect(equal(v1, v2)).to.be.true;                                // tslint:disable-line:no-unused-expression
-            expect(equal(v1, v2)).to.equal(equal(v2, v1));
+        ])(&apos;is symmetric&apos;, ({ v1, v2 }) =&gt; {
+            expect(equal(v1, v2)).toEqual(true);
+            expect(equal(v1, v2)).toEqual(equal(v2, v1));
         });
 
-        given&lt;{ v1: any, v2: any, v3: any }&gt;(
+        it.each&lt;{ v1: any, v2: any, v3: any }&gt;([
             { v1: false,    v2: false,    v3: false     },
             { v1: &apos;string&apos;, v2: &apos;string&apos;, v3: &apos;string&apos;  },
             { v1: 42,       v2: 42,       v3: 42        },
-        ).
-        it(&apos;is transitive&apos;, ({ v1, v2, v3 }) =&gt; {
-            expect(equal(v1, v2)).to.be.true;                               // tslint:disable-line:no-unused-expression
-            expect(equal(v2, v3)).to.be.true;                               // tslint:disable-line:no-unused-expression
-            expect(equal(v3, v1)).to.be.true;                               // tslint:disable-line:no-unused-expression
+        ])(&apos;is transitive&apos;, ({ v1, v2, v3 }) =&gt; {
+            expect(equal(v1, v2)).toEqual(true);
+            expect(equal(v2, v3)).toEqual(true);
+            expect(equal(v3, v1)).toEqual(true);
         });
 
-        given&lt;{ v1: any, v2: any }&gt;(
+        it.each&lt;{ v1: any, v2: any }&gt;([
             { v1: false,    v2: true       },
             { v1: &apos;apple&apos;,  v2: &apos;orange&apos;   },
             { v1: 42,       v2: 24         },
             { v1: false,    v2: &apos;elephant&apos; },
             { v1: null,     v2: undefined  },
-        ).
-        it(&apos;returns false when subjects are not equal&apos;, ({ v1, v2 }) =&gt; {
-            expect(equal(v1, v2)).to.be.false;                               // tslint:disable-line:no-unused-expression
+        ])(&apos;returns false when subjects are not equal&apos;, ({ v1, v2 }) =&gt; {
+            expect(equal(v1, v2)).toEqual(false);
         });
     });
 
@@ -153,34 +174,35 @@ describe(&apos;equal&apos;, () =&gt; {
             Team    = new People([MsAlice, MrBob]),
             Team2   = new People([MsAlice]);
 
-        given&lt;TinyType&gt;(Alice, MsAlice, Team).
-        it(&apos;is reflexive&apos;, (value: TinyType) =&gt; {
-            expect(equal(value, value)).to.be.true;                          // tslint:disable-line:no-unused-expression
+        it.each&lt;TinyType&gt;([
+            Alice,
+            MsAlice,
+            Team
+        ])(&apos;is reflexive&apos;, (value: TinyType) =&gt; {
+            expect(equal(value, value)).toEqual(true);
         });
 
-        given&lt;{ v1: TinyType, v2: TinyType }&gt;(
+        it.each&lt;{ v1: TinyType, v2: TinyType }&gt;([
             { v1: new Name(&apos;Alice&apos;),    v2: new Name(&apos;Alice&apos;)   },
             { v1: new Age(28),          v2: new Age(28)         },
             { v1: Team,                 v2: Team                },
             { v1: new Person(Alice, new Age(28)), v2: new Person(Alice, new Age(28))  },
-        ).
-        it(&apos;is symmetric&apos;, ({ v1, v2 }) =&gt; {
-            expect(equal(v1, v2)).to.be.true;                                // tslint:disable-line:no-unused-expression
-            expect(equal(v1, v2)).to.equal(equal(v2, v1));
+        ])(&apos;is symmetric&apos;, ({ v1, v2 }) =&gt; {
+            expect(equal(v1, v2)).toEqual(true);
+            expect(equal(v1, v2)).toEqual(equal(v2, v1));
         });
 
-        given&lt;{ v1: TinyType, v2: TinyType, v3: TinyType }&gt;(
+        it.each&lt;{ v1: TinyType, v2: TinyType, v3: TinyType }&gt;([
             { v1: new Name(&apos;Alice&apos;),    v2: new Name(&apos;Alice&apos;),  v3: new Name(&apos;Alice&apos;) },
             { v1: new Age(28),          v2: new Age(28),        v3: new Age(28)       },
             { v1: new Person(Alice, new Age(28)), v2: new Person(Alice, new Age(28)), v3: new Person(Alice, new Age(28)) },
-        ).
-        it(&apos;is transitive&apos;, ({ v1, v2, v3 }) =&gt; {
-            expect(equal(v1, v2)).to.be.true;                                // tslint:disable-line:no-unused-expression
-            expect(equal(v2, v3)).to.be.true;                                // tslint:disable-line:no-unused-expression
-            expect(equal(v3, v1)).to.be.true;                                // tslint:disable-line:no-unused-expression
+        ])(&apos;is transitive&apos;, ({ v1, v2, v3 }) =&gt; {
+            expect(equal(v1, v2)).toEqual(true);
+            expect(equal(v2, v3)).toEqual(true);
+            expect(equal(v3, v1)).toEqual(true);
         });
 
-        given&lt;{ v1: any, v2: any }&gt;(
+        it.each&lt;{ v1: any, v2: any }&gt;([
             { v1: Alice,    v2: null    },
             { v1: Alice,    v2: Bob     },
             { v1: Bob,      v2: &apos;cat&apos;   },
@@ -188,9 +210,8 @@ describe(&apos;equal&apos;, () =&gt; {
             { v1: MsAlice,  v2: MrBob   },
             { v1: MrBob,    v2: Team    },
             { v1: Team,     v2: Team2   },
-        ).
-        it(&apos;returns false when subjects are not equal&apos;, ({ v1, v2 }) =&gt; {
-            expect(equal(v1, v2)).to.be.false;                               // tslint:disable-line:no-unused-expression
+        ])(&apos;returns false when subjects are not equal&apos;, ({ v1, v2 }) =&gt; {
+            expect(equal(v1, v2)).toEqual(false);
         });
 
         it(&apos;compares public and private member fields&apos;, () =&gt; {
@@ -204,8 +225,8 @@ describe(&apos;equal&apos;, () =&gt; {
                 PrivateAlice = new PrivatePerson(new Name(&apos;Alice&apos;), new Age(28)),
                 PrivateRyan  = new PrivatePerson(new Name(&apos;Ryan&apos;), new Age(28));
 
-            expect(PrivateAlice.equals(PrivateAlice)).to.be.true;            // tslint:disable-line:no-unused-expression
-            expect(PrivateAlice.equals(PrivateRyan)).to.be.false;            // tslint:disable-line:no-unused-expression
+            expect(PrivateAlice.equals(PrivateAlice)).toEqual(true);
+            expect(PrivateAlice.equals(PrivateRyan)).toEqual(false);
         });
     });
 
@@ -229,7 +250,7 @@ describe(&apos;equal&apos;, () =&gt; {
                 t1 = new Magician(new FirstName(&apos;Teller&apos;)),
                 t2 = new Magician(new FirstName(&apos;Teller&apos;));
 
-            expect(equal(t1, t2)).to.equal(true);
+            expect(equal(t1, t2)).toEqual(true);
         });
     });
 
@@ -242,22 +263,22 @@ describe(&apos;equal&apos;, () =&gt; {
             differentDate = new Date(&apos;2042-05-01T12:15:30.000Z&apos;);
 
         it(&apos;is reflexive&apos;, () =&gt; {
-            expect(equal(dateInstance1, dateInstance1)).to.be.true;          // tslint:disable-line:no-unused-expression
+            expect(equal(dateInstance1, dateInstance1)).toEqual(true);
         });
 
         it(&apos;is symmetric&apos;, () =&gt; {
-            expect(equal(dateInstance1, dateInstance2)).to.be.true;          // tslint:disable-line:no-unused-expression
-            expect(equal(dateInstance2, dateInstance1)).to.equal(equal(dateInstance1, dateInstance2));
+            expect(equal(dateInstance1, dateInstance2)).toEqual(true);
+            expect(equal(dateInstance2, dateInstance1)).toEqual(equal(dateInstance1, dateInstance2));
         });
 
         it(&apos;is transitive&apos;, () =&gt; {
-            expect(equal(dateInstance1, dateInstance2)).to.be.true;          // tslint:disable-line:no-unused-expression
-            expect(equal(dateInstance2, dateInstance3)).to.be.true;          // tslint:disable-line:no-unused-expression
-            expect(equal(dateInstance3, dateInstance1)).to.be.true;          // tslint:disable-line:no-unused-expression
+            expect(equal(dateInstance1, dateInstance2)).toEqual(true);
+            expect(equal(dateInstance2, dateInstance3)).toEqual(true);
+            expect(equal(dateInstance3, dateInstance1)).toEqual(true);
         });
 
         it(&apos;returns false when subjects are not equal&apos;, () =&gt; {
-            expect(equal(dateInstance1, differentDate)).to.be.false;         // tslint:disable-line:no-unused-expression
+            expect(equal(dateInstance1, differentDate)).toEqual(false);
         });
     });
 
@@ -269,21 +290,89 @@ describe(&apos;equal&apos;, () =&gt; {
             expect(equal(
                 [ new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;) ],
                 [ new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;), new Name(&apos;Cyril&apos;) ],
-            )).to.equal(false);
+            )).toEqual(false);
         });
 
         it(&apos;returns false when arrays contain different items&apos;, () =&gt; {
             expect(equal(
                 [ new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;), new Name(&apos;Cyril&apos;)],
                 [ new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;), new Name(&apos;Cynthia&apos;) ],
-            )).to.equal(false);
+            )).toEqual(false);
         });
 
         it(&apos;returns true when both arrays contain equal items&apos;, () =&gt; {
             expect(equal(
                 [ new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;), new Name(&apos;Cynthia&apos;) ],
                 [ new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;), new Name(&apos;Cynthia&apos;) ],
-            )).to.equal(true);
+            )).toEqual(true);
+        });
+    });
+
+    /**
+     * @test {equal}
+     * @desc Tests for cross-module equality (ESM/CJS dual-package hazard mitigation)
+     *
+     * When the same TinyType class is loaded from both ESM and CJS contexts,
+     * the constructors are different objects, causing native instanceof to fail.
+     * The equal() function should handle this by comparing constructor names
+     * for TinyType instances.
+     */
+    describe(&apos;when comparing TinyTypes across module boundaries (dual-package hazard)&apos;, () =&gt; {
+
+        class Name extends TinyTypeOf&lt;string&gt;() {}
+
+        it(&apos;returns true when comparing TinyType instances with same class name and value from different module contexts&apos;, () =&gt; {
+            const esmName = new Name(&apos;Alice&apos;);
+            const cjsName = createCrossModuleInstance(&apos;Name&apos;, &apos;Alice&apos;);
+
+            // Both should be recognized as TinyType instances
+            expect(isTinyType(esmName)).toBe(true);
+            expect(isTinyType(cjsName)).toBe(true);
+
+            // They should be considered equal despite different constructor references
+            expect(equal(esmName, cjsName)).toBe(true);
+        });
+
+        it(&apos;returns false when comparing TinyType instances with same class name but different values&apos;, () =&gt; {
+            const esmName = new Name(&apos;Alice&apos;);
+            const cjsName = createCrossModuleInstance(&apos;Name&apos;, &apos;Bob&apos;);
+
+            expect(equal(esmName, cjsName)).toBe(false);
+        });
+
+        it(&apos;returns false when comparing TinyType instances with different class names&apos;, () =&gt; {
+            const esmName = new Name(&apos;Alice&apos;);
+            const cjsAge = createCrossModuleInstance(&apos;Age&apos;, &apos;Alice&apos;);
+
+            expect(equal(esmName, cjsAge)).toBe(false);
+        });
+
+        it(&apos;still uses instanceof for non-TinyType objects&apos;, () =&gt; {
+            class RegularClass {
+                constructor(public readonly value: string) {}
+            }
+
+            const object1 = new RegularClass(&apos;test&apos;);
+            const object2 = new RegularClass(&apos;test&apos;);
+
+            // Regular objects should still work with instanceof-based comparison
+            expect(equal(object1, object2)).toBe(true);
+        });
+
+        it(&apos;returns false when comparing TinyType with non-TinyType object of same shape&apos;, () =&gt; {
+            const tinyTypeName = new Name(&apos;Alice&apos;);
+
+            // Create a plain object with same structure but no TinyType brand
+            class FakeName {
+                constructor(public readonly value: string) {}
+            }
+            const plainObject = new FakeName(&apos;Alice&apos;);
+
+            // sameClass should return false because plainObject is not a TinyType
+            // and instanceof check will fail
+            expect(isTinyType(tinyTypeName)).toBe(true);
+            expect(isTinyType(plainObject)).toBe(false);
+            expect(equal(tinyTypeName, plainObject)).toBe(false);
         });
     });
 });

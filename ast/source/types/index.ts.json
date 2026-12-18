@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 113,
+  "end": 125,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 113,
+    "end": 125,
     "loc": {
       "start": {
         "line": 1,
@@ -31,7 +31,7 @@
       {
         "type": "ExportAllDeclaration",
         "start": 0,
-        "end": 31,
+        "end": 34,
         "loc": {
           "start": {
             "line": 1,
@@ -39,13 +39,13 @@
           },
           "end": {
             "line": 1,
-            "column": 31
+            "column": 34
           }
         },
         "source": {
           "type": "StringLiteral",
           "start": 14,
-          "end": 30,
+          "end": 33,
           "loc": {
             "start": {
               "line": 1,
@@ -53,20 +53,20 @@
             },
             "end": {
               "line": 1,
-              "column": 30
+              "column": 33
             }
           },
           "extra": {
-            "rawValue": "./constructors",
-            "raw": "'./constructors'"
+            "rawValue": "./constructors.js",
+            "raw": "'./constructors.js'"
           },
-          "value": "./constructors"
+          "value": "./constructors.js"
         }
       },
       {
         "type": "ExportAllDeclaration",
-        "start": 32,
-        "end": 55,
+        "start": 35,
+        "end": 61,
         "loc": {
           "start": {
             "line": 2,
@@ -74,13 +74,13 @@
           },
           "end": {
             "line": 2,
-            "column": 23
+            "column": 26
           }
         },
         "source": {
           "type": "StringLiteral",
-          "start": 46,
-          "end": 54,
+          "start": 49,
+          "end": 60,
           "loc": {
             "start": {
               "line": 2,
@@ -88,20 +88,20 @@
             },
             "end": {
               "line": 2,
-              "column": 22
+              "column": 25
             }
           },
           "extra": {
-            "rawValue": "./json",
-            "raw": "'./json'"
+            "rawValue": "./json.js",
+            "raw": "'./json.js'"
           },
-          "value": "./json"
+          "value": "./json.js"
         }
       },
       {
         "type": "ExportAllDeclaration",
-        "start": 56,
-        "end": 79,
+        "start": 62,
+        "end": 88,
         "loc": {
           "start": {
             "line": 3,
@@ -109,13 +109,13 @@
           },
           "end": {
             "line": 3,
-            "column": 23
+            "column": 26
           }
         },
         "source": {
           "type": "StringLiteral",
-          "start": 70,
-          "end": 78,
+          "start": 76,
+          "end": 87,
           "loc": {
             "start": {
               "line": 3,
@@ -123,20 +123,20 @@
             },
             "end": {
               "line": 3,
-              "column": 22
+              "column": 25
             }
           },
           "extra": {
-            "rawValue": "./list",
-            "raw": "'./list'"
+            "rawValue": "./list.js",
+            "raw": "'./list.js'"
           },
-          "value": "./list"
+          "value": "./list.js"
         }
       },
       {
         "type": "ExportAllDeclaration",
-        "start": 80,
-        "end": 112,
+        "start": 89,
+        "end": 124,
         "loc": {
           "start": {
             "line": 4,
@@ -144,13 +144,13 @@
           },
           "end": {
             "line": 4,
-            "column": 32
+            "column": 35
           }
         },
         "source": {
           "type": "StringLiteral",
-          "start": 94,
-          "end": 111,
+          "start": 103,
+          "end": 123,
           "loc": {
             "start": {
               "line": 4,
@@ -158,14 +158,14 @@
             },
             "end": {
               "line": 4,
-              "column": 31
+              "column": 34
             }
           },
           "extra": {
-            "rawValue": "./serialisation",
-            "raw": "'./serialisation'"
+            "rawValue": "./serialisation.js",
+            "raw": "'./serialisation.js'"
           },
-          "value": "./serialisation"
+          "value": "./serialisation.js"
         }
       }
     ],
@@ -267,9 +267,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./constructors",
+      "value": "./constructors.js",
       "start": 14,
-      "end": 30,
+      "end": 33,
       "loc": {
         "start": {
           "line": 1,
@@ -277,7 +277,7 @@
         },
         "end": {
           "line": 1,
-          "column": 30
+          "column": 33
         }
       }
     },
@@ -294,16 +294,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 30,
-      "end": 31,
+      "start": 33,
+      "end": 34,
       "loc": {
         "start": {
           "line": 1,
-          "column": 30
+          "column": 33
         },
         "end": {
           "line": 1,
-          "column": 31
+          "column": 34
         }
       }
     },
@@ -322,8 +322,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 32,
-      "end": 38,
+      "start": 35,
+      "end": 41,
       "loc": {
         "start": {
           "line": 2,
@@ -349,8 +349,8 @@
         "updateContext": null
       },
       "value": "*",
-      "start": 39,
-      "end": 40,
+      "start": 42,
+      "end": 43,
       "loc": {
         "start": {
           "line": 2,
@@ -375,8 +375,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 41,
-      "end": 45,
+      "start": 44,
+      "end": 48,
       "loc": {
         "start": {
           "line": 2,
@@ -401,9 +401,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./json",
-      "start": 46,
-      "end": 54,
+      "value": "./json.js",
+      "start": 49,
+      "end": 60,
       "loc": {
         "start": {
           "line": 2,
@@ -411,7 +411,7 @@
         },
         "end": {
           "line": 2,
-          "column": 22
+          "column": 25
         }
       }
     },
@@ -428,16 +428,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 54,
-      "end": 55,
+      "start": 60,
+      "end": 61,
       "loc": {
         "start": {
           "line": 2,
-          "column": 22
+          "column": 25
         },
         "end": {
           "line": 2,
-          "column": 23
+          "column": 26
         }
       }
     },
@@ -456,8 +456,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 56,
-      "end": 62,
+      "start": 62,
+      "end": 68,
       "loc": {
         "start": {
           "line": 3,
@@ -483,8 +483,8 @@
         "updateContext": null
       },
       "value": "*",
-      "start": 63,
-      "end": 64,
+      "start": 69,
+      "end": 70,
       "loc": {
         "start": {
           "line": 3,
@@ -509,8 +509,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 65,
-      "end": 69,
+      "start": 71,
+      "end": 75,
       "loc": {
         "start": {
           "line": 3,
@@ -535,9 +535,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./list",
-      "start": 70,
-      "end": 78,
+      "value": "./list.js",
+      "start": 76,
+      "end": 87,
       "loc": {
         "start": {
           "line": 3,
@@ -545,7 +545,7 @@
         },
         "end": {
           "line": 3,
-          "column": 22
+          "column": 25
         }
       }
     },
@@ -562,65 +562,65 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 78,
-      "end": 79,
-      "loc": {
-        "start": {
-          "line": 3,
-          "column": 22
-        },
-        "end": {
-          "line": 3,
-          "column": 23
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "export",
-        "keyword": "export",
-        "beforeExpr": false,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": null,
-        "updateContext": null
-      },
-      "value": "export",
-      "start": 80,
-      "end": 86,
-      "loc": {
-        "start": {
-          "line": 4,
-          "column": 0
-        },
-        "end": {
-          "line": 4,
-          "column": 6
-        }
-      }
-    },
-    {
-      "type": {
-        "label": "*",
-        "beforeExpr": true,
-        "startsExpr": false,
-        "rightAssociative": false,
-        "isLoop": false,
-        "isAssign": false,
-        "prefix": false,
-        "postfix": false,
-        "binop": 10,
-        "updateContext": null
-      },
-      "value": "*",
       "start": 87,
       "end": 88,
       "loc": {
         "start": {
+          "line": 3,
+          "column": 25
+        },
+        "end": {
+          "line": 3,
+          "column": 26
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "export",
+        "keyword": "export",
+        "beforeExpr": false,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": null,
+        "updateContext": null
+      },
+      "value": "export",
+      "start": 89,
+      "end": 95,
+      "loc": {
+        "start": {
+          "line": 4,
+          "column": 0
+        },
+        "end": {
+          "line": 4,
+          "column": 6
+        }
+      }
+    },
+    {
+      "type": {
+        "label": "*",
+        "beforeExpr": true,
+        "startsExpr": false,
+        "rightAssociative": false,
+        "isLoop": false,
+        "isAssign": false,
+        "prefix": false,
+        "postfix": false,
+        "binop": 10,
+        "updateContext": null
+      },
+      "value": "*",
+      "start": 96,
+      "end": 97,
+      "loc": {
+        "start": {
           "line": 4,
           "column": 7
         },
@@ -643,8 +643,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 89,
-      "end": 93,
+      "start": 98,
+      "end": 102,
       "loc": {
         "start": {
           "line": 4,
@@ -669,9 +669,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./serialisation",
-      "start": 94,
-      "end": 111,
+      "value": "./serialisation.js",
+      "start": 103,
+      "end": 123,
       "loc": {
         "start": {
           "line": 4,
@@ -679,7 +679,7 @@
         },
         "end": {
           "line": 4,
-          "column": 31
+          "column": 34
         }
       }
     },
@@ -696,16 +696,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 111,
-      "end": 112,
+      "start": 123,
+      "end": 124,
       "loc": {
         "start": {
           "line": 4,
-          "column": 31
+          "column": 34
         },
         "end": {
           "line": 4,
-          "column": 32
+          "column": 35
         }
       }
     },
@@ -722,8 +722,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 113,
-      "end": 113,
+      "start": 125,
+      "end": 125,
       "loc": {
         "start": {
           "line": 5,

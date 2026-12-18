@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,13 +74,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/predicates/and.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
-import sinon = require(&apos;sinon&apos;);
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it, vi } from &apos;vitest&apos;;
 
 import { and, ensure, isDefined, isGreaterThan, isInteger, isLessThan, Predicate, TinyType } from &apos;../../src&apos;;
-import { expect } from &apos;../expect&apos;;
 
 describe(&apos;predicates&apos;, () =&gt; {
 
@@ -98,26 +96,25 @@ describe(&apos;predicates&apos;, () =&gt; {
         }
 
         it(&apos;ensures that all the predicates are met&apos;, () =&gt; {
-            expect(() =&gt; new InvestmentLengthInYears(10)).to.not.throw();
+            expect(() =&gt; new InvestmentLengthInYears(10)).not.toThrow();
         });
 
-        given(
+        it.each([
             [ null, &apos;InvestmentLengthInYears should be defined&apos; ],
-            [ 0.2,  &apos;InvestmentLengthInYears should be an integer&apos; ],
-            [ -2,   &apos;InvestmentLengthInYears should be greater than 0&apos; ],
-            [ 52,   &apos;InvestmentLengthInYears should be less than 50&apos; ],
-        ).
-        it(&apos;complains upon the first unmet predicate&apos;, (value: any, errorMessage: string) =&gt; {
+            [ 0.2, &apos;InvestmentLengthInYears should be an integer&apos; ],
+            [ -2, &apos;InvestmentLengthInYears should be greater than 0&apos; ],
+            [ 52, &apos;InvestmentLengthInYears should be less than 50&apos; ],
+        ])(&apos;complains upon the first unmet predicate&apos;, (value: any, errorMessage: string) =&gt; {
             expect(() =&gt; new InvestmentLengthInYears(value))
-                .to.throw(errorMessage);
+                .toThrow(errorMessage);
         });
 
         it(&apos;complains if there are no predicates specified&apos;, () =&gt; {
-            expect(() =&gt; and()).to.throw(`Looks like you haven&apos;t specified any predicates to check the value against?`);
+            expect(() =&gt; and()).toThrow(`Looks like you haven&apos;t specified any predicates to check the value against?`);
         });
 
         it(&apos;stops evaluating the predicates upon the first failure&apos;, () =&gt; {
-            const predicateEvaluated = sinon.spy();
+            const predicateEvaluated = vi.fn();
             const predicateReturning = (result: boolean) =&gt; Predicate.to(result ? &apos;pass&apos; : &apos;fail&apos;, (value: any) =&gt; {
                 predicateEvaluated();
                 return result;
@@ -127,9 +124,9 @@ describe(&apos;predicates&apos;, () =&gt; {
                 predicateReturning(true),
                 predicateReturning(false),
                 predicateReturning(true),
-            ))).to.throw(&apos;value should fail&apos;);
+            ))).toThrow(&apos;value should fail&apos;);
 
-            expect(predicateEvaluated.callCount).to.equal(2);
+            expect(predicateEvaluated.mock.calls.length).toEqual(2);
         });
     });
 });

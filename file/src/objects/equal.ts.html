@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,7 +74,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/objects/equal.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { significantFieldsOf } from &apos;./significantFields&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { isTinyType } from &apos;../TinyType.js&apos;;
+import { significantFieldsOf } from &apos;./significantFields.js&apos;;
 
 /**
  * @access private
@@ -92,7 +95,7 @@ export function equal(v1: any, v2: any): boolean {  // eslint-disable-line @type
     return false;
 }
 
-const areObjects     = (_: any) =&gt; new Object(_) === _;
+const areObjects     = (_: any) =&gt; new Object(_) === _;    // eslint-disable-line no-constant-binary-expression -- new Object(o) returns o when o is an object
 const areDates       = (_: any) =&gt; _ instanceof Date;
 const arePrimitives  = (_: any) =&gt; ! areObjects(_); // arrays are objects
 
@@ -101,7 +104,45 @@ function both(condition: (_: any) =&gt; boolean, v1: any, v2: any): boolean {
 }
 
 const sameType  = (v1: any, v2: any) =&gt; typeof v1 === typeof v2;
-const sameClass = (v1: any, v2: any) =&gt; (v1.constructor &amp;&amp; v2 instanceof v1.constructor) || (v2.constructor &amp;&amp; v1 instanceof  v2.constructor);
+
+/**
+ * Gets all class names in the prototype chain of an object.
+ */
+function getClassNamesInChain(instance: any): string[] {
+    const names: string[] = [];
+    let proto = Object.getPrototypeOf(instance);
+    while (proto !== null &amp;&amp; proto.constructor) {
+        names.push(proto.constructor.name);
+        proto = Object.getPrototypeOf(proto);
+    }
+    return names;
+}
+
+/**
+ * Checks if two objects are of the same class or related by inheritance.
+ * For TinyType instances, checks the prototype chain by class name to handle ESM/CJS dual-package hazard.
+ */
+const sameClass = (v1: any, v2: any) =&gt; {
+    // For TinyType instances, check if they share a class relationship
+    if (isTinyType(v1) &amp;&amp; isTinyType(v2)) {
+        const v1Name = v1.constructor.name;
+        const v2Name = v2.constructor.name;
+
+        // Same class
+        if (v1Name === v2Name) {
+            return true;
+        }
+
+        // Check inheritance: v1&apos;s class is in v2&apos;s chain or vice versa
+        const v1Chain = getClassNamesInChain(v1);
+        const v2Chain = getClassNamesInChain(v2);
+
+        return v2Chain.includes(v1Name) || v1Chain.includes(v2Name);
+    }
+    // Fall back to instanceof for non-TinyType objects
+    return (v1.constructor &amp;&amp; v2 instanceof v1.constructor) || (v2.constructor &amp;&amp; v1 instanceof v2.constructor);
+};
+
 const sameLength = (v1: { length: number }, v2: { length: number }) =&gt; v1.length === v2.length;
 
 function checkIdentityOf(v1: any, v2: any) {

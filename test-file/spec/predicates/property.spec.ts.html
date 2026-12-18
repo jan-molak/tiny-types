@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,12 +74,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/predicates/property.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { ensure, isDefined, isGreaterThanOrEqualTo, isString, property, TinyType } from &apos;../../src&apos;;
-import { expect } from &apos;../expect&apos;;
 
 describe(&apos;predicates&apos;, () =&gt; {
 
@@ -100,27 +99,24 @@ describe(&apos;predicates&apos;, () =&gt; {
 
             /** @test {property} */
             it(&apos;ensures that the property meets the predicates&apos;, () =&gt; {
-                expect(() =&gt; new Name(&apos;Jan&apos;)).to.not.throw();
+                expect(() =&gt; new Name(&apos;Jan&apos;)).not.toThrow();
             });
 
-            given(
+            it.each([
                 undefined,
                 null,
-            ).
-            it(&apos;complains when the value is undefined&apos;, (value: any) =&gt; {
-                expect(() =&gt; new Name({ length: value } as any)).
-                    to.throw(`Name should have a property &quot;length&quot; that is defined`);
+            ])(&apos;complains when the value is undefined&apos;, (value: any) =&gt; {
+                expect(() =&gt; new Name({ length: value } as any))
+                    .toThrow(`Name should have a property &quot;length&quot; that is defined`);
             });
 
-            given&lt;any, string&gt;(
-                [undefined,             &apos;Name should be defined&apos;],
-                [{ length: undefined }, &apos;Name should have a property &quot;length&quot; that is defined&apos;],
-                [&apos;JM&apos;,                  &apos;Name should have a property &quot;length&quot; that is either equal to 3 or is greater than 3&apos;],
-                [[&apos;J&apos;, &apos;a&apos;, &apos;n&apos;],       &apos;Name should be a string&apos;],
-            ).
-            it(&apos;can be composed with other predicates&apos;, (value: any, expectedError: string) =&gt; {
-                expect(() =&gt; new Name(value)).
-                    to.throw(expectedError);
+            it.each&lt;[ any, string ]&gt;([
+                [ undefined, &apos;Name should be defined&apos; ],
+                [ { length: undefined }, &apos;Name should have a property &quot;length&quot; that is defined&apos; ],
+                [ &apos;JM&apos;, &apos;Name should have a property &quot;length&quot; that is either equal to 3 or is greater than 3&apos; ],
+                [ [ &apos;J&apos;, &apos;a&apos;, &apos;n&apos; ], &apos;Name should be a string&apos; ],
+            ])(&apos;can be composed with other predicates&apos;, (value: any, expectedError: string) =&gt; {
+                expect(() =&gt; new Name(value)).toThrow(expectedError);
             });
         });
     });

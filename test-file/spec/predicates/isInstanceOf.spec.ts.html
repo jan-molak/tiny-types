@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,12 +74,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/predicates/isInstanceOf.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
-import { given } from &apos;mocha-testdata&apos;;
+import { ensure, isInstanceOf, isTinyType, isTinyTypeOf, TinyType, TinyTypeOf } from &apos;../../src&apos;;
 
-import { ensure, isInstanceOf, TinyType } from &apos;../../src&apos;;
-import { expect } from &apos;../expect&apos;;
+// Simulate a class loaded from a different module by creating
+// a &quot;different&quot; constructor with the same name.
+// This simulates what happens when the same class is loaded
+// from both ESM and CJS - we get two distinct constructor functions
+function createSeparateModuleDuration(): new (value: number) =&gt; TinyType &amp; { value: number } {
+    return class Duration extends TinyTypeOf&lt;number&gt;() {};
+}
 
 describe(&apos;predicates&apos;, () =&gt; {
 
@@ -92,18 +99,109 @@ describe(&apos;predicates&apos;, () =&gt; {
         }
 
         it(&apos;ensures that the argument is an instance of Date&apos;, () =&gt; {
-            expect(() =&gt; new Birthday(new Date())).to.not.throw();
+            expect(() =&gt; new Birthday(new Date())).not.toThrow();
         });
 
-        given([
+        it.each([
             &apos;2018-10-10&apos;,
             undefined,
             null,
             {},
             &apos;string&apos;,
-        ]).
-        it(&apos;complains if the value does not meet the predicate&apos;, (value: any) =&gt; {
-            expect(() =&gt; new Birthday(value)).to.throw(`Birthday should be instance of Date`);
+        ])(&apos;complains if the value does not meet the predicate&apos;, (value: any) =&gt; {
+            expect(() =&gt; new Birthday(value)).toThrow(`Birthday should be instance of Date`);
+        });
+
+        describe(&apos;cross-module identification (dual-package hazard)&apos;, () =&gt; {
+
+            class Duration extends TinyTypeOf&lt;number&gt;() {}
+
+            class CustomDuration extends TinyType {
+                constructor(public readonly milliseconds: number) {
+                    super();
+                }
+            }
+
+            it(&apos;brands TinyType instances for cross-module identification&apos;, () =&gt; {
+                const duration = new Duration(500);
+
+                expect(isTinyType(duration)).toBe(true);
+            });
+
+            it(&apos;returns false for non-TinyType values&apos;, () =&gt; {
+                expect(isTinyType(null)).toBe(false);
+                expect(isTinyType(undefined)).toBe(false);
+                expect(isTinyType({})).toBe(false);
+                expect(isTinyType(42)).toBe(false);
+                expect(isTinyType(&apos;string&apos;)).toBe(false);
+                expect(isTinyType(new Date())).toBe(false);
+            });
+
+            it(&apos;identifies TinyType subclass instances by type&apos;, () =&gt; {
+                const duration = new Duration(500);
+
+                expect(isTinyTypeOf(duration, Duration)).toBe(true);
+            });
+
+            it(&apos;returns false when checking against wrong TinyType subclass&apos;, () =&gt; {
+                const duration = new Duration(500);
+                const customDuration = new CustomDuration(500);
+
+                expect(isTinyTypeOf(duration, CustomDuration)).toBe(false);
+                expect(isTinyTypeOf(customDuration, Duration)).toBe(false);
+            });
+
+            it(&apos;works with isInstanceOf predicate for TinyType subclasses&apos;, () =&gt; {
+                const duration = new Duration(500);
+
+                expect(() =&gt; ensure(&apos;duration&apos;, duration, isInstanceOf(Duration))).not.toThrow();
+            });
+
+            it(&apos;fails isInstanceOf for wrong TinyType subclass&apos;, () =&gt; {
+                const duration = new Duration(500);
+
+                expect(() =&gt; ensure(&apos;duration&apos;, duration, isInstanceOf(CustomDuration) as any))
+                    .toThrow(&apos;duration should be instance of CustomDuration&apos;);
+            });
+
+            describe(&apos;simulating cross-module scenario&apos;, () =&gt; {
+
+                it(&apos;identifies instances across module boundaries using brand check&apos;, () =&gt; {
+                    const Duration1 = Duration;
+                    const Duration2 = createSeparateModuleDuration();
+
+                    // These are different constructors (simulating ESM vs CJS)
+                    expect(Duration1).not.toBe(Duration2);
+
+                    const instance1 = new Duration1(500);
+                    const instance2 = new Duration2(500);
+
+                    // Both are TinyTypes
+                    expect(isTinyType(instance1)).toBe(true);
+                    expect(isTinyType(instance2)).toBe(true);
+
+                    // And can be identified by class name
+                    expect(isTinyTypeOf(instance1, Duration1)).toBe(true);
+                    expect(isTinyTypeOf(instance2, Duration2)).toBe(true);
+
+                    // Cross-module check works via name matching
+                    // This is the key feature - even though Duration1 !== Duration2,
+                    // isTinyTypeOf recognizes them as the same type by name
+                    expect(isTinyTypeOf(instance1, Duration2)).toBe(true);
+                    expect(isTinyTypeOf(instance2, Duration1)).toBe(true);
+                });
+
+                it(&apos;isInstanceOf predicate works across module boundaries&apos;, () =&gt; {
+                    const Duration1 = Duration;
+                    const Duration2 = createSeparateModuleDuration();
+
+                    const instance1 = new Duration1(500);
+
+                    // This is the key test - isInstanceOf should work even when
+                    // checking against a &quot;different&quot; constructor with the same name
+                    expect(() =&gt; ensure(&apos;duration&apos;, instance1, isInstanceOf(Duration2))).not.toThrow();
+                });
+            });
         });
     });
 });

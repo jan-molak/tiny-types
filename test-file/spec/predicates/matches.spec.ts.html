@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,12 +74,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/predicates/matches.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { ensure, matches, TinyType } from &apos;../../src&apos;;
-import { expect } from &apos;../expect&apos;;
 
 describe(&apos;predicates&apos;, () =&gt; {
 
@@ -93,19 +92,18 @@ describe(&apos;predicates&apos;, () =&gt; {
         }
 
         it(&apos;ensures that the argument matches a regular expression&apos;, () =&gt; {
-            expect(() =&gt; new CompanyEmailAddress(&apos;jan.molak@example.org&apos;)).to.not.throw();
+            expect(() =&gt; new CompanyEmailAddress(&apos;jan.molak@example.org&apos;)).not.toThrow();
         });
 
-        given([
+        it.each([
             undefined,
             null,
             {},
             &apos;string&apos;,
             5,
-        ]).
-        it(&apos;complains if the value does not match the regular expression&apos;, (value: any) =&gt; {
+        ])(&apos;complains if the value does not match the regular expression&apos;, (value: any) =&gt; {
             expect(() =&gt; new CompanyEmailAddress(value))
-                .to.throw(`CompanyEmailAddress should match pattern /[a-z]+\\.[a-z]+@example\\.org/`);
+                .toThrow(`CompanyEmailAddress should match pattern /[a-z]+\\.[a-z]+@example\\.org/`);
         });
     });
 });

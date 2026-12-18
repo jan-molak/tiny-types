@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 767,
+  "end": 776,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 767,
+    "end": 776,
     "loc": {
       "start": {
         "line": 1,
@@ -31,7 +31,7 @@
       {
         "type": "ImportDeclaration",
         "start": 0,
-        "end": 40,
+        "end": 43,
         "loc": {
           "start": {
             "line": 1,
@@ -39,7 +39,7 @@
           },
           "end": {
             "line": 1,
-            "column": 40
+            "column": 43
           }
         },
         "specifiers": [
@@ -96,7 +96,7 @@
         "source": {
           "type": "StringLiteral",
           "start": 26,
-          "end": 39,
+          "end": 42,
           "loc": {
             "start": {
               "line": 1,
@@ -104,20 +104,20 @@
             },
             "end": {
               "line": 1,
-              "column": 39
+              "column": 42
             }
           },
           "extra": {
-            "rawValue": "./isEqualTo",
-            "raw": "'./isEqualTo'"
+            "rawValue": "./isEqualTo.js",
+            "raw": "'./isEqualTo.js'"
           },
-          "value": "./isEqualTo"
+          "value": "./isEqualTo.js"
         }
       },
       {
         "type": "ImportDeclaration",
-        "start": 41,
-        "end": 89,
+        "start": 44,
+        "end": 95,
         "loc": {
           "start": {
             "line": 2,
@@ -125,14 +125,14 @@
           },
           "end": {
             "line": 2,
-            "column": 48
+            "column": 51
           }
         },
         "specifiers": [
           {
             "type": "ImportSpecifier",
-            "start": 50,
-            "end": 63,
+            "start": 53,
+            "end": 66,
             "loc": {
               "start": {
                 "line": 2,
@@ -145,8 +145,8 @@
             },
             "imported": {
               "type": "Identifier",
-              "start": 50,
-              "end": 63,
+              "start": 53,
+              "end": 66,
               "loc": {
                 "start": {
                   "line": 2,
@@ -162,8 +162,8 @@
             },
             "local": {
               "type": "Identifier",
-              "start": 50,
-              "end": 63,
+              "start": 53,
+              "end": 66,
               "loc": {
                 "start": {
                   "line": 2,
@@ -181,8 +181,8 @@
         ],
         "source": {
           "type": "StringLiteral",
-          "start": 71,
-          "end": 88,
+          "start": 74,
+          "end": 94,
           "loc": {
             "start": {
               "line": 2,
@@ -190,20 +190,20 @@
             },
             "end": {
               "line": 2,
-              "column": 47
+              "column": 50
             }
           },
           "extra": {
-            "rawValue": "./isGreaterThan",
-            "raw": "'./isGreaterThan'"
+            "rawValue": "./isGreaterThan.js",
+            "raw": "'./isGreaterThan.js'"
           },
-          "value": "./isGreaterThan"
+          "value": "./isGreaterThan.js"
         }
       },
       {
         "type": "ImportDeclaration",
-        "start": 90,
-        "end": 116,
+        "start": 96,
+        "end": 125,
         "loc": {
           "start": {
             "line": 3,
@@ -211,14 +211,14 @@
           },
           "end": {
             "line": 3,
-            "column": 26
+            "column": 29
           }
         },
         "specifiers": [
           {
             "type": "ImportSpecifier",
-            "start": 99,
-            "end": 101,
+            "start": 105,
+            "end": 107,
             "loc": {
               "start": {
                 "line": 3,
@@ -231,8 +231,8 @@
             },
             "imported": {
               "type": "Identifier",
-              "start": 99,
-              "end": 101,
+              "start": 105,
+              "end": 107,
               "loc": {
                 "start": {
                   "line": 3,
@@ -248,8 +248,8 @@
             },
             "local": {
               "type": "Identifier",
-              "start": 99,
-              "end": 101,
+              "start": 105,
+              "end": 107,
               "loc": {
                 "start": {
                   "line": 3,
@@ -267,8 +267,8 @@
         ],
         "source": {
           "type": "StringLiteral",
-          "start": 109,
-          "end": 115,
+          "start": 115,
+          "end": 124,
           "loc": {
             "start": {
               "line": 3,
@@ -276,21 +276,21 @@
             },
             "end": {
               "line": 3,
-              "column": 25
+              "column": 28
             }
           },
           "extra": {
-            "rawValue": "./or",
-            "raw": "'./or'"
+            "rawValue": "./or.js",
+            "raw": "'./or.js'"
           },
-          "value": "./or"
+          "value": "./or.js"
         },
         "trailingComments": [
           {
             "type": "CommentBlock",
             "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {number} lowerBound\n * @return\n * {Predicate}\n ",
-            "start": 117,
-            "end": 226,
+            "start": 126,
+            "end": 235,
             "loc": {
               "start": {
                 "line": 4,
@@ -305,8 +305,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc Ensures that the `value` is greater than or equal to the `lowerBound`.\n *\n * @example\n * import { ensure, isGreaterThanOrEqualTo, TinyType } from 'tiny-types';\n *\n * class AgeInYears extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Age in years', value, isGreaterThanOrEqualTo(18));\n *     }\n * }\n *\n * @param {number} lowerBound\n * @returns {Predicate<number>}\n ",
-            "start": 227,
-            "end": 646,
+            "start": 236,
+            "end": 655,
             "loc": {
               "start": {
                 "line": 14,
@@ -322,8 +322,8 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 647,
-        "end": 766,
+        "start": 656,
+        "end": 775,
         "loc": {
           "start": {
             "line": 29,
@@ -338,8 +338,8 @@
         "source": null,
         "declaration": {
           "type": "FunctionDeclaration",
-          "start": 654,
-          "end": 766,
+          "start": 663,
+          "end": 775,
           "loc": {
             "start": {
               "line": 29,
@@ -352,8 +352,8 @@
           },
           "id": {
             "type": "Identifier",
-            "start": 663,
-            "end": 685,
+            "start": 672,
+            "end": 694,
             "loc": {
               "start": {
                 "line": 29,
@@ -374,8 +374,8 @@
           "params": [
             {
               "type": "Identifier",
-              "start": 686,
-              "end": 696,
+              "start": 695,
+              "end": 705,
               "loc": {
                 "start": {
                   "line": 29,
@@ -392,8 +392,8 @@
           ],
           "body": {
             "type": "BlockStatement",
-            "start": 698,
-            "end": 766,
+            "start": 707,
+            "end": 775,
             "loc": {
               "start": {
                 "line": 29,
@@ -407,8 +407,8 @@
             "body": [
               {
                 "type": "ReturnStatement",
-                "start": 704,
-                "end": 764,
+                "start": 713,
+                "end": 773,
                 "loc": {
                   "start": {
                     "line": 30,
@@ -421,8 +421,8 @@
                 },
                 "argument": {
                   "type": "CallExpression",
-                  "start": 711,
-                  "end": 763,
+                  "start": 720,
+                  "end": 772,
                   "loc": {
                     "start": {
                       "line": 30,
@@ -435,8 +435,8 @@
                   },
                   "callee": {
                     "type": "Identifier",
-                    "start": 711,
-                    "end": 713,
+                    "start": 720,
+                    "end": 722,
                     "loc": {
                       "start": {
                         "line": 30,
@@ -453,8 +453,8 @@
                   "arguments": [
                     {
                       "type": "CallExpression",
-                      "start": 714,
-                      "end": 735,
+                      "start": 723,
+                      "end": 744,
                       "loc": {
                         "start": {
                           "line": 30,
@@ -467,8 +467,8 @@
                       },
                       "callee": {
                         "type": "Identifier",
-                        "start": 714,
-                        "end": 723,
+                        "start": 723,
+                        "end": 732,
                         "loc": {
                           "start": {
                             "line": 30,
@@ -485,8 +485,8 @@
                       "arguments": [
                         {
                           "type": "Identifier",
-                          "start": 724,
-                          "end": 734,
+                          "start": 733,
+                          "end": 743,
                           "loc": {
                             "start": {
                               "line": 30,
@@ -504,8 +504,8 @@
                     },
                     {
                       "type": "CallExpression",
-                      "start": 737,
-                      "end": 762,
+                      "start": 746,
+                      "end": 771,
                       "loc": {
                         "start": {
                           "line": 30,
@@ -518,8 +518,8 @@
                       },
                       "callee": {
                         "type": "Identifier",
-                        "start": 737,
-                        "end": 750,
+                        "start": 746,
+                        "end": 759,
                         "loc": {
                           "start": {
                             "line": 30,
@@ -536,8 +536,8 @@
                       "arguments": [
                         {
                           "type": "Identifier",
-                          "start": 751,
-                          "end": 761,
+                          "start": 760,
+                          "end": 770,
                           "loc": {
                             "start": {
                               "line": 30,
@@ -563,8 +563,8 @@
             {
               "type": "CommentBlock",
               "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {number} lowerBound\n * @return\n * {Predicate}\n ",
-              "start": 117,
-              "end": 226,
+              "start": 126,
+              "end": 235,
               "loc": {
                 "start": {
                   "line": 4,
@@ -579,8 +579,8 @@
             {
               "type": "CommentBlock",
               "value": "*\n * @desc Ensures that the `value` is greater than or equal to the `lowerBound`.\n *\n * @example\n * import { ensure, isGreaterThanOrEqualTo, TinyType } from 'tiny-types';\n *\n * class AgeInYears extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Age in years', value, isGreaterThanOrEqualTo(18));\n *     }\n * }\n *\n * @param {number} lowerBound\n * @returns {Predicate<number>}\n ",
-              "start": 227,
-              "end": 646,
+              "start": 236,
+              "end": 655,
               "loc": {
                 "start": {
                   "line": 14,
@@ -599,8 +599,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {number} lowerBound\n * @return\n * {Predicate}\n ",
-            "start": 117,
-            "end": 226,
+            "start": 126,
+            "end": 235,
             "loc": {
               "start": {
                 "line": 4,
@@ -615,8 +615,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc Ensures that the `value` is greater than or equal to the `lowerBound`.\n *\n * @example\n * import { ensure, isGreaterThanOrEqualTo, TinyType } from 'tiny-types';\n *\n * class AgeInYears extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Age in years', value, isGreaterThanOrEqualTo(18));\n *     }\n * }\n *\n * @param {number} lowerBound\n * @returns {Predicate<number>}\n ",
-            "start": 227,
-            "end": 646,
+            "start": 236,
+            "end": 655,
             "loc": {
               "start": {
                 "line": 14,
@@ -637,8 +637,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {number} lowerBound\n * @return\n * {Predicate}\n ",
-      "start": 117,
-      "end": 226,
+      "start": 126,
+      "end": 235,
       "loc": {
         "start": {
           "line": 4,
@@ -653,8 +653,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc Ensures that the `value` is greater than or equal to the `lowerBound`.\n *\n * @example\n * import { ensure, isGreaterThanOrEqualTo, TinyType } from 'tiny-types';\n *\n * class AgeInYears extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Age in years', value, isGreaterThanOrEqualTo(18));\n *     }\n * }\n *\n * @param {number} lowerBound\n * @returns {Predicate<number>}\n ",
-      "start": 227,
-      "end": 646,
+      "start": 236,
+      "end": 655,
       "loc": {
         "start": {
           "line": 14,
@@ -811,9 +811,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./isEqualTo",
+      "value": "./isEqualTo.js",
       "start": 26,
-      "end": 39,
+      "end": 42,
       "loc": {
         "start": {
           "line": 1,
@@ -821,7 +821,7 @@
         },
         "end": {
           "line": 1,
-          "column": 39
+          "column": 42
         }
       }
     },
@@ -838,16 +838,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 39,
-      "end": 40,
+      "start": 42,
+      "end": 43,
       "loc": {
         "start": {
           "line": 1,
-          "column": 39
+          "column": 42
         },
         "end": {
           "line": 1,
-          "column": 40
+          "column": 43
         }
       }
     },
@@ -866,8 +866,8 @@
         "updateContext": null
       },
       "value": "import",
-      "start": 41,
-      "end": 47,
+      "start": 44,
+      "end": 50,
       "loc": {
         "start": {
           "line": 2,
@@ -891,8 +891,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 48,
-      "end": 49,
+      "start": 51,
+      "end": 52,
       "loc": {
         "start": {
           "line": 2,
@@ -917,8 +917,8 @@
         "binop": null
       },
       "value": "isGreaterThan",
-      "start": 50,
-      "end": 63,
+      "start": 53,
+      "end": 66,
       "loc": {
         "start": {
           "line": 2,
@@ -942,8 +942,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 64,
-      "end": 65,
+      "start": 67,
+      "end": 68,
       "loc": {
         "start": {
           "line": 2,
@@ -968,8 +968,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 66,
-      "end": 70,
+      "start": 69,
+      "end": 73,
       "loc": {
         "start": {
           "line": 2,
@@ -994,9 +994,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./isGreaterThan",
-      "start": 71,
-      "end": 88,
+      "value": "./isGreaterThan.js",
+      "start": 74,
+      "end": 94,
       "loc": {
         "start": {
           "line": 2,
@@ -1004,7 +1004,7 @@
         },
         "end": {
           "line": 2,
-          "column": 47
+          "column": 50
         }
       }
     },
@@ -1021,16 +1021,16 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 88,
-      "end": 89,
+      "start": 94,
+      "end": 95,
       "loc": {
         "start": {
           "line": 2,
-          "column": 47
+          "column": 50
         },
         "end": {
           "line": 2,
-          "column": 48
+          "column": 51
         }
       }
     },
@@ -1049,8 +1049,8 @@
         "updateContext": null
       },
       "value": "import",
-      "start": 90,
-      "end": 96,
+      "start": 96,
+      "end": 102,
       "loc": {
         "start": {
           "line": 3,
@@ -1074,8 +1074,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 97,
-      "end": 98,
+      "start": 103,
+      "end": 104,
       "loc": {
         "start": {
           "line": 3,
@@ -1100,8 +1100,8 @@
         "binop": null
       },
       "value": "or",
-      "start": 99,
-      "end": 101,
+      "start": 105,
+      "end": 107,
       "loc": {
         "start": {
           "line": 3,
@@ -1125,8 +1125,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 102,
-      "end": 103,
+      "start": 108,
+      "end": 109,
       "loc": {
         "start": {
           "line": 3,
@@ -1151,8 +1151,8 @@
         "binop": null
       },
       "value": "from",
-      "start": 104,
-      "end": 108,
+      "start": 110,
+      "end": 114,
       "loc": {
         "start": {
           "line": 3,
@@ -1177,9 +1177,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./or",
-      "start": 109,
-      "end": 115,
+      "value": "./or.js",
+      "start": 115,
+      "end": 124,
       "loc": {
         "start": {
           "line": 3,
@@ -1187,7 +1187,7 @@
         },
         "end": {
           "line": 3,
-          "column": 25
+          "column": 28
         }
       }
     },
@@ -1204,24 +1204,24 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 115,
-      "end": 116,
+      "start": 124,
+      "end": 125,
       "loc": {
         "start": {
           "line": 3,
-          "column": 25
+          "column": 28
         },
         "end": {
           "line": 3,
-          "column": 26
+          "column": 29
         }
       }
     },
     {
       "type": "CommentBlock",
       "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {number} lowerBound\n * @return\n * {Predicate}\n ",
-      "start": 117,
-      "end": 226,
+      "start": 126,
+      "end": 235,
       "loc": {
         "start": {
           "line": 4,
@@ -1236,8 +1236,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc Ensures that the `value` is greater than or equal to the `lowerBound`.\n *\n * @example\n * import { ensure, isGreaterThanOrEqualTo, TinyType } from 'tiny-types';\n *\n * class AgeInYears extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Age in years', value, isGreaterThanOrEqualTo(18));\n *     }\n * }\n *\n * @param {number} lowerBound\n * @returns {Predicate<number>}\n ",
-      "start": 227,
-      "end": 646,
+      "start": 236,
+      "end": 655,
       "loc": {
         "start": {
           "line": 14,
@@ -1264,8 +1264,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 647,
-      "end": 653,
+      "start": 656,
+      "end": 662,
       "loc": {
         "start": {
           "line": 29,
@@ -1291,8 +1291,8 @@
         "binop": null
       },
       "value": "function",
-      "start": 654,
-      "end": 662,
+      "start": 663,
+      "end": 671,
       "loc": {
         "start": {
           "line": 29,
@@ -1317,8 +1317,8 @@
         "binop": null
       },
       "value": "isGreaterThanOrEqualTo",
-      "start": 663,
-      "end": 685,
+      "start": 672,
+      "end": 694,
       "loc": {
         "start": {
           "line": 29,
@@ -1342,8 +1342,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 685,
-      "end": 686,
+      "start": 694,
+      "end": 695,
       "loc": {
         "start": {
           "line": 29,
@@ -1368,8 +1368,8 @@
         "binop": null
       },
       "value": "lowerBound",
-      "start": 686,
-      "end": 696,
+      "start": 695,
+      "end": 705,
       "loc": {
         "start": {
           "line": 29,
@@ -1393,8 +1393,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 696,
-      "end": 697,
+      "start": 705,
+      "end": 706,
       "loc": {
         "start": {
           "line": 29,
@@ -1418,8 +1418,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 698,
-      "end": 699,
+      "start": 707,
+      "end": 708,
       "loc": {
         "start": {
           "line": 29,
@@ -1446,8 +1446,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 704,
-      "end": 710,
+      "start": 713,
+      "end": 719,
       "loc": {
         "start": {
           "line": 30,
@@ -1472,8 +1472,8 @@
         "binop": null
       },
       "value": "or",
-      "start": 711,
-      "end": 713,
+      "start": 720,
+      "end": 722,
       "loc": {
         "start": {
           "line": 30,
@@ -1497,8 +1497,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 713,
-      "end": 714,
+      "start": 722,
+      "end": 723,
       "loc": {
         "start": {
           "line": 30,
@@ -1523,8 +1523,8 @@
         "binop": null
       },
       "value": "isEqualTo",
-      "start": 714,
-      "end": 723,
+      "start": 723,
+      "end": 732,
       "loc": {
         "start": {
           "line": 30,
@@ -1548,8 +1548,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 723,
-      "end": 724,
+      "start": 732,
+      "end": 733,
       "loc": {
         "start": {
           "line": 30,
@@ -1574,8 +1574,8 @@
         "binop": null
       },
       "value": "lowerBound",
-      "start": 724,
-      "end": 734,
+      "start": 733,
+      "end": 743,
       "loc": {
         "start": {
           "line": 30,
@@ -1599,8 +1599,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 734,
-      "end": 735,
+      "start": 743,
+      "end": 744,
       "loc": {
         "start": {
           "line": 30,
@@ -1625,8 +1625,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 735,
-      "end": 736,
+      "start": 744,
+      "end": 745,
       "loc": {
         "start": {
           "line": 30,
@@ -1651,8 +1651,8 @@
         "binop": null
       },
       "value": "isGreaterThan",
-      "start": 737,
-      "end": 750,
+      "start": 746,
+      "end": 759,
       "loc": {
         "start": {
           "line": 30,
@@ -1676,8 +1676,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 750,
-      "end": 751,
+      "start": 759,
+      "end": 760,
       "loc": {
         "start": {
           "line": 30,
@@ -1702,8 +1702,8 @@
         "binop": null
       },
       "value": "lowerBound",
-      "start": 751,
-      "end": 761,
+      "start": 760,
+      "end": 770,
       "loc": {
         "start": {
           "line": 30,
@@ -1727,8 +1727,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 761,
-      "end": 762,
+      "start": 770,
+      "end": 771,
       "loc": {
         "start": {
           "line": 30,
@@ -1752,8 +1752,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 762,
-      "end": 763,
+      "start": 771,
+      "end": 772,
       "loc": {
         "start": {
           "line": 30,
@@ -1778,8 +1778,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 763,
-      "end": 764,
+      "start": 772,
+      "end": 773,
       "loc": {
         "start": {
           "line": 30,
@@ -1803,8 +1803,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 765,
-      "end": 766,
+      "start": 774,
+      "end": 775,
       "loc": {
         "start": {
           "line": 31,
@@ -1829,8 +1829,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 767,
-      "end": 767,
+      "start": 776,
+      "end": 776,
       "loc": {
         "start": {
           "line": 32,

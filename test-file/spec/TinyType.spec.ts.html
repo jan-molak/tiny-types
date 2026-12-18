@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,12 +74,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/TinyType.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { JSONObject, JSONPrimitive, TinyType, TinyTypeOf } from &apos;../src&apos;;
-import { expect } from &apos;./expect&apos;;
 
 /** @test {TinyType} */
 describe(&apos;TinyType&apos;, () =&gt; {
@@ -94,11 +93,11 @@ describe(&apos;TinyType&apos;, () =&gt; {
 
                 const firstName = new FirstName(&apos;Jan&apos;);
 
-                expect(firstName.value).to.equal(&apos;Jan&apos;);
-                expect(firstName).to.be.instanceOf(FirstName);
-                expect(firstName).to.be.instanceOf(TinyType);
-                expect(firstName.constructor.name).to.equal(&apos;FirstName&apos;);
-                expect(firstName.toString()).to.equal(&apos;FirstName(value=Jan)&apos;);
+                expect(firstName.value).toEqual(&apos;Jan&apos;);
+                expect(firstName).toBeInstanceOf(FirstName);
+                expect(firstName).toBeInstanceOf(TinyType);
+                expect(firstName.constructor.name).toEqual(&apos;FirstName&apos;);
+                expect(firstName.toString()).toEqual(&apos;FirstName(value=Jan)&apos;);
             });
 
             /** @test {TinyTypeOf} */
@@ -106,8 +105,8 @@ describe(&apos;TinyType&apos;, () =&gt; {
                 class FirstName extends TinyTypeOf&lt;string&gt;() {
                 }
 
-                expect(() =&gt; new FirstName(null as any)).to.throw(&apos;FirstName should be defined&apos;);
-                expect(() =&gt; new FirstName(undefined as any)).to.throw(&apos;FirstName should be defined&apos;);
+                expect(() =&gt; new FirstName(null as any)).toThrow(&apos;FirstName should be defined&apos;);
+                expect(() =&gt; new FirstName(undefined as any)).toThrow(&apos;FirstName should be defined&apos;);
             });
 
             /**
@@ -132,12 +131,12 @@ describe(&apos;TinyType&apos;, () =&gt; {
 
                 const fullName = new FullName(new FirstName(&apos;Jan&apos;), new LastName(&apos;Molak&apos;));
 
-                expect(fullName.firstName.value).to.equal(&apos;Jan&apos;);
-                expect(fullName.lastName.value).to.equal(&apos;Molak&apos;);
-                expect(fullName).to.be.instanceOf(FullName);
-                expect(fullName).to.be.instanceOf(FullName);
-                expect(fullName.constructor.name).to.equal(&apos;FullName&apos;);
-                expect(fullName.toString()).to.equal(&apos;FullName(firstName=FirstName(value=Jan), lastName=LastName(value=Molak))&apos;);
+                expect(fullName.firstName.value).toEqual(&apos;Jan&apos;);
+                expect(fullName.lastName.value).toEqual(&apos;Molak&apos;);
+                expect(fullName).toBeInstanceOf(FullName);
+                expect(fullName).toBeInstanceOf(FullName);
+                expect(fullName.constructor.name).toEqual(&apos;FullName&apos;);
+                expect(fullName.toString()).toEqual(&apos;FullName(firstName=FirstName(value=Jan), lastName=LastName(value=Molak))&apos;);
             });
 
             /**
@@ -167,7 +166,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
 
                 const event = new AccountCreated(new UserName(&apos;jan-molak&apos;), new Timestamp(now));
 
-                expect(event.toString()).to.equal(
+                expect(event.toString()).toEqual(
                     &apos;AccountCreated(username=UserName(value=jan-molak), value=Timestamp(value=2018-03-12T00:30:00.000Z))&apos;,
                 );
             });
@@ -188,7 +187,8 @@ describe(&apos;TinyType&apos;, () =&gt; {
             }
 
             class Postcode extends TinyType {
-                constructor(public readonly area: Area,
+                constructor(
+                    public readonly area: Area,
                     public readonly district: District,
                     public readonly sector: Sector,
                     public readonly unit: Unit,
@@ -200,7 +200,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
             it(&apos;mentions the class and its properties&apos;, () =&gt; {
                 const area = new Area(&apos;GU&apos;);
 
-                expect(area.toString()).to.equal(&apos;Area(value=GU)&apos;);
+                expect(area.toString()).toEqual(&apos;Area(value=GU)&apos;);
             });
 
             it(&apos;mentions the class and its fields, but not the methods&apos;, () =&gt; {
@@ -215,7 +215,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                 const p = new Person(&apos;James&apos;);
 
                 expect(p.toString())
-                    .to.equal(&apos;Person(name=James)&apos;);
+                    .toEqual(&apos;Person(name=James)&apos;);
             });
 
             it(&apos;only cares about the fields, not the methods&apos;, () =&gt; {
@@ -227,7 +227,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                 );
 
                 expect(postcode.toString())
-                    .to.equal(&apos;Postcode(area=Area(value=GU), district=District(value=15), sector=Sector(value=9), unit=Unit(value=NZ))&apos;);
+                    .toEqual(&apos;Postcode(area=Area(value=GU), district=District(value=15), sector=Sector(value=9), unit=Unit(value=NZ))&apos;);
             });
 
             it(&apos;prints the array-type properties&apos;, () =&gt; {
@@ -237,10 +237,10 @@ describe(&apos;TinyType&apos;, () =&gt; {
                 class Names extends TinyTypeOf&lt;Name[]&gt;() {
                 }
 
-                const names = new Names([new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;)]);
+                const names = new Names([ new Name(&apos;Alice&apos;), new Name(&apos;Bob&apos;) ]);
 
                 expect(names.toString())
-                    .to.equal(&apos;Names(value=Array(Name(value=Alice), Name(value=Bob)))&apos;);
+                    .toEqual(&apos;Names(value=Array(Name(value=Alice), Name(value=Bob)))&apos;);
             });
 
             it(&apos;prints the object-type properties&apos;, () =&gt; {
@@ -250,7 +250,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                 const dictionary = new Dictionary({ greeting: &apos;Hello&apos;, subject: &apos;World&apos; });
 
                 expect(dictionary.toString())
-                    .to.equal(&apos;Dictionary(value=Object(greeting=Hello, subject=World))&apos;);
+                    .toEqual(&apos;Dictionary(value=Object(greeting=Hello, subject=World))&apos;);
             });
         });
 
@@ -267,7 +267,8 @@ describe(&apos;TinyType&apos;, () =&gt; {
             }
 
             class Person extends TinyType {
-                constructor(public readonly firstName: FirstName,
+                constructor(
+                    public readonly firstName: FirstName,
                     public readonly lastName: LastName,
                     public readonly age: Age,
                 ) {
@@ -283,18 +284,18 @@ describe(&apos;TinyType&apos;, () =&gt; {
 
             describe(&apos;::toJSON&apos;, () =&gt; {
 
-                given&lt;TinyType &amp; { value: any }&gt;(
+                it.each&lt;TinyType &amp; { value: any }&gt;([
                     new FirstName(&apos;Bruce&apos;),
                     new Age(55),
-                ).it(&apos;should serialise a single-value TinyType to just its value&apos;, input =&gt; {
-                    expect(input.toJSON()).to.equal(input.value);
+                ])(&apos;should serialise a single-value TinyType to just its value&apos;, input =&gt; {
+                    expect(input.toJSON()).toEqual(input.value);
                 });
 
                 it(&apos;should serialise a complex TinyType recursively&apos;, () =&gt; {
 
                     const person = new Person(new FirstName(&apos;Bruce&apos;), new LastName(&apos;Smith&apos;), new Age(55));
 
-                    expect(person.toJSON()).to.deep.equal({
+                    expect(person.toJSON()).toEqual({
                         firstName: &apos;Bruce&apos;,
                         lastName: &apos;Smith&apos;,
                         age: 55,
@@ -307,7 +308,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                         new Person(new FirstName(&apos;Bruce&apos;), new LastName(&apos;Smith&apos;), new Age(55)),
                     ]);
 
-                    expect(people.toJSON()).to.deep.equal([{
+                    expect(people.toJSON()).toEqual([ {
                         firstName: &apos;Alice&apos;,
                         lastName: &apos;Jones&apos;,
                         age: 62,
@@ -315,7 +316,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                         firstName: &apos;Bruce&apos;,
                         lastName: &apos;Smith&apos;,
                         age: 55,
-                    }]);
+                    } ]);
                 });
 
                 it(`should serialise undefined array values as null`, () =&gt; {
@@ -325,7 +326,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                         new FirstName(&apos;Cecil&apos;),
                     ]);
 
-                    expect(firstNames.toJSON()).to.deep.equal([
+                    expect(firstNames.toJSON()).toEqual([
                         &apos;Alice&apos;,
                         null,
                         &apos;Cecil&apos;,
@@ -340,7 +341,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                         env: &apos;prod&apos;,
                     });
 
-                    expect(parameters.toJSON()).to.deep.equal({
+                    expect(parameters.toJSON()).toEqual({
                         env: &apos;prod&apos;,
                     });
                 });
@@ -355,7 +356,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                         objectEntry: { key: &apos;value&apos; },
                     })));
 
-                    expect(parameters.toJSON()).to.deep.equal({
+                    expect(parameters.toJSON()).toEqual({
                         stringEntry: &apos;prod&apos;,
                         numberEntry: 42,
                         objectEntry: { key: &apos;value&apos; },
@@ -366,9 +367,9 @@ describe(&apos;TinyType&apos;, () =&gt; {
                     class Notes extends TinyTypeOf&lt;Set&lt;string&gt;&gt;() {
                     }
 
-                    const parameters = new Notes(new Set([&apos;apples&apos;, &apos;bananas&apos;, &apos;cucumbers&apos;]));
+                    const parameters = new Notes(new Set([ &apos;apples&apos;, &apos;bananas&apos;, &apos;cucumbers&apos; ]));
 
-                    expect(parameters.toJSON()).to.deep.equal([&apos;apples&apos;, &apos;bananas&apos;, &apos;cucumbers&apos;]);
+                    expect(parameters.toJSON()).toEqual([ &apos;apples&apos;, &apos;bananas&apos;, &apos;cucumbers&apos; ]);
                 });
 
                 it(`should serialise an Error as its stack trace`, () =&gt; {
@@ -379,9 +380,9 @@ describe(&apos;TinyType&apos;, () =&gt; {
 
                     const customError = new CustomError(error);
 
-                    expect(customError.toJSON()).to.deep.equal({
-                        message:    &apos;example error&apos;,
-                        stack:      error.stack,
+                    expect(customError.toJSON()).toEqual({
+                        message: &apos;example error&apos;,
+                        stack: error.stack,
                     });
                 });
 
@@ -391,8 +392,8 @@ describe(&apos;TinyType&apos;, () =&gt; {
                             username: string;
                             password: string;
                         },
-                        names:  Set&lt;FirstName&gt;;
-                        age:    Map&lt;FirstName, Age&gt;;
+                        names: Set&lt;FirstName&gt;;
+                        age: Map&lt;FirstName, Age&gt;;
                     }
 
                     class Notes extends TinyTypeOf&lt;NotesType&gt;() {
@@ -418,7 +419,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                         age
                     });
 
-                    expect(notes.toJSON()).to.deep.equal({
+                    expect(notes.toJSON()).toEqual({
                         authCredentials: {
                             username: &apos;Alice&apos;,
                             password: &apos;P@ssw0rd!&apos;,
@@ -446,7 +447,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
                         undefinedValue: undefined,
                     });
 
-                    expect(notes.toJSON()).to.deep.equal({
+                    expect(notes.toJSON()).toEqual({
                         nullValue: null,
                         undefinedValue: undefined,
                     });
@@ -458,7 +459,7 @@ describe(&apos;TinyType&apos;, () =&gt; {
 
                     const tt = new TT(Number.NaN);
 
-                    expect(tt.toJSON()).to.equal(&apos;null&apos;);
+                    expect(tt.toJSON()).toEqual(&apos;null&apos;);
                 });
             });
         });
@@ -509,7 +510,8 @@ describe(&apos;TinyType&apos;, () =&gt; {
                     Age.fromJSON(v.age),
                 );
 
-                constructor(public readonly firstName: FirstName,
+                constructor(
+                    public readonly firstName: FirstName,
                     public readonly lastName: LastName,
                     public readonly age: Age,
                 ) {
@@ -524,15 +526,13 @@ describe(&apos;TinyType&apos;, () =&gt; {
             it(&apos;custom fromJSON can de-serialise a serialised single-value TinyType&apos;, () =&gt; {
                 const firstName = new FirstName(&apos;Jan&apos;);
 
-                // tslint:disable-next-line:no-unused-expression
-                expect(FirstName.fromJSON(firstName.toJSON()).equals(firstName)).to.be.true;
+                expect(FirstName.fromJSON(firstName.toJSON()).equals(firstName)).toEqual(true);
             });
 
             it(&apos;custom fromJSON can recursively de-serialise a serialised complex TinyType&apos;, () =&gt; {
                 const person = new Person(new FirstName(&apos;Bruce&apos;), new LastName(&apos;Smith&apos;), new Age(55));
 
-                // tslint:disable-next-line:no-unused-expression
-                expect(Person.fromJSON(person.toJSON()).equals(person)).to.be.true;
+                expect(Person.fromJSON(person.toJSON()).equals(person)).toEqual(true);
             });
         });
     });

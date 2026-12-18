@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,27 +74,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/predicates/isPlainObject.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { ensure, isPlainObject, isString, property } from &apos;../../src&apos;;
-import { expect } from &apos;../expect&apos;;
 
 describe(&apos;predicates&apos;, () =&gt; {
 
     /** @test {isPlainObject} */
     describe(&apos;::isPlainObject&apos;, () =&gt; {
 
-        given([
+        it.each([
             {},
             { &apos;name&apos;: &apos;Alice&apos; },
             Object.create({}),
             Object.create(Object.prototype),
             Object.create(null),
-        ]).
-        it(&apos;ensures that the argument is a plain object&apos;, (value: any) =&gt; {
-            expect(() =&gt; ensure(&apos;value&apos;, value, isPlainObject())).to.not.throw();
+        ])(&apos;ensures that the argument is a plain object&apos;, (value: any) =&gt; {
+            expect(() =&gt; ensure(&apos;value&apos;, value, isPlainObject())).not.toThrow();
         });
 
         class Person {
@@ -100,7 +98,7 @@ describe(&apos;predicates&apos;, () =&gt; {
             }
         }
 
-        given([
+        it.each([
             undefined,
             null,
             [],
@@ -108,10 +106,9 @@ describe(&apos;predicates&apos;, () =&gt; {
             5,
             &apos;name&apos;,
             new Person(&apos;Jan&apos;),
-            () =&gt; {},               // eslint-disable-line @typescript-eslint/no-empty-function
-        ]).
-        it(&apos;complains if the value is not a plain object&apos;, (value: any) =&gt; {
-            expect(() =&gt; ensure(&apos;value&apos;, value, isPlainObject())).to.throw(`value should be a plain object`);
+            () =&gt; {},
+        ])(&apos;complains if the value is not a plain object&apos;, (value: any) =&gt; {
+            expect(() =&gt; ensure(&apos;value&apos;, value, isPlainObject())).toThrow(`value should be a plain object`);
         });
 
         it(&apos;is generic&apos;, () =&gt; {
@@ -123,7 +120,7 @@ describe(&apos;predicates&apos;, () =&gt; {
 
             expect(() =&gt; {
                 ensure(&apos;person&apos;, person, isPlainObject&lt;Person&gt;(), property(&apos;name&apos;, isString()))
-            }).to.not.throw();
+            }).not.toThrow();
         });
     });
 });

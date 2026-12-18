@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,10 +74,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/predicates/isInstanceOf.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { Predicate } from &apos;./Predicate&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { isTinyType, isTinyTypeOf } from &apos;../TinyType.js&apos;;
+import { Predicate } from &apos;./Predicate.js&apos;;
 
 /**
- * @desc Ensures that the `value` is an instance of `type`
+ * @desc Symbol used to brand instances for cross-module identification.
+ * Uses Symbol.for() to ensure the same symbol is returned across ESM/CJS boundaries.
+ */
+const TYPE_BRAND_PREFIX = &apos;tiny-types/instance/&apos;;
+
+/**
+ * @desc Ensures that the `value` is an instance of `type`.
+ * This predicate handles the dual-package hazard where the same class loaded
+ * from different module formats (ESM/CJS) creates distinct constructor functions.
  *
  * @example
  * import { ensure, isInstanceOf, TinyType } from &apos;tiny-types&apos;;
@@ -90,7 +101,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  * @returns {Predicate&lt;T&gt;}
  */
 export function isInstanceOf&lt;T&gt;(type: new (...args: any[]) =&gt; T): Predicate&lt;T&gt; {
-    return Predicate.to(`be instance of ${type.name}`, (value: T) =&gt; value instanceof type);
+    return Predicate.to(`be instance of ${type.name}`, (value: T) =&gt; {
+        // First try native instanceof (works when same module format)
+        if (value instanceof type) {
+            return true;
+        }
+
+        // For TinyType subclasses, use the cross-module check
+        if (isTinyTypeSubclass(type) &amp;&amp; isTinyType(value)) {
+            // Cast needed for abstract constructor compatibility
+            return isTinyTypeOf(value, type as any);
+        }
+
+        // For non-TinyType classes, fall back to brand-based check
+        return checkBrand(value, type);
+    });
+}
+
+/**
+ * @desc Checks if a constructor is a TinyType subclass
+ */
+function isTinyTypeSubclass(type: new (...args: any[]) =&gt; unknown): boolean {
+    let proto = type.prototype;
+    while (proto !== null) {
+        if (proto.constructor &amp;&amp; proto.constructor.name === &apos;TinyType&apos;) {
+            return true;
+        }
+        proto = Object.getPrototypeOf(proto);
+    }
+    return false;
+}
+
+/**
+ * @desc Checks if a value has been branded with the given type name.
+ * This is a fallback for non-TinyType classes that may also suffer from
+ * the dual-package hazard.
+ */
+function checkBrand(value: unknown, type: new (...args: any[]) =&gt; unknown): boolean {
+    if (value === null || typeof value !== &apos;object&apos;) {
+        return false;
+    }
+
+    const brandSymbol = Symbol.for(`${TYPE_BRAND_PREFIX}${type.name}`);
+    return (value as any)[brandSymbol] === true;
 }
 </code></pre>
 

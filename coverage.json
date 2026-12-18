@@ -1,11 +1,11 @@
 {
-  "coverage": "71.9%",
-  "expectCount": 121,
-  "actualCount": 87,
+  "coverage": "75.37%",
+  "expectCount": 134,
+  "actualCount": 101,
   "files": {
     "src/TinyType.ts": {
-      "expectCount": 5,
-      "actualCount": 5,
+      "expectCount": 10,
+      "actualCount": 10,
       "undocumentLines": []
     },
     "src/check.ts": {
@@ -24,20 +24,19 @@
       "undocumentLines": []
     },
     "src/objects/deprecated.ts": {
-      "expectCount": 3,
-      "actualCount": 3,
+      "expectCount": 7,
+      "actualCount": 7,
       "undocumentLines": []
     },
     "src/objects/equal.ts": {
-      "expectCount": 11,
-      "actualCount": 5,
+      "expectCount": 12,
+      "actualCount": 7,
       "undocumentLines": [
-        30,
         31,
         32,
-        51,
+        33,
         52,
-        53
+        91
       ]
     },
     "src/objects/isObject.ts": {
@@ -208,8 +207,8 @@
       "undocumentLines": []
     },
     "src/predicates/isInstanceOf.ts": {
-      "expectCount": 1,
-      "actualCount": 1,
+      "expectCount": 4,
+      "actualCount": 4,
       "undocumentLines": []
     },
     "src/predicates/isInteger.ts": {

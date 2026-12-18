@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,26 +74,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/pattern-matching/StringMatcher.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { StringMatcher } from &apos;../../src/pattern-matching&apos;;
-import { expect } from &apos;../expect&apos;;
 
 describe(&apos;pattern-matching&apos;, () =&gt; {
     describe(&apos;StringMatcher&apos;, () =&gt; {
 
-        given(
+        it.each([
             [&apos;hello&apos;, &apos;matched a regular expression&apos;],
             [&apos;hello world&apos;, &apos;matched the identity matcher&apos;],
-        ).it(&apos;matches string and regular expressions&apos;, (input: string, expected_result: string) =&gt; {
+        ])(&apos;matches string and regular expressions&apos;, (input: string, expected_result: string) =&gt; {
             const result = new StringMatcher(input)
                 .when(&apos;hello world&apos;, _ =&gt; `matched the identity matcher`)
                 .when(/^[Hh]ello.*$/, _ =&gt; `matched a regular expression`)
                 .else(_ =&gt; `else, received &quot;${_}&quot;`);
 
-            expect(result).to.equal(expected_result);
+            expect(result).toEqual(expected_result);
         });
     });
 });

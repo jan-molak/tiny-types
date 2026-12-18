@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,19 +74,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/objects/deprecated.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import * as sinon from &apos;sinon&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it, vi } from &apos;vitest&apos;;
 
 import { deprecated } from &apos;../../src/objects&apos;;
-import { expect } from &apos;../expect&apos;;
 
 /** @test {deprecated} */
 describe(&apos;deprecated&apos;, () =&gt; {
 
     describe(&apos;when used to annotate a class&apos;, () =&gt; {
         it(&apos;logs a warning when the class is constructed&apos;, () =&gt; {
-            const consoleWarn = sinon.spy();
+            const consoleWarn = vi.fn();
 
             @deprecated(undefined, consoleWarn)
             class Foo {
@@ -93,11 +92,11 @@ describe(&apos;deprecated&apos;, () =&gt; {
             const foo_ = new Foo();
 
             expect(consoleWarn)
-                .to.have.been.calledWith(&apos;Foo has been deprecated.&apos;);
+                .toHaveBeenCalledWith(&apos;Foo has been deprecated.&apos;);
         });
 
         it(&apos;can provide additional suggestion on what other class should be used instead&apos;, () =&gt; {
-            const consoleWarn = sinon.spy();
+            const consoleWarn = vi.fn();
 
             @deprecated(&apos;Please use Bar instead.&apos;, consoleWarn)
             class Foo {
@@ -106,11 +105,11 @@ describe(&apos;deprecated&apos;, () =&gt; {
             const foo_ = new Foo();
 
             expect(consoleWarn)
-                .to.have.been.calledWith(&apos;Foo has been deprecated. Please use Bar instead.&apos;);
+                .toHaveBeenCalledWith(&apos;Foo has been deprecated. Please use Bar instead.&apos;);
         });
 
         it(&apos;maintains the type and behaviour of the annotated class&apos;, () =&gt; {
-            const consoleWarn = sinon.spy();
+            const consoleWarn = vi.fn();
 
             @deprecated(&apos;Please use Client instead.&apos;, consoleWarn)
             class Person {
@@ -121,16 +120,18 @@ describe(&apos;deprecated&apos;, () =&gt; {
             const p = new Person(&apos;Alice&apos;);
 
             expect(consoleWarn)
-                .to.have.been.calledWith(&apos;Person has been deprecated. Please use Client instead.&apos;);
+                .toHaveBeenCalledWith(&apos;Person has been deprecated. Please use Client instead.&apos;);
 
-            expect(p).to.be.instanceOf(Person);
+            expect(p).toBeInstanceOf(Person);
+            expect(p.name).toEqual(&apos;Alice&apos;);
+            expect(Person.name).toEqual(&apos;Person&apos;);
         });
     });
 
     describe(&apos;when used to annotate a method&apos;, () =&gt; {
 
         it(&apos;logs a warning when the method is used&apos;, () =&gt; {
-            const consoleWarn = sinon.spy();
+            const consoleWarn = vi.fn();
 
             class Person {
                 @deprecated(&apos;&apos;, consoleWarn)
@@ -142,11 +143,11 @@ describe(&apos;deprecated&apos;, () =&gt; {
             p.greet();
 
             expect(consoleWarn)
-                .to.have.been.calledWith(&apos;Person#greet has been deprecated.&apos;);
+                .toHaveBeenCalledWith(&apos;Person#greet has been deprecated.&apos;);
         });
 
         it(&apos;can provide additional suggestion on what other method should be used instead&apos;, () =&gt; {
-            const consoleWarn = sinon.spy();
+            const consoleWarn = vi.fn();
 
             class Person {
 
@@ -159,11 +160,11 @@ describe(&apos;deprecated&apos;, () =&gt; {
             p.greet();
 
             expect(consoleWarn)
-                .to.have.been.calledWith(&apos;Person#greet has been deprecated. Please use Person#welcome instead.&apos;);
+                .toHaveBeenCalledWith(&apos;Person#greet has been deprecated. Please use Person#welcome instead.&apos;);
         });
 
         it(&apos;maintains the behaviour of the annotated method&apos;, () =&gt; {
-            const consoleWarn = sinon.spy();
+            const consoleWarn = vi.fn();
 
             class Person {
                 constructor(public readonly name: string) {
@@ -177,20 +178,114 @@ describe(&apos;deprecated&apos;, () =&gt; {
 
             const p = new Person(&apos;Alice&apos;);
 
-            expect(p.greet(&apos;Hi&apos;)).to.equal(&apos;Hi, my name is Alice&apos;);
+            expect(p.greet(&apos;Hi&apos;)).toEqual(&apos;Hi, my name is Alice&apos;);
 
             expect(consoleWarn)
-                .to.have.been.calledWith(&apos;Person#greet has been deprecated. Please use Person#welcome instead.&apos;);
+                .toHaveBeenCalledWith(&apos;Person#greet has been deprecated. Please use Person#welcome instead.&apos;);
+        });
+
+        it(&apos;works with static methods&apos;, () =&gt; {
+            const consoleWarn = vi.fn();
+
+            class Person {
+                @deprecated(&apos;Please use Person.create instead.&apos;, consoleWarn)
+                static of(name: string) {
+                    return new Person(name);
+                }
+
+                constructor(public readonly name: string) {
+                }
+            }
+
+            const p = Person.of(&apos;Alice&apos;);
+
+            expect(p.name).toEqual(&apos;Alice&apos;);
+            expect(consoleWarn)
+                .toHaveBeenCalledWith(&apos;Person.of has been deprecated. Please use Person.create instead.&apos;);
+        });
+
+        it(&apos;reports the class the method is declared on, even when called on a subclass&apos;, () =&gt; {
+            const consoleWarn = vi.fn();
+
+            class Person {
+                @deprecated(&apos;&apos;, consoleWarn)
+                greet() { return null; }
+            }
+
+            class Employee extends Person {}
+
+            new Employee().greet();
+
+            expect(consoleWarn)
+                .toHaveBeenCalledWith(&apos;Person#greet has been deprecated.&apos;);
+        });
+    });
+
+    describe(&apos;when a deprecated method is called without its object&apos;, () =&gt; {
+
+        it(&apos;logs a warning with the method name only&apos;, () =&gt; {
+            const consoleWarn = vi.fn();
+
+            class Person {
+                @deprecated(&apos;&apos;, consoleWarn)
+                greet() { return &apos;hello&apos;; }
+            }
+
+            const greet = new Person().greet;
+
+            expect(greet()).toEqual(&apos;hello&apos;);
+            expect(consoleWarn)
+                .toHaveBeenCalledWith(&apos;greet has been deprecated.&apos;);
+        });
+
+        it(&apos;falls back to the method name when called on an unrelated object&apos;, () =&gt; {
+            const consoleWarn = vi.fn();
+
+            class Person {
+                @deprecated(&apos;&apos;, consoleWarn)
+                greet() { return &apos;hello&apos;; }
+            }
+
+            expect(new Person().greet.call({})).toEqual(&apos;hello&apos;);
+            expect(consoleWarn)
+                .toHaveBeenCalledWith(&apos;greet has been deprecated.&apos;);
+        });
+    });
+
+    describe(&apos;when used to wrap a function&apos;, () =&gt; {
+
+        it(&apos;logs a warning when the function is called and maintains its behaviour&apos;, () =&gt; {
+            const consoleWarn = vi.fn();
+
+            const largest = deprecated(&apos;Please use Math.max instead.&apos;, consoleWarn)(Math.max);
+
+            expect(largest(2, 3)).toEqual(3);
+            expect(consoleWarn)
+                .toHaveBeenCalledWith(&apos;max has been deprecated. Please use Math.max instead.&apos;);
         });
     });
 
     describe(&apos;when used incorrectly&apos;, () =&gt; {
 
-        it(&apos;complains&apos;, () =&gt; {
-            expect(() =&gt; deprecated(&apos;something that does not make sense&apos;)(42))
-                .to.throw(`Only a class, method or function can be marked as deprecated. number given.`);
+        it(&apos;complains when applied to something other than a class or a method&apos;, () =&gt; {
+            const consoleWarn = vi.fn();
+
+            expect(() =&gt; {
+                class Person {
+                    // @ts-expect-error deprecated can&apos;t be applied to fields
+                    @deprecated(&apos;something that does not make sense&apos;, consoleWarn)
+                    name = &apos;Alice&apos;;
+                }
+
+                return new Person();
+            }).toThrow(&apos;Only a class, method or function can be marked as deprecated. field given.&apos;);
         });
-    })
+
+        it(&apos;complains when given something other than a function&apos;, () =&gt; {
+            expect(() =&gt; deprecated(&apos;something that does not make sense&apos;)(42 as any))
+                .toThrow(&apos;Only a class, method or function can be marked as deprecated. number given.&apos;);
+        });
+    });
 });
 </code></pre>
 

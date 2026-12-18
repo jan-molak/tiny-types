@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,13 +74,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/pattern-matching/ObjectMatcher.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { TinyType } from &apos;../../src&apos;;
 import { ObjectMatcher } from &apos;../../src/pattern-matching&apos;;
-import { expect } from &apos;../expect&apos;;
 
 describe(&apos;pattern-matching&apos;, () =&gt; {
     describe(&apos;ObjectMatcher&apos;, () =&gt; {
@@ -97,40 +96,40 @@ describe(&apos;pattern-matching&apos;, () =&gt; {
                 }
             }
 
-            given(
-                [new Name(&apos;Jan&apos;), `matched &quot;Jan&quot;`],
-                [new Name(&apos;John&apos;), `matched &quot;John&quot;`],
-                [new Name(&apos;Sara&apos;), `else, received &quot;Name(value=Sara)&quot;`],
-            ).it(&apos;matches equal objects&apos;, (input: Name, expectedMessage: string) =&gt; {
+            it.each([
+                [ new Name(&apos;Jan&apos;), `matched &quot;Jan&quot;` ],
+                [ new Name(&apos;John&apos;), `matched &quot;John&quot;` ],
+                [ new Name(&apos;Sara&apos;), `else, received &quot;Name(value=Sara)&quot;` ],
+            ])(&apos;matches equal objects&apos;, (input: Name, expectedMessage: string) =&gt; {
                 const result = new ObjectMatcher&lt;TinyType, string&gt;(input)
                     .when(new Name(&apos;Jan&apos;), _ =&gt; `matched &quot;Jan&quot;`)
                     .when(new Name(&apos;John&apos;), _ =&gt; `matched &quot;John&quot;`)
-                    .else(_ =&gt; `else, received &quot;${_}&quot;`);
+                    .else(_ =&gt; `else, received &quot;${ _ }&quot;`);
 
-                expect(result).to.equal(expectedMessage);
+                expect(result).toEqual(expectedMessage);
             });
 
             it(&apos;matches identical objects&apos;, () =&gt; {
-                const input = {field: &apos;value&apos;};
+                const input = { field: &apos;value&apos; };
 
                 const result = new ObjectMatcher(input)
                     .when(input, _ =&gt; `matched by identity`)
-                    .else(_ =&gt; `else, received &quot;${_}&quot;`);
+                    .else(_ =&gt; `else, received &quot;${ _ }&quot;`);
 
-                expect(result).to.equal(`matched by identity`);
+                expect(result).toEqual(`matched by identity`);
             });
 
-            given(
-                [new Name(&apos;Jan&apos;), `matched by equality`],
-                [new Name(&apos;John&apos;), `matched by type`],
-                [new EmailAddress(&apos;jan@example.com&apos;), `else, received &quot;EmailAddress(value=jan@example.com)&quot;`],
-            ).it(&apos;can be mixed&apos;, (input: Name, expectedMessage: string) =&gt; {
+            it.each([
+                [ new Name(&apos;Jan&apos;), `matched by equality` ],
+                [ new Name(&apos;John&apos;), `matched by type` ],
+                [ new EmailAddress(&apos;jan@example.com&apos;), `else, received &quot;EmailAddress(value=jan@example.com)&quot;` ],
+            ])(&apos;can be mixed&apos;, (input: Name, expectedMessage: string) =&gt; {
                 const result = new ObjectMatcher&lt;TinyType, string&gt;(input)
                     .when(new Name(&apos;Jan&apos;), _ =&gt; `matched by equality`)
                     .when(Name, _ =&gt; `matched by type`)
-                    .else(_ =&gt; `else, received &quot;${_}&quot;`);
+                    .else(_ =&gt; `else, received &quot;${ _ }&quot;`);
 
-                expect(result).to.equal(expectedMessage);
+                expect(result).toEqual(expectedMessage);
             });
         });
 
@@ -147,9 +146,11 @@ describe(&apos;pattern-matching&apos;, () =&gt; {
             }
 
             class AccountConfirmed extends DomainEvent {
-                constructor(public readonly account_name: string,
+                constructor(
+                    public readonly account_name: string,
                     public readonly email: string,
-                    timestamp: Date,) {
+                    timestamp: Date,
+                ) {
                     super(timestamp);
                 }
             }
@@ -157,7 +158,7 @@ describe(&apos;pattern-matching&apos;, () =&gt; {
             class UnclassifiedEvent extends DomainEvent {
             }
 
-            given(
+            it.each([
                 [
                     new AccountCreated(&apos;jan-molak&apos;, new Date()),
                     `AccountCreated`,
@@ -170,20 +171,20 @@ describe(&apos;pattern-matching&apos;, () =&gt; {
                     new UnclassifiedEvent(new Date()),
                     `UnclassifiedEvent`,
                 ],
-            ).it(&apos;matches object by constructor function&apos;, (input: DomainEvent, expected_result: string) =&gt; {
+            ])(&apos;matches object by constructor function&apos;, (input: DomainEvent, expected_result: string) =&gt; {
 
                 const result = new ObjectMatcher&lt;DomainEvent, string&gt;(input)
                     .when(AccountCreated, _ =&gt; `AccountCreated`)
                     .when(AccountConfirmed, _ =&gt; `AccountConfirmed`)
                     .when(DomainEvent, _ =&gt; `UnclassifiedEvent`)
-                    .else(_ =&gt; `else, received &quot;${_}&quot;`);
+                    .else(_ =&gt; `else, received &quot;${ _ }&quot;`);
 
-                expect(result).to.equal(expected_result);
+                expect(result).toEqual(expected_result);
             });
 
             // todo: mixed constructor/tiny?
 
-            given(
+            it.each([
                 [
                     new AccountCreated(&apos;jan-molak&apos;, new Date()),
                     `Account created for jan-molak`,
@@ -196,15 +197,19 @@ describe(&apos;pattern-matching&apos;, () =&gt; {
                     new UnclassifiedEvent(new Date()),
                     `Some DomainEvent received`,
                 ],
-            ).it(&apos;matches object by constructor function&apos;, (input: DomainEvent, expected_result: string) =&gt; {
+            ])(&apos;matches object by constructor function&apos;, (input: DomainEvent, expected_result: string) =&gt; {
 
                 const result = new ObjectMatcher&lt;DomainEvent, string&gt;(input)
-                    .when(AccountCreated, ({account_name}: AccountCreated) =&gt; `Account created for ${ account_name }`)
-                    .when(AccountConfirmed, ({account_name, email}: AccountConfirmed) =&gt; `Account confirmed for ${ account_name } at ${ email }`)
-                    .when(DomainEvent, ({timestamp}: DomainEvent) =&gt; `Some DomainEvent received`)
-                    .else(_ =&gt; `else, received &quot;${_}&quot;`);
+                    .when(AccountCreated, ({ account_name }: AccountCreated) =&gt; {
+                        return `Account created for ${ account_name }`;
+                    })
+                    .when(AccountConfirmed, ({ account_name, email }: AccountConfirmed) =&gt; {
+                        return `Account confirmed for ${ account_name } at ${ email }`;
+                    })
+                    .when(DomainEvent, ({ timestamp }: DomainEvent) =&gt; `Some DomainEvent received`)
+                    .else(_ =&gt; `else, received &quot;${ _ }&quot;`);
 
-                expect(result).to.equal(expected_result);
+                expect(result).toEqual(expected_result);
             });
         });
     });

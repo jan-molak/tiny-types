@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,25 +74,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/objects/significantFields.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { significantFieldsOf } from &apos;../../src/objects&apos;;
-import { expect } from &apos;../expect&apos;;
 
 /** @test {significantFields} */
 describe(&apos;significantFields&apos;, () =&gt; {
     it(&apos;returns the names of private and public member fields of an instantiated object&apos;, () =&gt; {
         class Person {
             private age = 42;
-            constructor(public readonly firstName: string, private readonly lastName: string) {}
+
+            constructor(public readonly firstName: string, private readonly lastName: string) {
+            }
+
             toString() {
-                return `${this.firstName} ${this.lastName} ${this.age}`;
+                return `${ this.firstName } ${ this.lastName } ${ this.age }`;
             }
         }
 
         const p = new Person(&apos;John&apos;, &apos;Smith&apos;);
 
-        expect(significantFieldsOf(p)).contain.members([&apos;firstName&apos;, &apos;lastName&apos;, &apos;age&apos;]);
+        expect(significantFieldsOf(p)).toEqual([ &apos;age&apos;, &apos;firstName&apos;, &apos;lastName&apos; ]);
     });
 
     it(`returns the names of object&apos;s fields`, () =&gt; {
@@ -101,13 +105,13 @@ describe(&apos;significantFields&apos;, () =&gt; {
             toString: () =&gt; `some string`,
         };
 
-        expect(significantFieldsOf(p)).contain.members([&apos;firstName&apos;, &apos;lastName&apos;, &apos;age&apos;]);
+        expect(significantFieldsOf(p)).toEqual([ &apos;age&apos;, &apos;firstName&apos;, &apos;lastName&apos; ]);
     });
 
     it(`returns the keys of an array`, () =&gt; {
         const list = [ &apos;a&apos;, &apos;b&apos;, &apos;c&apos; ];
 
-        expect(significantFieldsOf(list)).contain.members([ &apos;0&apos;, &apos;1&apos;, &apos;2&apos;, &apos;length&apos; ]);
+        expect(significantFieldsOf(list)).toEqual([ &apos;0&apos;, &apos;1&apos;, &apos;2&apos;, &apos;length&apos; ]);
     });
 });
 </code></pre>

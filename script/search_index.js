@@ -1,38 +1,50 @@
 window.esdocSearchIndex = [
   [
     "match src/match.ts~match,match",
-    "test-file/spec/match.spec.ts.html#lineNumber7",
+    "test-file/spec/match.spec.ts.html#lineNumber5",
     "",
     "test"
   ],
   [
     "match src/match.ts~match,match",
-    "test-file/spec/match.spec.ts.html#lineNumber9",
+    "test-file/spec/match.spec.ts.html#lineNumber7",
     " default rules",
     "test"
   ],
   [
     "",
-    "test-file/spec/match.spec.ts.html#lineNumber10",
+    "test-file/spec/match.spec.ts.html#lineNumber8",
     " default rules ",
     "test"
   ],
   [
     "",
-    "test-file/spec/match.spec.ts.html#lineNumber17",
+    "test-file/spec/match.spec.ts.html#lineNumber15",
     " default rules ",
     "test"
   ],
   [
     "",
-    "test-file/spec/match.spec.ts.html#lineNumber25",
+    "test-file/spec/match.spec.ts.html#lineNumber23",
     " when selecting a matcher",
     "test"
   ],
   [
     "match tinytype tinytypeof src/match.ts~match,match src/tinytype.ts~tinytype,tinytype src/tinytype.ts~tinytypeof,tinytypeof",
-    "test-file/spec/match.spec.ts.html#lineNumber75",
+    "test-file/spec/match.spec.ts.html#lineNumber76",
     " when working with TinyTypes",
+    "test"
+  ],
+  [
+    "ensure src/ensure.ts~ensure,ensure",
+    "test-file/spec/ensure.spec.ts.html#lineNumber4",
+    "::ensure",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/ensure.spec.ts.html#lineNumber5",
+    "::ensure ",
     "test"
   ],
   [
@@ -216,6 +228,18 @@ window.esdocSearchIndex = [
     "function"
   ],
   [
+    "tiny-types/lib/tinytype~istinytype",
+    "function/index.html#static-function-isTinyType",
+    "<span>isTinyType</span> <span class=\"search-result-import-path\">tiny-types/lib/TinyType</span>",
+    "function"
+  ],
+  [
+    "tiny-types/lib/tinytype~istinytypeof",
+    "function/index.html#static-function-isTinyTypeOf",
+    "<span>isTinyTypeOf</span> <span class=\"search-result-import-path\">tiny-types/lib/TinyType</span>",
+    "function"
+  ],
+  [
     "tiny-types/lib/match~match",
     "function/index.html#static-function-match",
     "<span>match</span> <span class=\"search-result-import-path\">tiny-types/lib/match</span>",
@@ -295,115 +319,115 @@ window.esdocSearchIndex = [
   ],
   [
     "jsonvalue jsonvalue,jsonvalue",
-    "test-file/spec/json.spec.ts.html#lineNumber29",
+    "test-file/spec/json.spec.ts.html#lineNumber32",
     "JSON JSONValue",
     "test"
   ],
   [
     "",
-    "test-file/spec/json.spec.ts.html#lineNumber30",
+    "test-file/spec/json.spec.ts.html#lineNumber33",
     "JSON JSONValue describes any value that can be represented as JSON",
     "test"
   ],
   [
     "",
-    "test-file/spec/serialisation.spec.ts.html#lineNumber5",
+    "test-file/spec/serialisation.spec.ts.html#lineNumber3",
     "Serialisation",
     "test"
   ],
   [
     "",
-    "test-file/spec/serialisation.spec.ts.html#lineNumber55",
+    "test-file/spec/serialisation.spec.ts.html#lineNumber52",
     "Serialisation of TinyTypes wrapping several primitive values",
     "test"
   ],
   [
     "",
-    "test-file/spec/serialisation.spec.ts.html#lineNumber99",
+    "test-file/spec/serialisation.spec.ts.html#lineNumber96",
     "Serialisation of TinyTypes wrapping several primitive values uses only the significant fields and retains their type",
     "test"
   ],
   [
     "",
-    "test-file/spec/serialisation.spec.ts.html#lineNumber110",
+    "test-file/spec/serialisation.spec.ts.html#lineNumber106",
     "Serialisation of nested Tiny Types",
     "test"
   ],
   [
     "",
-    "test-file/spec/serialisation.spec.ts.html#lineNumber199",
+    "test-file/spec/serialisation.spec.ts.html#lineNumber195",
     "Serialisation of nested Tiny Types uses only the significant fields and retains the type of their respective values",
     "test"
   ],
   [
     "",
-    "test-file/spec/serialisation.spec.ts.html#lineNumber6",
+    "test-file/spec/serialisation.spec.ts.html#lineNumber4",
     "Serialisation of single-value TinyTypes",
     "test"
   ],
   [
     "",
-    "test-file/spec/serialisation.spec.ts.html#lineNumber210",
+    "test-file/spec/serialisation.spec.ts.html#lineNumber205",
     "Serialisation works both ways",
     "test"
   ],
   [
     "tinytype src/tinytype.ts~tinytype,tinytype",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber6",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber4",
     "TinyType",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber7",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber5",
     "TinyType wrapping a single value",
     "test"
   ],
   [
     "tinytype#tostring src/tinytype.ts~tinytype#tostring,tinytype#tostring",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber138",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber136",
     "TinyType wrapping a single value ::toString",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber190",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber188",
     "TinyType wrapping a single value ::toString mentions the class and its fields, but not the methods",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber186",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber184",
     "TinyType wrapping a single value ::toString mentions the class and its properties",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber214",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber212",
     "TinyType wrapping a single value ::toString only cares about the fields, not the methods",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber219",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber217",
     "TinyType wrapping a single value ::toString prints the array-type properties",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber240",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber238",
     "TinyType wrapping a single value ::toString prints the object-type properties",
     "test"
   ],
   [
     "tinytype src/tinytype.ts~tinytype,tinytype",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber482",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber483",
     "TinyType wrapping a single value de-serialisation",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber593",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber594",
     "TinyType wrapping a single value de-serialisation custom fromJSON can de-serialise a serialised single-value TinyType",
     "test"
   ],
@@ -415,145 +439,181 @@ window.esdocSearchIndex = [
   ],
   [
     "tinytype src/tinytype.ts~tinytype,tinytype",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber9",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber7",
     "TinyType wrapping a single value definition",
     "test"
   ],
   [
     "tinytypeof src/tinytype.ts~tinytypeof,tinytypeof",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber11",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber9",
     "TinyType wrapping a single value definition can be a one-liner for TinyTypes representing a single value",
     "test"
   ],
   [
     "tinytype tinytypeof src/tinytype.ts~tinytype,tinytype src/tinytype.ts~tinytypeof,tinytypeof",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber86",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber84",
     "TinyType wrapping a single value definition can be mixed and matched",
     "test"
   ],
   [
     "tinytype tinytypeof src/tinytype.ts~tinytype,tinytype src/tinytype.ts~tinytypeof,tinytypeof",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber44",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber42",
     "TinyType wrapping a single value definition needs to extend the TinyType for types with more than one value",
     "test"
   ],
   [
     "tinytypeof src/tinytype.ts~tinytypeof,tinytypeof",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber28",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber26",
     "TinyType wrapping a single value definition prevents null and undefined when the single-line definition style is used",
     "test"
   ],
   [
     "tinytype#tojson src/tinytype.ts~tinytype#tojson,tinytype#tojson",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber255",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber253",
     "TinyType wrapping a single value serialisation",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber310",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber308",
     "TinyType wrapping a single value serialisation ::toJSON",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber322",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber323",
     "TinyType wrapping a single value serialisation ::toJSON ",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber337",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber338",
     "TinyType wrapping a single value serialisation ::toJSON ",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber349",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber350",
     "TinyType wrapping a single value serialisation ::toJSON ",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber365",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber366",
     "TinyType wrapping a single value serialisation ::toJSON ",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber385",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber386",
     "TinyType wrapping a single value serialisation ::toJSON ",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber397",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber398",
     "TinyType wrapping a single value serialisation ::toJSON ",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber467",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber468",
     "TinyType wrapping a single value serialisation ::toJSON ",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber314",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber315",
     "TinyType wrapping a single value serialisation ::toJSON should serialise a complex TinyType recursively",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber413",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber414",
     "TinyType wrapping a single value serialisation ::toJSON should serialise a plain-old JavaScript object with nested complex types recursively",
     "test"
   ],
   [
     "",
-    "test-file/spec/TinyType.spec.ts.html#lineNumber449",
+    "test-file/spec/TinyType.spec.ts.html#lineNumber450",
     "TinyType wrapping a single value serialisation ::toJSON should serialise null and undefined",
     "test"
   ],
   [
+    "check src/check.ts~check,check",
+    "test-file/spec/check.spec.ts.html#lineNumber4",
+    "check",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/check.spec.ts.html#lineNumber5",
+    "check behaves like ensure and logs a deprecation warning",
+    "test"
+  ],
+  [
     "deprecated src/objects/deprecated.ts~deprecated,deprecated",
-    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber12",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber10",
     "deprecated",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber168",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber232",
+    "deprecated when a deprecated method is called without its object",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber258",
+    "deprecated when a deprecated method is called without its object falls back to the method name when called on an unrelated object",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber233",
+    "deprecated when a deprecated method is called without its object logs a warning with the method name only",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber292",
     "deprecated when used incorrectly",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber169",
-    "deprecated when used incorrectly complains",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber293",
+    "deprecated when used incorrectly complains when applied to something other than a class or a method",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber13",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber320",
+    "deprecated when used incorrectly complains when given something other than a function",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber11",
     "deprecated when used to annotate a class",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber31",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber29",
     "deprecated when used to annotate a class can provide additional suggestion on what other class should be used instead",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber14",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber12",
     "deprecated when used to annotate a class logs a warning when the class is constructed",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber48",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber46",
     "deprecated when used to annotate a class maintains the type and behaviour of the annotated class",
     "test"
   ],
@@ -582,356 +642,416 @@ window.esdocSearchIndex = [
     "test"
   ],
   [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber199",
+    "deprecated when used to annotate a method reports the class the method is declared on, even when called on a subclass",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber167",
+    "deprecated when used to annotate a method works with static methods",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber283",
+    "deprecated when used to wrap a function",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/deprecated.spec.ts.html#lineNumber284",
+    "deprecated when used to wrap a function logs a warning when the function is called and maintains its behaviour",
+    "test"
+  ],
+  [
     "equal equal,equal",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber7",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber37",
     "equal",
     "test"
   ],
   [
+    "equal equal,equal",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber263",
+    "equal Tests for cross-module equality (ESM/CJS dual-package hazard mitigation)\n\nWhen the same TinyType class is loaded from both ESM and CJS contexts,\nthe constructors are different objects, causing native instanceof to fail.\nThe equal() function should handle this by comparing constructor names\nfor TinyType instances.",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber286",
+    "equal Tests for cross-module equality (ESM/CJS dual-package hazard mitigation)\n\nWhen the same TinyType class is loaded from both ESM and CJS contexts,\nthe constructors are different objects, causing native instanceof to fail.\nThe equal() function should handle this by comparing constructor names\nfor TinyType instances. returns false when comparing TinyType instances with different class names",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber281",
+    "equal Tests for cross-module equality (ESM/CJS dual-package hazard mitigation)\n\nWhen the same TinyType class is loaded from both ESM and CJS contexts,\nthe constructors are different objects, causing native instanceof to fail.\nThe equal() function should handle this by comparing constructor names\nfor TinyType instances. returns false when comparing TinyType instances with same class name but different values",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber308",
+    "equal Tests for cross-module equality (ESM/CJS dual-package hazard mitigation)\n\nWhen the same TinyType class is loaded from both ESM and CJS contexts,\nthe constructors are different objects, causing native instanceof to fail.\nThe equal() function should handle this by comparing constructor names\nfor TinyType instances. returns false when comparing TinyType with non-TinyType object of same shape",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber272",
+    "equal Tests for cross-module equality (ESM/CJS dual-package hazard mitigation)\n\nWhen the same TinyType class is loaded from both ESM and CJS contexts,\nthe constructors are different objects, causing native instanceof to fail.\nThe equal() function should handle this by comparing constructor names\nfor TinyType instances. returns true when comparing TinyType instances with same class name and value from different module contexts",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber291",
+    "equal Tests for cross-module equality (ESM/CJS dual-package hazard mitigation)\n\nWhen the same TinyType class is loaded from both ESM and CJS contexts,\nthe constructors are different objects, causing native instanceof to fail.\nThe equal() function should handle this by comparing constructor names\nfor TinyType instances. still uses instanceof for non-TinyType objects",
+    "test"
+  ],
+  [
     "tinytype#equals src/tinytype.ts~tinytype#equals,tinytype#equals",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber167",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber235",
     "equal when used with Arrays",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber176",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber244",
     "equal when used with Arrays returns false when arrays are of different length",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber179",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber247",
     "equal when used with Arrays returns false when arrays contain different items",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber182",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber250",
     "equal when used with Arrays returns true when both arrays contain equal items",
     "test"
   ],
   [
     "tinytype#equals src/tinytype.ts~tinytype#equals,tinytype#equals",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber148",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber216",
     "equal when used with Dates",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber150",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber218",
     "equal when used with Dates is reflexive",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber153",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber221",
     "equal when used with Dates is symmetric",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber157",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber225",
     "equal when used with Dates is transitive",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber162",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber230",
     "equal when used with Dates returns false when subjects are not equal",
     "test"
   ],
   [
     "tinytype#equals src/tinytype.ts~tinytype#equals,tinytype#equals",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber30",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber81",
     "equal when used with TinyTypes",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber92",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber160",
     "equal when used with TinyTypes compares public and private member fields",
     "test"
   ],
   [
     "tinytype#equals src/tinytype.ts~tinytype#equals,tinytype#equals",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber112",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber180",
     "equal when used with TinyTypes with optional fields",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber142",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber210",
     "equal when used with TinyTypes with optional fields returns true when the non-optional fields are equal",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/equal.spec.ts.html#lineNumber8",
+    "test-file/spec/objects/equal.spec.ts.html#lineNumber38",
     "equal when used with primitives",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/IdentityMatcher.spec.ts.html#lineNumber5",
+    "test-file/spec/pattern-matching/rules/MatchesAnything.spec.ts.html#lineNumber3",
     "pattern-matching",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber6",
+    "test-file/spec/pattern-matching/IdentityMatcher.spec.ts.html#lineNumber3",
     "pattern-matching",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/StringMatcher.spec.ts.html#lineNumber5",
+    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber4",
     "pattern-matching",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/rules/MatchesAnything.spec.ts.html#lineNumber5",
+    "test-file/spec/pattern-matching/StringMatcher.spec.ts.html#lineNumber3",
     "pattern-matching",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/IdentityMatcher.spec.ts.html#lineNumber6",
+    "test-file/spec/pattern-matching/IdentityMatcher.spec.ts.html#lineNumber4",
     "pattern-matching IdentityMatcher",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/IdentityMatcher.spec.ts.html#lineNumber23",
+    "test-file/spec/pattern-matching/IdentityMatcher.spec.ts.html#lineNumber28",
     "pattern-matching IdentityMatcher matches a symbol",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber7",
+    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber5",
     "pattern-matching ObjectMatcher",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber8",
+    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber6",
     "pattern-matching ObjectMatcher when working with Tiny Types",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber40",
+    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber42",
     "pattern-matching ObjectMatcher when working with Tiny Types matches identical objects",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber55",
+    "test-file/spec/pattern-matching/ObjectMatcher.spec.ts.html#lineNumber61",
     "pattern-matching ObjectMatcher when working with regular classes",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/StringMatcher.spec.ts.html#lineNumber6",
+    "test-file/spec/pattern-matching/StringMatcher.spec.ts.html#lineNumber4",
     "pattern-matching StringMatcher",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/rules/MatchesAnything.spec.ts.html#lineNumber6",
+    "test-file/spec/pattern-matching/rules/MatchesAnything.spec.ts.html#lineNumber4",
     "pattern-matching rules",
     "test"
   ],
   [
     "",
-    "test-file/spec/pattern-matching/rules/MatchesAnything.spec.ts.html#lineNumber7",
+    "test-file/spec/pattern-matching/rules/MatchesAnything.spec.ts.html#lineNumber5",
     "pattern-matching rules MatchesAnything",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isArray.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/and.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/endsWith.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isDefined.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isArray.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isFunction.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isDefined.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isGreaterThanOrEqualTo.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isFunction.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isInteger.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isGreaterThanOrEqualTo.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber17",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isNotBlank.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isInteger.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isNumber.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isNotBlank.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isString.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isNumber.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/matches.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/or.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/property.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/isString.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/startsWith.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/matches.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/and.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/or.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/endsWith.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/property.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber5",
+    "test-file/spec/predicates/startsWith.spec.ts.html#lineNumber3",
     "predicates",
     "test"
   ],
   [
     "and src/predicates/and.ts~and,and",
-    "test-file/spec/predicates/and.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/and.spec.ts.html#lineNumber5",
     "predicates ::and",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/and.spec.ts.html#lineNumber29",
+    "test-file/spec/predicates/and.spec.ts.html#lineNumber31",
     "predicates ::and complains if there are no predicates specified",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/and.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/and.spec.ts.html#lineNumber19",
     "predicates ::and ensures that all the predicates are met",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/and.spec.ts.html#lineNumber32",
+    "test-file/spec/predicates/and.spec.ts.html#lineNumber34",
     "predicates ::and stops evaluating the predicates upon the first failure",
     "test"
   ],
   [
     "endswith src/predicates/endswith.ts~endswith,endswith",
-    "test-file/spec/predicates/endsWith.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/endsWith.spec.ts.html#lineNumber5",
     "predicates ::endsWith",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/endsWith.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/endsWith.spec.ts.html#lineNumber19",
     "predicates ::endsWith ensures that the argument ends with a given suffix",
     "test"
   ],
   [
     "haslengthof src/predicates/haslengthof.ts~haslengthof,haslengthof",
-    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber5",
     "predicates ::hasLengthOf",
     "test"
   ],
@@ -949,115 +1069,115 @@ window.esdocSearchIndex = [
   ],
   [
     "haslengthof src/predicates/haslengthof.ts~haslengthof,haslengthof",
-    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber9",
+    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber7",
     "predicates ::hasLengthOf when used with strings",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber23",
+    "test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber21",
     "predicates ::hasLengthOf when used with strings ensures that the value has a correct length",
     "test"
   ],
   [
     "isarray src/predicates/isarray.ts~isarray,isarray",
-    "test-file/spec/predicates/isArray.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isArray.spec.ts.html#lineNumber5",
     "predicates ::isArray",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isArray.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isArray.spec.ts.html#lineNumber19",
     "predicates ::isArray ensures that the argument is an array",
     "test"
   ],
   [
     "isboolean src/predicates/isboolean.ts~isboolean,isboolean",
-    "test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber5",
     "predicates ::isBoolean",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber19",
     "predicates ::isBoolean ensures that the argument is a boolean value",
     "test"
   ],
   [
     "isdefined src/predicates/isdefined.ts~isdefined,isdefined",
-    "test-file/spec/predicates/isDefined.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isDefined.spec.ts.html#lineNumber5",
     "predicates ::isDefined",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isDefined.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isDefined.spec.ts.html#lineNumber19",
     "predicates ::isDefined ensures that the value is defined",
     "test"
   ],
   [
     "isequalto src/predicates/isequalto.ts~isequalto,isequalto",
-    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber5",
     "predicates ::isEqualTo",
     "test"
   ],
   [
     "isequalto src/predicates/isequalto.ts~isequalto,isequalto",
-    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber9",
+    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber7",
     "predicates ::isEqualTo when working with Tiny Types",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber63",
+    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber60",
     "predicates ::isEqualTo when working with Tiny Types complains if the objects are not identical by value",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber56",
+    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber54",
     "predicates ::isEqualTo when working with Tiny Types ensures that objects are identical by value",
     "test"
   ],
   [
     "isequalto src/predicates/isequalto.ts~isequalto,isequalto",
-    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber73",
+    "test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber70",
     "predicates ::isEqualTo when working with primitive types",
     "test"
   ],
   [
     "isfunction src/predicates/isfunction.ts~isfunction,isfunction",
-    "test-file/spec/predicates/isFunction.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isFunction.spec.ts.html#lineNumber5",
     "predicates ::isFunction",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isFunction.spec.ts.html#lineNumber30",
+    "test-file/spec/predicates/isFunction.spec.ts.html#lineNumber28",
     "predicates ::isFunction ensures that the argument in a function",
     "test"
   ],
   [
     "isgreaterthan src/predicates/isgreaterthan.ts~isgreaterthan,isgreaterthan",
-    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber5",
     "predicates ::isGreaterThan",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber24",
+    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber22",
     "predicates ::isGreaterThan complains if the argument is more than a specified number",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber19",
     "predicates ::isGreaterThan ensures that the argument is greater than a specified number",
     "test"
   ],
   [
     "isgreaterthanorequalto src/predicates/isgreaterthanorequalto.ts~isgreaterthanorequalto,isgreaterthanorequalto",
-    "test-file/spec/predicates/isGreaterThanOrEqualTo.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isGreaterThanOrEqualTo.spec.ts.html#lineNumber5",
     "predicates ::isGreaterThanOrEqualTo",
     "test"
   ],
@@ -1069,217 +1189,277 @@ window.esdocSearchIndex = [
   ],
   [
     "isinrange src/predicates/isinrange.ts~isinrange,isinrange",
-    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber5",
     "predicates ::isInRange",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber29",
+    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber26",
     "predicates ::isInRange complains if the value is greater than the upper bound",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber25",
+    "test-file/spec/predicates/isInRange.spec.ts.html#lineNumber22",
     "predicates ::isInRange complains if the value is lower than the lower bound",
     "test"
   ],
   [
     "isinstanceof src/predicates/isinstanceof.ts~isinstanceof,isinstanceof",
-    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber19",
     "predicates ::isInstanceOf",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber45",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard)",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber66",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) brands TinyType instances for cross-module identification",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber92",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) fails isInstanceOf for wrong TinyType subclass",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber78",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) identifies TinyType subclass instances by type",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber70",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) returns false for non-TinyType values",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber82",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) returns false when checking against wrong TinyType subclass",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber97",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) simulating cross-module scenario",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber98",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) simulating cross-module scenario identifies instances across module boundaries using brand check",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber117",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) simulating cross-module scenario isInstanceOf predicate works across module boundaries",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber88",
+    "predicates ::isInstanceOf cross-module identification (dual-package hazard) works with isInstanceOf predicate for TinyType subclasses",
+    "test"
+  ],
+  [
+    "",
+    "test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber33",
     "predicates ::isInstanceOf ensures that the argument is an instance of Date",
     "test"
   ],
   [
     "isinteger src/predicates/isinteger.ts~isinteger,isinteger",
-    "test-file/spec/predicates/isInteger.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isInteger.spec.ts.html#lineNumber5",
     "predicates ::isInteger",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isInteger.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isInteger.spec.ts.html#lineNumber19",
     "predicates ::isInteger ensures that the argument in an integer",
     "test"
   ],
   [
     "islessthan src/predicates/islessthan.ts~islessthan,islessthan",
-    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber5",
     "predicates ::isLessThan",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber24",
+    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber22",
     "predicates ::isLessThan complains if the argument is more than a specified number",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber19",
     "predicates ::isLessThan ensures that the argument is less than a specified number",
     "test"
   ],
   [
     "islessthanorequalto src/predicates/islessthanorequalto.ts~islessthanorequalto,islessthanorequalto",
-    "test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber5",
     "predicates ::isLessThanOrEqualTo",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber25",
+    "test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber22",
     "predicates ::isLessThanOrEqualTo complains if the argument is greater than the upper bound",
     "test"
   ],
   [
     "isblank isblank,isblank",
-    "test-file/spec/predicates/isNotBlank.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isNotBlank.spec.ts.html#lineNumber5",
     "predicates ::isNotBlank",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isNotBlank.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isNotBlank.spec.ts.html#lineNumber19",
     "predicates ::isNotBlank ensures that the argument in not blank",
     "test"
   ],
   [
     "isnumber src/predicates/isnumber.ts~isnumber,isnumber",
-    "test-file/spec/predicates/isNumber.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isNumber.spec.ts.html#lineNumber5",
     "predicates ::isNumber",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isNumber.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isNumber.spec.ts.html#lineNumber19",
     "predicates ::isNumber ensures that the argument in a number",
     "test"
   ],
   [
     "isoneof src/predicates/isoneof.ts~isoneof,isoneof",
-    "test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber5",
     "predicates ::isOneOf",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber25",
+    "test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber26",
     "predicates ::isOneOf complains if the value not one the allowed ones",
     "test"
   ],
   [
     "isplainobject src/predicates/isplainobject.ts~isplainobject,isplainobject",
-    "test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber5",
     "predicates ::isPlainObject",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber42",
+    "test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber38",
     "predicates ::isPlainObject is generic",
     "test"
   ],
   [
     "isstring src/predicates/isstring.ts~isstring,isstring",
-    "test-file/spec/predicates/isString.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/isString.spec.ts.html#lineNumber5",
     "predicates ::isString",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/isString.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/isString.spec.ts.html#lineNumber19",
     "predicates ::isString ensures that the argument is a string",
     "test"
   ],
   [
     "matches src/predicates/matches.ts~matches,matches",
-    "test-file/spec/predicates/matches.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/matches.spec.ts.html#lineNumber5",
     "predicates ::matches",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/matches.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/matches.spec.ts.html#lineNumber19",
     "predicates ::matches ensures that the argument matches a regular expression",
     "test"
   ],
   [
     "or src/predicates/or.ts~or,or",
-    "test-file/spec/predicates/or.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/or.spec.ts.html#lineNumber5",
     "predicates ::or",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/or.spec.ts.html#lineNumber30",
+    "test-file/spec/predicates/or.spec.ts.html#lineNumber34",
     "predicates ::or complains if there are no predicates specified",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/or.spec.ts.html#lineNumber33",
+    "test-file/spec/predicates/or.spec.ts.html#lineNumber37",
     "predicates ::or concatenates the error messages in a human-friendly way",
     "test"
   ],
   [
     "property src/predicates/property.ts~property,property",
-    "test-file/spec/predicates/property.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/property.spec.ts.html#lineNumber5",
     "predicates ::property",
     "test"
   ],
   [
     "property src/predicates/property.ts~property,property",
-    "test-file/spec/predicates/property.spec.ts.html#lineNumber9",
+    "test-file/spec/predicates/property.spec.ts.html#lineNumber7",
     "predicates ::property shifts the focus from the value itself to its property",
     "test"
   ],
   [
     "property src/predicates/property.ts~property,property",
-    "test-file/spec/predicates/property.spec.ts.html#lineNumber24",
+    "test-file/spec/predicates/property.spec.ts.html#lineNumber22",
     "predicates ::property shifts the focus from the value itself to its property ensures that the property meets the predicates",
     "test"
   ],
   [
     "startswith src/predicates/startswith.ts~startswith,startswith",
-    "test-file/spec/predicates/startsWith.spec.ts.html#lineNumber7",
+    "test-file/spec/predicates/startsWith.spec.ts.html#lineNumber5",
     "predicates ::startsWith",
     "test"
   ],
   [
     "",
-    "test-file/spec/predicates/startsWith.spec.ts.html#lineNumber21",
+    "test-file/spec/predicates/startsWith.spec.ts.html#lineNumber19",
     "predicates ::startsWith ensures that the argument starts with a given prefix",
     "test"
   ],
   [
     "significantfields significantfields,significantfields",
-    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber5",
+    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber4",
     "significantFields",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber38",
+    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber37",
     "significantFields ",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber47",
+    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber46",
     "significantFields ",
     "test"
   ],
   [
     "",
-    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber6",
+    "test-file/spec/objects/significantFields.spec.ts.html#lineNumber5",
     "significantFields returns the names of private and public member fields of an instantiated object",
     "test"
   ],
@@ -1287,6 +1467,18 @@ window.esdocSearchIndex = [
     "spec/tinytype.spec.ts",
     "test-file/spec/TinyType.spec.ts.html",
     "spec/TinyType.spec.ts",
+    "testFile"
+  ],
+  [
+    "spec/check.spec.ts",
+    "test-file/spec/check.spec.ts.html",
+    "spec/check.spec.ts",
+    "testFile"
+  ],
+  [
+    "spec/ensure.spec.ts",
+    "test-file/spec/ensure.spec.ts.html",
+    "spec/ensure.spec.ts",
     "testFile"
   ],
   [
@@ -1782,6 +1974,12 @@ window.esdocSearchIndex = [
     "file"
   ],
   [
+    "src/tinytype.ts~tinytype#constructor",
+    "class/src/TinyType.ts~TinyType.html#instance-constructor-constructor",
+    "src/TinyType.ts~TinyType#constructor",
+    "method"
+  ],
+  [
     "src/tinytype.ts~tinytype#equals",
     "class/src/TinyType.ts~TinyType.html#instance-method-equals",
     "src/TinyType.ts~TinyType#equals",
@@ -1797,6 +1995,12 @@ window.esdocSearchIndex = [
     "src/tinytype.ts~tinytype#tostring",
     "class/src/TinyType.ts~TinyType.html#instance-method-toString",
     "src/TinyType.ts~TinyType#toString",
+    "method"
+  ],
+  [
+    "src/tinytype.ts~tinytype.[symbol.hasinstance]",
+    "class/src/TinyType.ts~TinyType.html#static-method-[Symbol.hasInstance]",
+    "src/TinyType.ts~TinyType.[Symbol.hasInstance]",
     "method"
   ],
   [

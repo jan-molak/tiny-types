@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 49,
+  "end": 104,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 49,
+    "end": 104,
     "loc": {
       "start": {
         "line": 1,
@@ -33,9 +33,9 @@
     "innerComments": [
       {
         "type": "CommentBlock",
-        "value": " eslint-enable @typescript-eslint/ban-types ",
+        "value": " eslint-enable @typescript-eslint/no-unsafe-function-type, @typescript-eslint/no-empty-object-type ",
         "start": 0,
-        "end": 48,
+        "end": 103,
         "loc": {
           "start": {
             "line": 1,
@@ -43,7 +43,7 @@
           },
           "end": {
             "line": 1,
-            "column": 48
+            "column": 103
           }
         }
       }
@@ -52,9 +52,9 @@
   "comments": [
     {
       "type": "CommentBlock",
-      "value": " eslint-enable @typescript-eslint/ban-types ",
+      "value": " eslint-enable @typescript-eslint/no-unsafe-function-type, @typescript-eslint/no-empty-object-type ",
       "start": 0,
-      "end": 48,
+      "end": 103,
       "loc": {
         "start": {
           "line": 1,
@@ -62,7 +62,7 @@
         },
         "end": {
           "line": 1,
-          "column": 48
+          "column": 103
         }
       }
     }
@@ -70,9 +70,9 @@
   "tokens": [
     {
       "type": "CommentBlock",
-      "value": " eslint-enable @typescript-eslint/ban-types ",
+      "value": " eslint-enable @typescript-eslint/no-unsafe-function-type, @typescript-eslint/no-empty-object-type ",
       "start": 0,
-      "end": 48,
+      "end": 103,
       "loc": {
         "start": {
           "line": 1,
@@ -80,7 +80,7 @@
         },
         "end": {
           "line": 1,
-          "column": 48
+          "column": 103
         }
       }
     },
@@ -97,8 +97,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 49,
-      "end": 49,
+      "start": 104,
+      "end": 104,
       "loc": {
         "start": {
           "line": 2,

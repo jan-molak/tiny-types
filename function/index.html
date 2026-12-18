@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -155,7 +157,8 @@ single-value <span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></s
       <div>
         
         
-        <div data-ice="description"><p>A decorator to mark a class, method or function as deprecated and make it log a warning whenever it is used.</p>
+        <div data-ice="description"><p>A <a href="https://github.com/tc39/proposal-decorators">standard decorator</a> to mark a class or method as deprecated
+and make it log a warning whenever it is used.</p>
 </div>
       </div>
     </td>
@@ -503,7 +506,7 @@ single-value <span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></s
       <div>
         
         
-        <div data-ice="description"><p>Ensures that the <code>value</code> is an instance of <code>type</code></p>
+        <div data-ice="description"><p>Ensures that the <code>value</code> is an instance of <code>type</code>.</p>
 </div>
       </div>
     </td>
@@ -786,6 +789,65 @@ single-value <span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></s
           
           
           
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span><span class="code" data-ice="signature">(value: <span>unknown</span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span></span>
+        </p>
+      </div>
+      <div>
+        
+        
+        <div data-ice="description"><p>Checks if a value is a TinyType instance, working across ESM/CJS module boundaries.</p>
+</div>
+      </div>
+    </td>
+    <td>
+      
+      
+    </td>
+  </tr>
+<tr data-ice="target">
+    <td>
+      <span class="access" data-ice="access">public</span>
+      
+      
+      
+      <span class="override" data-ice="override"></span>
+    </td>
+    <td>
+      <div>
+        <p>
+          
+          
+          
+          <span class="code" data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span><span class="code" data-ice="signature">(value: <span>unknown</span>, type: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function">Function</a></span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span></span>
+        </p>
+      </div>
+      <div>
+        
+        
+        <div data-ice="description"><p>Checks if a value is an instance of a specific TinyType subclass,
+working across ESM/CJS module boundaries.</p>
+</div>
+      </div>
+    </td>
+    <td>
+      
+      
+    </td>
+  </tr>
+<tr data-ice="target">
+    <td>
+      <span class="access" data-ice="access">public</span>
+      
+      
+      
+      <span class="override" data-ice="override"></span>
+    </td>
+    <td>
+      <div>
+        <p>
+          
+          
+          
           <span class="code" data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span><span class="code" data-ice="signature">(value: <span>*</span>): <span>PatternMatcher</span>&lt;<span>any</span>, <span>any</span>, <span>any</span>, <span>any</span>&gt;</span>
         </p>
       </div>
@@ -962,11 +1024,11 @@ single-value <span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></s
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/TinyType.ts.html#lineNumber26">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/TinyType.ts.html#lineNumber91">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {TinyTypeOf} from &apos;<span><a href="file/src/TinyType.ts.html#lineNumber26">tiny-types/lib/TinyType</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {TinyTypeOf} from &apos;<span><a href="file/src/TinyType.ts.html#lineNumber91">tiny-types/lib/TinyType</a></span>&apos;</code></pre></div>
   
   <div class="experimental" data-ice="experimental">this function is experimental.</div>
   <div data-ice="description"><p>The <span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span> can be used to define simple
@@ -1019,11 +1081,11 @@ single-value <span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></s
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber75"> when working with TinyTypes</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber11">TinyType wrapping a single value definition can be a one-liner for TinyTypes representing a single value</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber28">TinyType wrapping a single value definition prevents null and undefined when the single-line definition style is used</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber44">TinyType wrapping a single value definition needs to extend the TinyType for types with more than one value</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber86">TinyType wrapping a single value definition can be mixed and matched</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber76"> when working with TinyTypes</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber9">TinyType wrapping a single value definition can be a one-liner for TinyTypes representing a single value</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber26">TinyType wrapping a single value definition prevents null and undefined when the single-line definition style is used</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber42">TinyType wrapping a single value definition needs to extend the TinyType for types with more than one value</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/TinyType.spec.ts.html#lineNumber84">TinyType wrapping a single value definition can be mixed and matched</a></span></li>
 </ul>
   </div>
 
@@ -1114,7 +1176,7 @@ class AgeInYears extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/and.spec.ts.html#lineNumber7">predicates ::and</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/and.spec.ts.html#lineNumber5">predicates ::and</a></span></li>
 </ul>
   </div>
 
@@ -1133,14 +1195,16 @@ class AgeInYears extends TinyType {
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/objects/deprecated.ts.html#lineNumber20">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/objects/deprecated.ts.html#lineNumber34">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {deprecated} from &apos;<span><a href="file/src/objects/deprecated.ts.html#lineNumber20">tiny-types/lib/objects/deprecated</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {deprecated} from &apos;<span><a href="file/src/objects/deprecated.ts.html#lineNumber34">tiny-types/lib/objects/deprecated</a></span>&apos;</code></pre></div>
   
   
-  <div data-ice="description"><p>A decorator to mark a class, method or function as deprecated and make it log a warning whenever it is used.
+  <div data-ice="description"><p>A <a href="https://github.com/tc39/proposal-decorators">standard decorator</a> to mark a class or method as deprecated
+and make it log a warning whenever it is used.
+It can also wrap a standalone function, e.g. <code>const oldFn = deprecated(&apos;Please use newFn instead&apos;)(newFn)</code>.
 Please see the tests for examples of usage.</p>
 </div>
 
@@ -1159,7 +1223,7 @@ Please see the tests for examples of usage.</p>
       <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span></td>
       <td data-ice="appendix"></td>
       <td data-ice="description"><p>describes the alternative implementation that should be used instead
-                 of the deprecated method/function/class</p>
+                 of the deprecated class, method or function</p>
 </td>
     </tr>
 <tr data-ice="property" data-depth="0">
@@ -1203,7 +1267,7 @@ Please see the tests for examples of usage.</p>
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/objects/deprecated.spec.ts.html#lineNumber12">deprecated</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/objects/deprecated.spec.ts.html#lineNumber10">deprecated</a></span></li>
 </ul>
   </div>
 
@@ -1296,7 +1360,7 @@ class TextFileName extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/endsWith.spec.ts.html#lineNumber7">predicates ::endsWith</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/endsWith.spec.ts.html#lineNumber5">predicates ::endsWith</a></span></li>
 </ul>
   </div>
 
@@ -1407,7 +1471,13 @@ class Age extends TinyType {
     </div>
 </div>
 
-  
+  <div data-ice="tests">
+    <h4>Test:</h4>
+    <ul>
+      
+    <li data-ice="test"><span><a href="test-file/spec/ensure.spec.ts.html#lineNumber4">::ensure</a></span></li>
+</ul>
+  </div>
 
   
   
@@ -1510,8 +1580,8 @@ class Username extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber7">predicates ::hasLengthOf</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber9">predicates ::hasLengthOf when used with strings</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber5">predicates ::hasLengthOf</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber7">predicates ::hasLengthOf when used with strings</a></span></li>
 <li data-ice="test"><span><a href="test-file/spec/predicates/hasLengthOf.spec.ts.html#lineNumber32">predicates ::hasLengthOf when used with arrays</a></span></li>
 </ul>
   </div>
@@ -1590,7 +1660,7 @@ class Names extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isArray.spec.ts.html#lineNumber7">predicates ::isArray</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isArray.spec.ts.html#lineNumber5">predicates ::isArray</a></span></li>
 </ul>
   </div>
 
@@ -1665,7 +1735,7 @@ class MarketingOptIn extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber7">predicates ::isBoolean</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isBoolean.spec.ts.html#lineNumber5">predicates ::isBoolean</a></span></li>
 </ul>
   </div>
 
@@ -1740,7 +1810,7 @@ class Name extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isDefined.spec.ts.html#lineNumber7">predicates ::isDefined</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isDefined.spec.ts.html#lineNumber5">predicates ::isDefined</a></span></li>
 </ul>
   </div>
 
@@ -1847,9 +1917,9 @@ class Admin extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber7">predicates ::isEqualTo</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber9">predicates ::isEqualTo when working with Tiny Types</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber73">predicates ::isEqualTo when working with primitive types</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber5">predicates ::isEqualTo</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber7">predicates ::isEqualTo when working with Tiny Types</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/predicates/isEqualTo.spec.ts.html#lineNumber70">predicates ::isEqualTo when working with primitive types</a></span></li>
 </ul>
   </div>
 
@@ -1922,7 +1992,7 @@ function myFunction(callback: (error?: Error) =&gt; void): void {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isFunction.spec.ts.html#lineNumber7">predicates ::isFunction</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isFunction.spec.ts.html#lineNumber5">predicates ::isFunction</a></span></li>
 </ul>
   </div>
 
@@ -2013,7 +2083,7 @@ class AgeInYears extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber7">predicates ::isGreaterThan</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isGreaterThan.spec.ts.html#lineNumber5">predicates ::isGreaterThan</a></span></li>
 </ul>
   </div>
 
@@ -2104,7 +2174,7 @@ class AgeInYears extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isGreaterThanOrEqualTo.spec.ts.html#lineNumber7">predicates ::isGreaterThanOrEqualTo</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isGreaterThanOrEqualTo.spec.ts.html#lineNumber5">predicates ::isGreaterThanOrEqualTo</a></span></li>
 </ul>
   </div>
 
@@ -2202,7 +2272,7 @@ class InvestmentLengthInYears extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isInRange.spec.ts.html#lineNumber7">predicates ::isInRange</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isInRange.spec.ts.html#lineNumber5">predicates ::isInRange</a></span></li>
 </ul>
   </div>
 
@@ -2221,14 +2291,16 @@ class InvestmentLengthInYears extends TinyType {
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/predicates/isInstanceOf.ts.html#lineNumber27">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/predicates/isInstanceOf.ts.html#lineNumber35">source</a></span></span>
     </span>
   </h3>
 
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isInstanceOf} from &apos;<span><a href="file/src/predicates/isInstanceOf.ts.html#lineNumber27">tiny-types/lib/predicates/isInstanceOf</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isInstanceOf} from &apos;<span><a href="file/src/predicates/isInstanceOf.ts.html#lineNumber35">tiny-types/lib/predicates/isInstanceOf</a></span>&apos;</code></pre></div>
   
   
-  <div data-ice="description"><p>Ensures that the <code>value</code> is an instance of <code>type</code></p>
+  <div data-ice="description"><p>Ensures that the <code>value</code> is an instance of <code>type</code>.
+This predicate handles the dual-package hazard where the same class loaded
+from different module formats (ESM/CJS) creates distinct constructor functions.</p>
 </div>
 
   
@@ -2293,7 +2365,7 @@ class Birthday extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber7">predicates ::isInstanceOf</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isInstanceOf.spec.ts.html#lineNumber19">predicates ::isInstanceOf</a></span></li>
 </ul>
   </div>
 
@@ -2368,7 +2440,7 @@ class AgeInYears extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isInteger.spec.ts.html#lineNumber7">predicates ::isInteger</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isInteger.spec.ts.html#lineNumber5">predicates ::isInteger</a></span></li>
 </ul>
   </div>
 
@@ -2459,7 +2531,7 @@ class InvestmentPeriodInYears extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber7">predicates ::isLessThan</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isLessThan.spec.ts.html#lineNumber5">predicates ::isLessThan</a></span></li>
 </ul>
   </div>
 
@@ -2550,7 +2622,7 @@ class InvestmentPeriod extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber7">predicates ::isLessThanOrEqualTo</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isLessThanOrEqual.spec.ts.html#lineNumber5">predicates ::isLessThanOrEqualTo</a></span></li>
 </ul>
   </div>
 
@@ -2694,7 +2766,7 @@ class Percentage extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isNumber.spec.ts.html#lineNumber7">predicates ::isNumber</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isNumber.spec.ts.html#lineNumber5">predicates ::isNumber</a></span></li>
 </ul>
   </div>
 
@@ -2787,7 +2859,7 @@ class StreetLight extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber7">predicates ::isOneOf</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isOneOf.spec.ts.html#lineNumber5">predicates ::isOneOf</a></span></li>
 </ul>
   </div>
 
@@ -2859,7 +2931,7 @@ class StreetLight extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber7">predicates ::isPlainObject</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isPlainObject.spec.ts.html#lineNumber5">predicates ::isPlainObject</a></span></li>
 </ul>
   </div>
 
@@ -3005,9 +3077,167 @@ class FirstName extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/isString.spec.ts.html#lineNumber7">predicates ::isString</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/isString.spec.ts.html#lineNumber5">predicates ::isString</a></span></li>
 </ul>
   </div>
+
+  
+  
+</div>
+<div class="detail" data-ice="detail">
+  <h3 data-ice="anchor" id="static-function-isTinyType">
+    <span class="access" data-ice="access">public</span>
+    
+    
+    
+    
+    
+    <span class="code" data-ice="name">isTinyType</span><span class="code" data-ice="signature">(value: <span>unknown</span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span></span>
+    <span class="right-info">
+      
+      
+      <span data-ice="source"><span><a href="file/src/TinyType.ts.html#lineNumber25">source</a></span></span>
+    </span>
+  </h3>
+
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isTinyType} from &apos;<span><a href="file/src/TinyType.ts.html#lineNumber25">tiny-types/lib/TinyType</a></span>&apos;</code></pre></div>
+  
+  
+  <div data-ice="description"><p>Checks if a value is a TinyType instance, working across ESM/CJS module boundaries.
+This handles the dual-package hazard where the same class loaded from different module
+formats creates distinct constructor functions that fail native instanceof checks.</p>
+</div>
+
+  
+
+  <div data-ice="properties"><div data-ice="properties">
+  <h4 data-ice="title">Params:</h4>
+  <table class="params">
+    <thead>
+    <tr><td>Name</td><td>Type</td><td>Attribute</td><td>Description</td></tr>
+    </thead>
+    <tbody>
+    
+    <tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">value</td>
+      <td data-ice="type" class="code"><span>unknown</span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>The value to check</p>
+</td>
+    </tr>
+</tbody>
+  </table>
+</div>
+</div>
+
+  <div class="return-params" data-ice="returnParams">
+    <h4>Return:</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td class="return-type code" data-ice="returnType"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span></td>
+          <td class="return-desc" data-ice="returnDescription"><p>true if the value is a TinyType instance</p>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    <div data-ice="returnProperties">
+</div>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+</div>
+<div class="detail" data-ice="detail">
+  <h3 data-ice="anchor" id="static-function-isTinyTypeOf">
+    <span class="access" data-ice="access">public</span>
+    
+    
+    
+    
+    
+    <span class="code" data-ice="name">isTinyTypeOf</span><span class="code" data-ice="signature">(value: <span>unknown</span>, type: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function">Function</a></span>): <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span></span>
+    <span class="right-info">
+      
+      
+      <span data-ice="source"><span><a href="file/src/TinyType.ts.html#lineNumber48">source</a></span></span>
+    </span>
+  </h3>
+
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {isTinyTypeOf} from &apos;<span><a href="file/src/TinyType.ts.html#lineNumber48">tiny-types/lib/TinyType</a></span>&apos;</code></pre></div>
+  
+  
+  <div data-ice="description"><p>Checks if a value is an instance of a specific TinyType subclass,
+working across ESM/CJS module boundaries.</p>
+</div>
+
+  
+
+  <div data-ice="properties"><div data-ice="properties">
+  <h4 data-ice="title">Params:</h4>
+  <table class="params">
+    <thead>
+    <tr><td>Name</td><td>Type</td><td>Attribute</td><td>Description</td></tr>
+    </thead>
+    <tbody>
+    
+    <tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">value</td>
+      <td data-ice="type" class="code"><span>unknown</span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>The value to check</p>
+</td>
+    </tr>
+<tr data-ice="property" data-depth="0">
+      <td data-ice="name" class="code" data-depth="0">type</td>
+      <td data-ice="type" class="code"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function">Function</a></span></td>
+      <td data-ice="appendix"></td>
+      <td data-ice="description"><p>The TinyType subclass constructor to check against</p>
+</td>
+    </tr>
+</tbody>
+  </table>
+</div>
+</div>
+
+  <div class="return-params" data-ice="returnParams">
+    <h4>Return:</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td class="return-type code" data-ice="returnType"><span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean">boolean</a></span></td>
+          <td class="return-desc" data-ice="returnDescription"><p>true if the value is an instance of the specified type</p>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    <div data-ice="returnProperties">
+</div>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
   
@@ -3082,9 +3312,9 @@ class FirstName extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber7">spec/match.spec.ts</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber9"> default rules</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber75"> when working with TinyTypes</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber5">spec/match.spec.ts</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber7"> default rules</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/match.spec.ts.html#lineNumber76"> when working with TinyTypes</a></span></li>
 </ul>
   </div>
 
@@ -3177,7 +3407,7 @@ class CompanyEmailAddress extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/matches.spec.ts.html#lineNumber7">predicates ::matches</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/matches.spec.ts.html#lineNumber5">predicates ::matches</a></span></li>
 </ul>
   </div>
 
@@ -3268,7 +3498,7 @@ class Percentage extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/or.spec.ts.html#lineNumber7">predicates ::or</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/or.spec.ts.html#lineNumber5">predicates ::or</a></span></li>
 </ul>
   </div>
 
@@ -3366,9 +3596,9 @@ class Name extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/property.spec.ts.html#lineNumber7">predicates ::property</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/predicates/property.spec.ts.html#lineNumber9">predicates ::property shifts the focus from the value itself to its property</a></span></li>
-<li data-ice="test"><span><a href="test-file/spec/predicates/property.spec.ts.html#lineNumber24">predicates ::property shifts the focus from the value itself to its property ensures that the property meets the predicates</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/property.spec.ts.html#lineNumber5">predicates ::property</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/predicates/property.spec.ts.html#lineNumber7">predicates ::property shifts the focus from the value itself to its property</a></span></li>
+<li data-ice="test"><span><a href="test-file/spec/predicates/property.spec.ts.html#lineNumber22">predicates ::property shifts the focus from the value itself to its property ensures that the property meets the predicates</a></span></li>
 </ul>
   </div>
 
@@ -3461,7 +3691,7 @@ class Username extends TinyType {
     <h4>Test:</h4>
     <ul>
       
-    <li data-ice="test"><span><a href="test-file/spec/predicates/startsWith.spec.ts.html#lineNumber7">predicates ::startsWith</a></span></li>
+    <li data-ice="test"><span><a href="test-file/spec/predicates/startsWith.spec.ts.html#lineNumber5">predicates ::startsWith</a></span></li>
 </ul>
   </div>
 

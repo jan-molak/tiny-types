@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,56 +74,112 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/objects/deprecated.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { Constructor } from &apos;../types&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { Constructor } from &apos;../types/index.js&apos;;
 
 export type Logger = (_: string) =&gt; void;
 
+type Class = Constructor&lt;any&gt;;
+type Method = (this: any, ...args: any[]) =&gt; any;
+
+// Looks up console.warn on every call, so that replacing or spying on it after the decorator is applied still works
+function warn(line: string): void {
+    console.warn(line);     // tslint:disable-line:no-console
+}
+
 /**
- * @desc A decorator to mark a class, method or function as deprecated and make it log a warning whenever it is used.
+ * @desc A [standard decorator](https://github.com/tc39/proposal-decorators) to mark a class or method as deprecated
+ * and make it log a warning whenever it is used.
+ * It can also wrap a standalone function, e.g. `const oldFn = deprecated(&apos;Please use newFn instead&apos;)(newFn)`.
  * Please see the tests for examples of usage.
  *
  * @param {string} message - describes the alternative implementation that should be used instead
- *                  of the deprecated method/function/class
+ *                  of the deprecated class, method or function
  * @param {Logger} log - a function that handles the printing of the message,
  *                  such as {@link console.warn}
  */
-export function deprecated(message = &apos;&apos;, log: Logger = console.warn): (target: any, propertyKey?: string, descriptor?: any) =&gt; any {    // tslint:disable-line:no-console
-    // eslint-disable-next-line unicorn/consistent-function-scoping,no-prototype-builtins
-    const hasPrototype = (target: { hasOwnProperty(_: string): boolean }): boolean =&gt; target.hasOwnProperty(&apos;prototype&apos;);
+export function deprecated(message = &apos;&apos;, log: Logger = warn) {
+    return &lt;T extends Class | Method&gt;(value: T, context?: ClassDecoratorContext | ClassMethodDecoratorContext): T =&gt; {
+        if (context === undefined &amp;&amp; typeof value === &apos;function&apos;) {
+            return deprecateFunction(message, value as Method, log) as T;
+        }
 
-    return (target: any, propertyKey?: string, descriptor?: any): any =&gt; {         // tslint:disable-line:ban-types
-        if (target &amp;&amp; propertyKey &amp;&amp; descriptor) {
-            return deprecateMethod(message, target, propertyKey, descriptor, log);
-        }
-        else if (hasPrototype(target)) {
-            return deprecateClass(message, target, log);
-        }
-        else {
-            throw new Error(`Only a class, method or function can be marked as deprecated. ${typeof target} given.`);
+        const kind: string | undefined = context &amp;&amp; context.kind;
+
+        switch (kind) {
+            case &apos;class&apos;:
+                return deprecateClass(message, value as Class, log) as T;
+            case &apos;method&apos;:
+                return deprecateMethod(message, value as Method, context as ClassMethodDecoratorContext, log) as T;
+            default:
+                throw new Error(`Only a class, method or function can be marked as deprecated. ${ kind || typeof value } given.`);
         }
     };
 }
 
-function deprecateClass(message: string, target: Constructor&lt;any&gt;, log: (...args: any[]) =&gt; void): Constructor&lt;any&gt; {
-    return class extends target {
+function deprecateClass(message: string, target: Class, log: Logger): Class {
+    const replacement = class extends target {
         constructor(...args: any[]) {
-            log(`${target.name} has been deprecated. ${ message }`.trim());
+            log(`${ target.name } has been deprecated. ${ message }`.trim());
 
             super(...args);
         }
     };
+
+    Object.defineProperty(replacement, &apos;name&apos;, { value: target.name });
+
+    return replacement;
 }
 
-function deprecateMethod&lt;T extends object&gt;(message: string, target: T, propertyKey: string, descriptor: any, log: (...args: any[]) =&gt; void) {
-    const originalMethod = descriptor.value;
+function deprecateFunction(message: string, originalFunction: Method, log: Logger): Method {
+    return function (this: any, ...args: any[]) {
+        log(`${ originalFunction.name } has been deprecated. ${ message }`.trim());
 
-    descriptor.value = function (...args: any[]) {
-        log(`${target.constructor.name}#${propertyKey} has been deprecated. ${ message }`.trim());
+        return originalFunction.apply(this, args);
+    };
+}
+
+function deprecateMethod(message: string, originalMethod: Method, context: ClassMethodDecoratorContext, log: Logger): Method {
+    const methodName = String(context.name);
+    const separator = context.static ? &apos;.&apos; : &apos;#&apos;;
+
+    function replacement(this: any, ...args: any[]) {
+        const className = declaringClassName(this, context, replacement);
+        const qualifiedName = className ? `${ className }${ separator }${ methodName }` : methodName;
+
+        log(`${ qualifiedName } has been deprecated. ${ message }`.trim());
 
         return originalMethod.apply(this, args);
-    };
+    }
 
-    return descriptor;
+    return replacement;
+}
+
+/**
+ * Standard decorators don&apos;t receive the class a method is declared on,
+ * so we find it by walking the prototype chain of the receiver.
+ * This reports the declaring class even when the method is called on an instance of a subclass.
+ * Returns `undefined` when the method is called without a receiver, e.g. after being detached from its object.
+ */
+function declaringClassName(receiver: any, context: ClassMethodDecoratorContext, replacement: Method): string | undefined {
+    if (receiver === undefined || receiver === null) {
+        return undefined;
+    }
+
+    let owner = context.static ? receiver : Object.getPrototypeOf(receiver);
+
+    while (owner &amp;&amp; ! ownsMethod(owner, context.name, replacement)) {
+        owner = Object.getPrototypeOf(owner);
+    }
+
+    const declaringClass = owner &amp;&amp; (context.static ? owner : owner.constructor);
+
+    return declaringClass ? declaringClass.name : undefined;
+}
+
+function ownsMethod(owner: object, name: string | symbol, method: Method): boolean {
+    const descriptor = Object.getOwnPropertyDescriptor(owner, name);
+
+    return descriptor !== undefined &amp;&amp; descriptor.value === method;
 }
 </code></pre>
 

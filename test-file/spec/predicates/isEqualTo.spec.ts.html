@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,12 +74,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/predicates/isEqualTo.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { ensure, isEqualTo, TinyTypeOf } from &apos;../../src&apos;;
-import { expect } from &apos;../expect&apos;;
 
 describe(&apos;predicates&apos;, () =&gt; {
 
@@ -87,43 +86,49 @@ describe(&apos;predicates&apos;, () =&gt; {
         /** @test {isEqualTo} */
         describe(&apos;when working with Tiny Types&apos;, () =&gt; {
 
-            class AccountId         extends TinyTypeOf&lt;number&gt;() {}
-            class Command           extends TinyTypeOf&lt;AccountId&gt;() {}
-            class UpgradeAccount    extends Command {}
+            class AccountId extends TinyTypeOf&lt;number&gt;() {
+            }
+
+            class Command extends TinyTypeOf&lt;AccountId&gt;() {
+            }
+
+            class UpgradeAccount extends Command {
+            }
 
             class AccountsService {
-                constructor(public readonly loggedInUser: AccountId) {}
+                constructor(public readonly loggedInUser: AccountId) {
+                }
+
                 handle(command: Command) {
                     ensure(&apos;AccountId&apos;, command.value, isEqualTo(this.loggedInUser));
                 }
             }
 
             it(&apos;ensures that objects are identical by value&apos;, () =&gt; {
-                const loggedInUser      = new AccountId(42);
-                const accounts          = new AccountsService(loggedInUser);
+                const loggedInUser = new AccountId(42);
+                const accounts = new AccountsService(loggedInUser);
 
                 const upgradeOwnAccount = new UpgradeAccount(loggedInUser);
 
-                // tslint:disable-next-line:no-unused-expression
-                expect(() =&gt; accounts.handle(upgradeOwnAccount)).to.not.throw();
+                expect(() =&gt; accounts.handle(upgradeOwnAccount)).not.toThrow();
             });
 
             it(&apos;complains if the objects are not identical by value&apos;, () =&gt; {
-                const hacker            = new AccountId(666);
-                const anotherUser       = new AccountId(42);
-                const accounts          = new AccountsService(hacker);
+                const hacker = new AccountId(666);
+                const anotherUser = new AccountId(42);
+                const accounts = new AccountsService(hacker);
 
                 const upgradeAnotherAccount = new UpgradeAccount(anotherUser);
 
                 expect(() =&gt; accounts.handle(upgradeAnotherAccount))
-                    .to.throw(&apos;AccountId should be equal to AccountId(value=666)&apos;);
+                    .toThrow(&apos;AccountId should be equal to AccountId(value=666)&apos;);
             });
         });
 
         /** @test {isEqualTo} */
         describe(&apos;when working with primitive types&apos;, () =&gt; {
 
-            given([
+            it.each([
                 null,
                 undefined,
                 Number.POSITIVE_INFINITY,
@@ -132,22 +137,19 @@ describe(&apos;predicates&apos;, () =&gt; {
                 &apos;string&apos;,
                 {},
                 [],
-            ]).
-            it(&apos;ensures they are equal&apos;, (value: any) =&gt; {
-                // tslint:disable-next-line:no-unused-expression
-                expect(() =&gt; ensure(&apos;Val&apos;, value, isEqualTo(value))).to.not.throw();
+            ])(&apos;ensures they are equal&apos;, (value: any) =&gt; {
+                expect(() =&gt; ensure(&apos;Val&apos;, value, isEqualTo(value))).not.toThrow();
             });
 
-            given([
+            it.each([
                 1,
                 false,
                 &apos;string&apos;,
                 {},
                 [],
-            ]).
-            it(&apos;complains if they are not equal&apos;, (value: any) =&gt; {
+            ])(&apos;complains if they are not equal&apos;, (value: any) =&gt; {
                 expect(() =&gt; ensure(&apos;Value&apos;, value, isEqualTo(&apos;expected value&apos;)))
-                    .to.throw(&apos;Value should be equal to expected value&apos;);
+                    .toThrow(&apos;Value should be equal to expected value&apos;);
             });
         });
     });

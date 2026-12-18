@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,36 +74,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">spec/serialisation.spec.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import &apos;mocha&apos;;
-
-import { given } from &apos;mocha-testdata&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { describe, expect, it } from &apos;vitest&apos;;
 
 import { JSONObject, TinyType, TinyTypeOf } from &apos;../src&apos;;
-import { expect } from &apos;./expect&apos;;
 
 describe(&apos;Serialisation&apos;, () =&gt; {
 
     describe(&apos;of single-value TinyTypes&apos;, () =&gt; {
 
-        class Amount extends TinyTypeOf&lt;number&gt;() {}
-        class Name extends TinyTypeOf&lt;string&gt;() {}
-        class Vote extends TinyTypeOf&lt;boolean&gt;() {}
+        class Amount extends TinyTypeOf&lt;number&gt;() {
+        }
+
+        class Name extends TinyTypeOf&lt;string&gt;() {
+        }
+
+        class Vote extends TinyTypeOf&lt;boolean&gt;() {
+        }
+
         class Maybe extends TinyType {
             constructor(public readonly value: any) {
                 super();
             }
         }
 
-        given([
-            { obj: new Amount(0),        expectedType: &apos;number&apos;    },
-            { obj: new Amount(10/3),     expectedType: &apos;number&apos;    },
-            { obj: new Name(&apos;Jan&apos;),      expectedType: &apos;string&apos;    },
-            { obj: new Vote(true),       expectedType: &apos;boolean&apos;   },
-            { obj: new Vote(false),      expectedType: &apos;boolean&apos;   },
+        it.each([
+            { obj: new Amount(0), expectedType: &apos;number&apos; },
+            { obj: new Amount(10 / 3), expectedType: &apos;number&apos; },
+            { obj: new Name(&apos;Jan&apos;), expectedType: &apos;string&apos; },
+            { obj: new Vote(true), expectedType: &apos;boolean&apos; },
+            { obj: new Vote(false), expectedType: &apos;boolean&apos; },
             { obj: new Maybe(undefined), expectedType: &apos;undefined&apos; },
-        ]).
-        it(&apos;preserves the type of the wrapped value&apos;, ({ obj, expectedType: expectedType }) =&gt; {
-            expect(obj.toJSON()).to.be.an(expectedType);
+        ])(&apos;preserves the type of the wrapped value&apos;, ({ obj, expectedType }) =&gt; {
+            expect(obj.toJSON()).toBeTypeOf(expectedType as any);
         });
     });
 
@@ -119,7 +123,7 @@ describe(&apos;Serialisation&apos;, () =&gt; {
             }
 
             speak() {
-                return `Hi, I&apos;m ${this.firstName} ${this.lastName}`;
+                return `Hi, I&apos;m ${ this.firstName } ${ this.lastName }`;
             }
         }
 
@@ -127,13 +131,12 @@ describe(&apos;Serialisation&apos;, () =&gt; {
             const p = new Person(&apos;John&apos;, &apos;Smith&apos;, 42);
             const serialised = p.toJSON() as JSONObject;
 
-            expect(Object.keys(serialised)).to.include.ordered.members([&apos;age&apos;, &apos;firstName&apos;, &apos;lastName&apos;, &apos;role&apos;]);
-            expect(Object.keys(serialised)).to.not.include.members([&apos;speak&apos;, &apos;toJSON&apos;, &apos;toString&apos;]);
+            expect(Object.keys(serialised)).toEqual([ &apos;age&apos;, &apos;firstName&apos;, &apos;lastName&apos;, &apos;role&apos; ]);
 
-            expect(serialised.age).to.be.a(&apos;number&apos;);
-            expect(serialised.firstName).to.be.a(&apos;string&apos;);
-            expect(serialised.lastName).to.be.a(&apos;string&apos;);
-            expect(serialised.role).to.be.a(&apos;string&apos;);
+            expect(serialised.age).toBeTypeOf(&apos;number&apos;);
+            expect(serialised.firstName).toBeTypeOf(&apos;string&apos;);
+            expect(serialised.lastName).toBeTypeOf(&apos;string&apos;);
+            expect(serialised.role).toBeTypeOf(&apos;string&apos;);
         });
     });
 
@@ -141,9 +144,11 @@ describe(&apos;Serialisation&apos;, () =&gt; {
         class FirstName extends TinyTypeOf&lt;string&gt;() {
             static fromJSON = (v: string) =&gt; new FirstName(v);
         }
-        class LastName  extends TinyTypeOf&lt;string&gt;() {
+
+        class LastName extends TinyTypeOf&lt;string&gt;() {
             static fromJSON = (v: string) =&gt; new LastName(v);
         }
+
         class Age extends TinyTypeOf&lt;number&gt;() {
             static fromJSON = (v: number) =&gt; new Age(v);
         }
@@ -159,7 +164,8 @@ describe(&apos;Serialisation&apos;, () =&gt; {
                 );
             }
 
-            constructor(public readonly firstName: FirstName,
+            constructor(
+                public readonly firstName: FirstName,
                 public readonly lastName: LastName,
                 public readonly age: Age,
             ) {
@@ -167,7 +173,7 @@ describe(&apos;Serialisation&apos;, () =&gt; {
             }
 
             speak() {
-                return `Hi, I&apos;m ${this.firstName} ${this.lastName}`;
+                return `Hi, I&apos;m ${ this.firstName } ${ this.lastName }`;
             }
         }
 
@@ -175,13 +181,12 @@ describe(&apos;Serialisation&apos;, () =&gt; {
             const p = new AnotherPerson(new FirstName(&apos;John&apos;), new LastName(&apos;Smith&apos;), new Age(42));
             const serialised = p.toJSON() as JSONObject;
 
-            expect(Object.keys(serialised)).to.include.ordered.members([&apos;age&apos;, &apos;firstName&apos;, &apos;lastName&apos;, &apos;role&apos;]);
-            expect(Object.keys(serialised)).to.not.include.members([&apos;speak&apos;, &apos;toJSON&apos;, &apos;toString&apos;]);
+            expect(Object.keys(serialised)).toEqual([ &apos;age&apos;, &apos;firstName&apos;, &apos;lastName&apos;, &apos;role&apos; ]);
 
-            expect(serialised.age).to.be.a(&apos;number&apos;);
-            expect(serialised.firstName).to.be.a(&apos;string&apos;);
-            expect(serialised.lastName).to.be.a(&apos;string&apos;);
-            expect(serialised.role).to.be.a(&apos;string&apos;);
+            expect(serialised.age).toBeTypeOf(&apos;number&apos;);
+            expect(serialised.firstName).toBeTypeOf(&apos;string&apos;);
+            expect(serialised.lastName).toBeTypeOf(&apos;string&apos;);
+            expect(serialised.role).toBeTypeOf(&apos;string&apos;);
         });
     });
 
@@ -209,7 +214,7 @@ describe(&apos;Serialisation&apos;, () =&gt; {
 
         const deserialised = Allocation.fromJSON({ departmentId: &apos;engineering&apos;, employeeId: 1 });
 
-        expect(deserialised.equals(allocation)).to.be.true;                 // tslint:disable-line:no-unused-expression
+        expect(deserialised.equals(allocation)).toEqual(true);
     });
 });
 </code></pre>

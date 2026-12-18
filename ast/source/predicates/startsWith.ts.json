@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 708,
+  "end": 711,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 708,
+    "end": 711,
     "loc": {
       "start": {
         "line": 1,
@@ -31,7 +31,7 @@
       {
         "type": "ImportDeclaration",
         "start": 0,
-        "end": 40,
+        "end": 43,
         "loc": {
           "start": {
             "line": 1,
@@ -39,7 +39,7 @@
           },
           "end": {
             "line": 1,
-            "column": 40
+            "column": 43
           }
         },
         "specifiers": [
@@ -96,7 +96,7 @@
         "source": {
           "type": "StringLiteral",
           "start": 26,
-          "end": 39,
+          "end": 42,
           "loc": {
             "start": {
               "line": 1,
@@ -104,21 +104,21 @@
             },
             "end": {
               "line": 1,
-              "column": 39
+              "column": 42
             }
           },
           "extra": {
-            "rawValue": "./Predicate",
-            "raw": "'./Predicate'"
+            "rawValue": "./Predicate.js",
+            "raw": "'./Predicate.js'"
           },
-          "value": "./Predicate"
+          "value": "./Predicate.js"
         },
         "trailingComments": [
           {
             "type": "CommentBlock",
             "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {string} prefix\n * @return\n * {Predicate}\n ",
-            "start": 41,
-            "end": 146,
+            "start": 44,
+            "end": 149,
             "loc": {
               "start": {
                 "line": 2,
@@ -133,8 +133,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc Ensures that the `value` starts with a given prefix.\n *\n * @example\n * import { ensure, startsWith, TinyType } from 'tiny-types';\n *\n * class Username extends TinyType {\n *     constructor(public readonly value: string) {\n *         super();\n *\n *         ensure('Username', value, startsWith('usr'));\n *     }\n * }\n *\n * @param {string} prefix\n *\n * @returns {Predicate<string>}\n ",
-            "start": 147,
-            "end": 543,
+            "start": 150,
+            "end": 546,
             "loc": {
               "start": {
                 "line": 12,
@@ -150,8 +150,8 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 544,
-        "end": 707,
+        "start": 547,
+        "end": 710,
         "loc": {
           "start": {
             "line": 30,
@@ -166,8 +166,8 @@
         "source": null,
         "declaration": {
           "type": "FunctionDeclaration",
-          "start": 551,
-          "end": 707,
+          "start": 554,
+          "end": 710,
           "loc": {
             "start": {
               "line": 30,
@@ -180,8 +180,8 @@
           },
           "id": {
             "type": "Identifier",
-            "start": 560,
-            "end": 570,
+            "start": 563,
+            "end": 573,
             "loc": {
               "start": {
                 "line": 30,
@@ -202,8 +202,8 @@
           "params": [
             {
               "type": "Identifier",
-              "start": 571,
-              "end": 577,
+              "start": 574,
+              "end": 580,
               "loc": {
                 "start": {
                   "line": 30,
@@ -220,8 +220,8 @@
           ],
           "body": {
             "type": "BlockStatement",
-            "start": 579,
-            "end": 707,
+            "start": 582,
+            "end": 710,
             "loc": {
               "start": {
                 "line": 30,
@@ -235,8 +235,8 @@
             "body": [
               {
                 "type": "ReturnStatement",
-                "start": 585,
-                "end": 705,
+                "start": 588,
+                "end": 708,
                 "loc": {
                   "start": {
                     "line": 31,
@@ -249,8 +249,8 @@
                 },
                 "argument": {
                   "type": "CallExpression",
-                  "start": 592,
-                  "end": 704,
+                  "start": 595,
+                  "end": 707,
                   "loc": {
                     "start": {
                       "line": 31,
@@ -263,8 +263,8 @@
                   },
                   "callee": {
                     "type": "MemberExpression",
-                    "start": 592,
-                    "end": 604,
+                    "start": 595,
+                    "end": 607,
                     "loc": {
                       "start": {
                         "line": 31,
@@ -277,8 +277,8 @@
                     },
                     "object": {
                       "type": "Identifier",
-                      "start": 592,
-                      "end": 601,
+                      "start": 595,
+                      "end": 604,
                       "loc": {
                         "start": {
                           "line": 31,
@@ -294,8 +294,8 @@
                     },
                     "property": {
                       "type": "Identifier",
-                      "start": 602,
-                      "end": 604,
+                      "start": 605,
+                      "end": 607,
                       "loc": {
                         "start": {
                           "line": 31,
@@ -314,8 +314,8 @@
                   "arguments": [
                     {
                       "type": "TemplateLiteral",
-                      "start": 605,
-                      "end": 629,
+                      "start": 608,
+                      "end": 632,
                       "loc": {
                         "start": {
                           "line": 31,
@@ -329,8 +329,8 @@
                       "expressions": [
                         {
                           "type": "Identifier",
-                          "start": 620,
-                          "end": 626,
+                          "start": 623,
+                          "end": 629,
                           "loc": {
                             "start": {
                               "line": 31,
@@ -348,8 +348,8 @@
                       "quasis": [
                         {
                           "type": "TemplateElement",
-                          "start": 606,
-                          "end": 618,
+                          "start": 609,
+                          "end": 621,
                           "loc": {
                             "start": {
                               "line": 31,
@@ -368,8 +368,8 @@
                         },
                         {
                           "type": "TemplateElement",
-                          "start": 627,
-                          "end": 628,
+                          "start": 630,
+                          "end": 631,
                           "loc": {
                             "start": {
                               "line": 31,
@@ -390,8 +390,8 @@
                     },
                     {
                       "type": "ArrowFunctionExpression",
-                      "start": 631,
-                      "end": 703,
+                      "start": 634,
+                      "end": 706,
                       "loc": {
                         "start": {
                           "line": 31,
@@ -409,8 +409,8 @@
                       "params": [
                         {
                           "type": "Identifier",
-                          "start": 632,
-                          "end": 637,
+                          "start": 635,
+                          "end": 640,
                           "loc": {
                             "start": {
                               "line": 31,
@@ -427,8 +427,8 @@
                       ],
                       "body": {
                         "type": "LogicalExpression",
-                        "start": 642,
-                        "end": 703,
+                        "start": 645,
+                        "end": 706,
                         "loc": {
                           "start": {
                             "line": 31,
@@ -441,8 +441,8 @@
                         },
                         "left": {
                           "type": "BinaryExpression",
-                          "start": 642,
-                          "end": 667,
+                          "start": 645,
+                          "end": 670,
                           "loc": {
                             "start": {
                               "line": 31,
@@ -455,8 +455,8 @@
                           },
                           "left": {
                             "type": "UnaryExpression",
-                            "start": 642,
-                            "end": 654,
+                            "start": 645,
+                            "end": 657,
                             "loc": {
                               "start": {
                                 "line": 31,
@@ -471,8 +471,8 @@
                             "prefix": true,
                             "argument": {
                               "type": "Identifier",
-                              "start": 649,
-                              "end": 654,
+                              "start": 652,
+                              "end": 657,
                               "loc": {
                                 "start": {
                                   "line": 31,
@@ -493,8 +493,8 @@
                           "operator": "===",
                           "right": {
                             "type": "StringLiteral",
-                            "start": 659,
-                            "end": 667,
+                            "start": 662,
+                            "end": 670,
                             "loc": {
                               "start": {
                                 "line": 31,
@@ -515,8 +515,8 @@
                         "operator": "&&",
                         "right": {
                           "type": "CallExpression",
-                          "start": 679,
-                          "end": 703,
+                          "start": 682,
+                          "end": 706,
                           "loc": {
                             "start": {
                               "line": 32,
@@ -529,8 +529,8 @@
                           },
                           "callee": {
                             "type": "MemberExpression",
-                            "start": 679,
-                            "end": 695,
+                            "start": 682,
+                            "end": 698,
                             "loc": {
                               "start": {
                                 "line": 32,
@@ -543,8 +543,8 @@
                             },
                             "object": {
                               "type": "Identifier",
-                              "start": 679,
-                              "end": 684,
+                              "start": 682,
+                              "end": 687,
                               "loc": {
                                 "start": {
                                   "line": 32,
@@ -560,8 +560,8 @@
                             },
                             "property": {
                               "type": "Identifier",
-                              "start": 685,
-                              "end": 695,
+                              "start": 688,
+                              "end": 698,
                               "loc": {
                                 "start": {
                                   "line": 32,
@@ -580,8 +580,8 @@
                           "arguments": [
                             {
                               "type": "Identifier",
-                              "start": 696,
-                              "end": 702,
+                              "start": 699,
+                              "end": 705,
                               "loc": {
                                 "start": {
                                   "line": 32,
@@ -609,8 +609,8 @@
             {
               "type": "CommentBlock",
               "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {string} prefix\n * @return\n * {Predicate}\n ",
-              "start": 41,
-              "end": 146,
+              "start": 44,
+              "end": 149,
               "loc": {
                 "start": {
                   "line": 2,
@@ -625,8 +625,8 @@
             {
               "type": "CommentBlock",
               "value": "*\n * @desc Ensures that the `value` starts with a given prefix.\n *\n * @example\n * import { ensure, startsWith, TinyType } from 'tiny-types';\n *\n * class Username extends TinyType {\n *     constructor(public readonly value: string) {\n *         super();\n *\n *         ensure('Username', value, startsWith('usr'));\n *     }\n * }\n *\n * @param {string} prefix\n *\n * @returns {Predicate<string>}\n ",
-              "start": 147,
-              "end": 543,
+              "start": 150,
+              "end": 546,
               "loc": {
                 "start": {
                   "line": 12,
@@ -645,8 +645,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {string} prefix\n * @return\n * {Predicate}\n ",
-            "start": 41,
-            "end": 146,
+            "start": 44,
+            "end": 149,
             "loc": {
               "start": {
                 "line": 2,
@@ -661,8 +661,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc Ensures that the `value` starts with a given prefix.\n *\n * @example\n * import { ensure, startsWith, TinyType } from 'tiny-types';\n *\n * class Username extends TinyType {\n *     constructor(public readonly value: string) {\n *         super();\n *\n *         ensure('Username', value, startsWith('usr'));\n *     }\n * }\n *\n * @param {string} prefix\n *\n * @returns {Predicate<string>}\n ",
-            "start": 147,
-            "end": 543,
+            "start": 150,
+            "end": 546,
             "loc": {
               "start": {
                 "line": 12,
@@ -683,8 +683,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {string} prefix\n * @return\n * {Predicate}\n ",
-      "start": 41,
-      "end": 146,
+      "start": 44,
+      "end": 149,
       "loc": {
         "start": {
           "line": 2,
@@ -699,8 +699,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc Ensures that the `value` starts with a given prefix.\n *\n * @example\n * import { ensure, startsWith, TinyType } from 'tiny-types';\n *\n * class Username extends TinyType {\n *     constructor(public readonly value: string) {\n *         super();\n *\n *         ensure('Username', value, startsWith('usr'));\n *     }\n * }\n *\n * @param {string} prefix\n *\n * @returns {Predicate<string>}\n ",
-      "start": 147,
-      "end": 543,
+      "start": 150,
+      "end": 546,
       "loc": {
         "start": {
           "line": 12,
@@ -857,9 +857,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./Predicate",
+      "value": "./Predicate.js",
       "start": 26,
-      "end": 39,
+      "end": 42,
       "loc": {
         "start": {
           "line": 1,
@@ -867,7 +867,7 @@
         },
         "end": {
           "line": 1,
-          "column": 39
+          "column": 42
         }
       }
     },
@@ -884,24 +884,24 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 39,
-      "end": 40,
+      "start": 42,
+      "end": 43,
       "loc": {
         "start": {
           "line": 1,
-          "column": 39
+          "column": 42
         },
         "end": {
           "line": 1,
-          "column": 40
+          "column": 43
         }
       }
     },
     {
       "type": "CommentBlock",
       "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 21\n * @param\n * {string} prefix\n * @return\n * {Predicate}\n ",
-      "start": 41,
-      "end": 146,
+      "start": 44,
+      "end": 149,
       "loc": {
         "start": {
           "line": 2,
@@ -916,8 +916,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc Ensures that the `value` starts with a given prefix.\n *\n * @example\n * import { ensure, startsWith, TinyType } from 'tiny-types';\n *\n * class Username extends TinyType {\n *     constructor(public readonly value: string) {\n *         super();\n *\n *         ensure('Username', value, startsWith('usr'));\n *     }\n * }\n *\n * @param {string} prefix\n *\n * @returns {Predicate<string>}\n ",
-      "start": 147,
-      "end": 543,
+      "start": 150,
+      "end": 546,
       "loc": {
         "start": {
           "line": 12,
@@ -944,8 +944,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 544,
-      "end": 550,
+      "start": 547,
+      "end": 553,
       "loc": {
         "start": {
           "line": 30,
@@ -971,8 +971,8 @@
         "binop": null
       },
       "value": "function",
-      "start": 551,
-      "end": 559,
+      "start": 554,
+      "end": 562,
       "loc": {
         "start": {
           "line": 30,
@@ -997,8 +997,8 @@
         "binop": null
       },
       "value": "startsWith",
-      "start": 560,
-      "end": 570,
+      "start": 563,
+      "end": 573,
       "loc": {
         "start": {
           "line": 30,
@@ -1022,8 +1022,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 570,
-      "end": 571,
+      "start": 573,
+      "end": 574,
       "loc": {
         "start": {
           "line": 30,
@@ -1048,8 +1048,8 @@
         "binop": null
       },
       "value": "prefix",
-      "start": 571,
-      "end": 577,
+      "start": 574,
+      "end": 580,
       "loc": {
         "start": {
           "line": 30,
@@ -1073,8 +1073,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 577,
-      "end": 578,
+      "start": 580,
+      "end": 581,
       "loc": {
         "start": {
           "line": 30,
@@ -1098,8 +1098,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 579,
-      "end": 580,
+      "start": 582,
+      "end": 583,
       "loc": {
         "start": {
           "line": 30,
@@ -1126,8 +1126,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 585,
-      "end": 591,
+      "start": 588,
+      "end": 594,
       "loc": {
         "start": {
           "line": 31,
@@ -1152,8 +1152,8 @@
         "binop": null
       },
       "value": "Predicate",
-      "start": 592,
-      "end": 601,
+      "start": 595,
+      "end": 604,
       "loc": {
         "start": {
           "line": 31,
@@ -1178,8 +1178,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 601,
-      "end": 602,
+      "start": 604,
+      "end": 605,
       "loc": {
         "start": {
           "line": 31,
@@ -1204,8 +1204,8 @@
         "binop": null
       },
       "value": "to",
-      "start": 602,
-      "end": 604,
+      "start": 605,
+      "end": 607,
       "loc": {
         "start": {
           "line": 31,
@@ -1229,8 +1229,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 604,
-      "end": 605,
+      "start": 607,
+      "end": 608,
       "loc": {
         "start": {
           "line": 31,
@@ -1254,8 +1254,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 605,
-      "end": 606,
+      "start": 608,
+      "end": 609,
       "loc": {
         "start": {
           "line": 31,
@@ -1281,8 +1281,8 @@
         "updateContext": null
       },
       "value": "start with '",
-      "start": 606,
-      "end": 618,
+      "start": 609,
+      "end": 621,
       "loc": {
         "start": {
           "line": 31,
@@ -1306,8 +1306,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 618,
-      "end": 620,
+      "start": 621,
+      "end": 623,
       "loc": {
         "start": {
           "line": 31,
@@ -1332,8 +1332,8 @@
         "binop": null
       },
       "value": "prefix",
-      "start": 620,
-      "end": 626,
+      "start": 623,
+      "end": 629,
       "loc": {
         "start": {
           "line": 31,
@@ -1357,8 +1357,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 626,
-      "end": 627,
+      "start": 629,
+      "end": 630,
       "loc": {
         "start": {
           "line": 31,
@@ -1384,8 +1384,8 @@
         "updateContext": null
       },
       "value": "'",
-      "start": 627,
-      "end": 628,
+      "start": 630,
+      "end": 631,
       "loc": {
         "start": {
           "line": 31,
@@ -1409,8 +1409,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 628,
-      "end": 629,
+      "start": 631,
+      "end": 632,
       "loc": {
         "start": {
           "line": 31,
@@ -1435,8 +1435,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 629,
-      "end": 630,
+      "start": 632,
+      "end": 633,
       "loc": {
         "start": {
           "line": 31,
@@ -1460,8 +1460,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 631,
-      "end": 632,
+      "start": 634,
+      "end": 635,
       "loc": {
         "start": {
           "line": 31,
@@ -1486,8 +1486,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 632,
-      "end": 637,
+      "start": 635,
+      "end": 640,
       "loc": {
         "start": {
           "line": 31,
@@ -1511,8 +1511,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 637,
-      "end": 638,
+      "start": 640,
+      "end": 641,
       "loc": {
         "start": {
           "line": 31,
@@ -1537,8 +1537,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 639,
-      "end": 641,
+      "start": 642,
+      "end": 644,
       "loc": {
         "start": {
           "line": 31,
@@ -1565,8 +1565,8 @@
         "updateContext": null
       },
       "value": "typeof",
-      "start": 642,
-      "end": 648,
+      "start": 645,
+      "end": 651,
       "loc": {
         "start": {
           "line": 31,
@@ -1591,8 +1591,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 649,
-      "end": 654,
+      "start": 652,
+      "end": 657,
       "loc": {
         "start": {
           "line": 31,
@@ -1618,8 +1618,8 @@
         "updateContext": null
       },
       "value": "===",
-      "start": 655,
-      "end": 658,
+      "start": 658,
+      "end": 661,
       "loc": {
         "start": {
           "line": 31,
@@ -1645,8 +1645,8 @@
         "updateContext": null
       },
       "value": "string",
-      "start": 659,
-      "end": 667,
+      "start": 662,
+      "end": 670,
       "loc": {
         "start": {
           "line": 31,
@@ -1672,8 +1672,8 @@
         "updateContext": null
       },
       "value": "&&",
-      "start": 676,
-      "end": 678,
+      "start": 679,
+      "end": 681,
       "loc": {
         "start": {
           "line": 32,
@@ -1698,8 +1698,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 679,
-      "end": 684,
+      "start": 682,
+      "end": 687,
       "loc": {
         "start": {
           "line": 32,
@@ -1724,8 +1724,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 684,
-      "end": 685,
+      "start": 687,
+      "end": 688,
       "loc": {
         "start": {
           "line": 32,
@@ -1750,8 +1750,8 @@
         "binop": null
       },
       "value": "startsWith",
-      "start": 685,
-      "end": 695,
+      "start": 688,
+      "end": 698,
       "loc": {
         "start": {
           "line": 32,
@@ -1775,8 +1775,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 695,
-      "end": 696,
+      "start": 698,
+      "end": 699,
       "loc": {
         "start": {
           "line": 32,
@@ -1801,8 +1801,8 @@
         "binop": null
       },
       "value": "prefix",
-      "start": 696,
-      "end": 702,
+      "start": 699,
+      "end": 705,
       "loc": {
         "start": {
           "line": 32,
@@ -1826,8 +1826,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 702,
-      "end": 703,
+      "start": 705,
+      "end": 706,
       "loc": {
         "start": {
           "line": 32,
@@ -1851,8 +1851,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 703,
-      "end": 704,
+      "start": 706,
+      "end": 707,
       "loc": {
         "start": {
           "line": 32,
@@ -1877,8 +1877,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 704,
-      "end": 705,
+      "start": 707,
+      "end": 708,
       "loc": {
         "start": {
           "line": 32,
@@ -1902,8 +1902,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 706,
-      "end": 707,
+      "start": 709,
+      "end": 710,
       "loc": {
         "start": {
           "line": 33,
@@ -1928,8 +1928,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 708,
-      "end": 708,
+      "start": 711,
+      "end": 711,
       "loc": {
         "start": {
           "line": 34,

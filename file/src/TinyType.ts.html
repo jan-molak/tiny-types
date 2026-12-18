@@ -26,13 +26,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </span>
     <ul class="search-result"></ul>
   </div>
-<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types.git"><img width="20px" src="./image/github.png"></a></header>
+<a style="position:relative; top:3px;" href="https://github.com/jan-molak/tiny-types"><img width="20px" src="./image/github.png"></a></header>
 
 <nav class="navigation" data-ice="nav"><div>
   <ul>
     
   <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/TinyType.ts~TinyType.html">TinyType</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TinyTypeOf">TinyTypeOf</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyType">isTinyType</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isTinyTypeOf">isTinyTypeOf</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-ensure">ensure</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-match">match</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-check">check</a></span></span></li>
@@ -72,10 +74,72 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><h1 data-ice="title">src/TinyType.ts</h1>
-<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { ensure } from &apos;./ensure&apos;;
-import { equal, significantFieldsOf, stringify, toJSON } from &apos;./objects&apos;;
-import { isDefined } from &apos;./predicates&apos;;
-import { JSONValue, Serialisable } from &apos;./types&apos;;
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import { ensure } from &apos;./ensure.js&apos;;
+import { equal, significantFieldsOf, stringify, toJSON } from &apos;./objects/index.js&apos;;
+import { isDefined } from &apos;./predicates/index.js&apos;;
+import { JSONValue, Serialisable } from &apos;./types/index.js&apos;;
+
+/**
+ * @desc Symbol used to brand TinyType instances for cross-module identification.
+ * Uses Symbol.for() to ensure the same symbol is returned across ESM/CJS boundaries.
+ */
+const TINY_TYPE_BRAND = Symbol.for(&apos;tiny-types/TinyType&apos;);
+
+/**
+ * @desc Type representing a constructor function that may have a protected constructor.
+ * This is needed because TinyType has a protected constructor, but we still need
+ * to be able to use it with instanceof checks.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+type TinyTypeConstructor&lt;T extends TinyType = TinyType&gt; = Function &amp; { prototype: T };
+
+/**
+ * @desc Checks if a value is a TinyType instance, working across ESM/CJS module boundaries.
+ * This handles the dual-package hazard where the same class loaded from different module
+ * formats creates distinct constructor functions that fail native instanceof checks.
+ *
+ * @param {unknown} value - The value to check
+ * @returns {boolean} true if the value is a TinyType instance
+ */
+export function isTinyType(value: unknown): value is TinyType {
+    return value !== null &amp;&amp;
+        typeof value === &apos;object&apos; &amp;&amp;
+        (value as any)[TINY_TYPE_BRAND] === true;
+}
+
+/**
+ * @desc Checks if a value is an instance of a specific TinyType subclass,
+ * working across ESM/CJS module boundaries.
+ *
+ * @param {unknown} value - The value to check
+ * @param {Function} type - The TinyType subclass constructor to check against
+ * @returns {boolean} true if the value is an instance of the specified type
+ */
+export function isTinyTypeOf&lt;T extends TinyType&gt;(value: unknown, type: TinyTypeConstructor&lt;T&gt;): value is T {
+    // First try native prototype check (avoids triggering Symbol.hasInstance)
+    // This works when the same module format is used
+    if (value !== null &amp;&amp; typeof value === &apos;object&apos; &amp;&amp; Object.prototype.isPrototypeOf.call(type.prototype, value)) {
+        return true;
+    }
+
+    // Fall back to brand check for cross-module scenarios
+    if (!isTinyType(value)) {
+        return false;
+    }
+
+    // Check the prototype chain by class name
+    const targetName = type.name;
+    let proto = Object.getPrototypeOf(value);
+
+    while (proto !== null) {
+        if (proto.constructor &amp;&amp; proto.constructor.name === targetName) {
+            return true;
+        }
+        proto = Object.getPrototypeOf(proto);
+    }
+
+    return false;
+}
 
 /**
  * @desc The {@link TinyTypeOf} can be used to define simple
@@ -122,6 +186,39 @@ export function TinyTypeOf&lt;T&gt;(): new(_: T) =&gt; { value: T } &amp; TinyTy
  * }
  */
 export abstract class TinyType implements Serialisable {
+
+    /**
+     * @desc Custom instanceof check that works across ESM/CJS module boundaries.
+     * When checking `x instanceof SomeClass`, JavaScript calls `SomeClass[Symbol.hasInstance](x)`.
+     * Since subclasses inherit this method, `this` refers to the actual class being checked against.
+     *
+     * This enables native instanceof syntax to work correctly even when the same class
+     * is loaded from both ESM and CJS module formats (dual-package hazard).
+     *
+     * @example
+     * class MyEvent extends TinyType {
+     *     constructor(public readonly name: string) {
+     *         super();
+     *     }
+     * }
+     *
+     * const event = new MyEvent(&apos;test&apos;);
+     * event instanceof MyEvent;  // true, even across module boundaries
+     *
+     * @param {unknown} instance - The value to check
+     * @returns {boolean} true if the instance is of this type
+     */
+    static [Symbol.hasInstance](instance: unknown): boolean {
+        return isTinyTypeOf(instance, this);
+    }
+
+    /**
+     * @desc Brands this instance as a TinyType for cross-module identification.
+     * This enables instanceof checks to work across ESM/CJS module boundaries.
+     */
+    protected constructor() {
+        Object.defineProperty(this, TINY_TYPE_BRAND, { value: true, enumerable: false });
+    }
 
     /**
      * @desc Compares two tiny types by value

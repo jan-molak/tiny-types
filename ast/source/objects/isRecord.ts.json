@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 652,
+  "end": 655,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 652,
+    "end": 655,
     "loc": {
       "start": {
         "line": 1,
@@ -31,7 +31,7 @@
       {
         "type": "ImportDeclaration",
         "start": 0,
-        "end": 38,
+        "end": 41,
         "loc": {
           "start": {
             "line": 1,
@@ -39,7 +39,7 @@
           },
           "end": {
             "line": 1,
-            "column": 38
+            "column": 41
           }
         },
         "specifiers": [
@@ -96,7 +96,7 @@
         "source": {
           "type": "StringLiteral",
           "start": 25,
-          "end": 37,
+          "end": 40,
           "loc": {
             "start": {
               "line": 1,
@@ -104,21 +104,21 @@
             },
             "end": {
               "line": 1,
-              "column": 37
+              "column": 40
             }
           },
           "extra": {
-            "rawValue": "./isObject",
-            "raw": "'./isObject'"
+            "rawValue": "./isObject.js",
+            "raw": "'./isObject.js'"
           },
-          "value": "./isObject"
+          "value": "./isObject.js"
         },
         "trailingComments": [
           {
             "type": "CommentBlock",
             "value": "*\n * @desc\n *\n * @lineNumber\n * 3\n * @param\n * {unknown} value\n ",
-            "start": 39,
-            "end": 107,
+            "start": 42,
+            "end": 110,
             "loc": {
               "start": {
                 "line": 2,
@@ -134,8 +134,8 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 108,
-        "end": 651,
+        "start": 111,
+        "end": 654,
         "loc": {
           "start": {
             "line": 10,
@@ -150,8 +150,8 @@
         "source": null,
         "declaration": {
           "type": "FunctionDeclaration",
-          "start": 115,
-          "end": 651,
+          "start": 118,
+          "end": 654,
           "loc": {
             "start": {
               "line": 10,
@@ -164,8 +164,8 @@
           },
           "id": {
             "type": "Identifier",
-            "start": 124,
-            "end": 132,
+            "start": 127,
+            "end": 135,
             "loc": {
               "start": {
                 "line": 10,
@@ -186,8 +186,8 @@
           "params": [
             {
               "type": "Identifier",
-              "start": 133,
-              "end": 138,
+              "start": 136,
+              "end": 141,
               "loc": {
                 "start": {
                   "line": 10,
@@ -204,8 +204,8 @@
           ],
           "body": {
             "type": "BlockStatement",
-            "start": 140,
-            "end": 651,
+            "start": 143,
+            "end": 654,
             "loc": {
               "start": {
                 "line": 10,
@@ -219,8 +219,8 @@
             "body": [
               {
                 "type": "IfStatement",
-                "start": 146,
-                "end": 197,
+                "start": 149,
+                "end": 200,
                 "loc": {
                   "start": {
                     "line": 11,
@@ -233,8 +233,8 @@
                 },
                 "test": {
                   "type": "UnaryExpression",
-                  "start": 150,
-                  "end": 166,
+                  "start": 153,
+                  "end": 169,
                   "loc": {
                     "start": {
                       "line": 11,
@@ -249,8 +249,8 @@
                   "prefix": true,
                   "argument": {
                     "type": "CallExpression",
-                    "start": 151,
-                    "end": 166,
+                    "start": 154,
+                    "end": 169,
                     "loc": {
                       "start": {
                         "line": 11,
@@ -263,8 +263,8 @@
                     },
                     "callee": {
                       "type": "Identifier",
-                      "start": 151,
-                      "end": 159,
+                      "start": 154,
+                      "end": 162,
                       "loc": {
                         "start": {
                           "line": 11,
@@ -281,8 +281,8 @@
                     "arguments": [
                       {
                         "type": "Identifier",
-                        "start": 160,
-                        "end": 165,
+                        "start": 163,
+                        "end": 168,
                         "loc": {
                           "start": {
                             "line": 11,
@@ -304,8 +304,8 @@
                 },
                 "consequent": {
                   "type": "BlockStatement",
-                  "start": 168,
-                  "end": 197,
+                  "start": 171,
+                  "end": 200,
                   "loc": {
                     "start": {
                       "line": 11,
@@ -319,8 +319,8 @@
                   "body": [
                     {
                       "type": "ReturnStatement",
-                      "start": 178,
-                      "end": 191,
+                      "start": 181,
+                      "end": 194,
                       "loc": {
                         "start": {
                           "line": 12,
@@ -333,8 +333,8 @@
                       },
                       "argument": {
                         "type": "BooleanLiteral",
-                        "start": 185,
-                        "end": 190,
+                        "start": 188,
+                        "end": 193,
                         "loc": {
                           "start": {
                             "line": 12,
@@ -357,8 +357,8 @@
                   {
                     "type": "CommentLine",
                     "value": " It has modified constructor",
-                    "start": 202,
-                    "end": 232,
+                    "start": 205,
+                    "end": 235,
                     "loc": {
                       "start": {
                         "line": 14,
@@ -374,8 +374,8 @@
               },
               {
                 "type": "IfStatement",
-                "start": 237,
-                "end": 302,
+                "start": 240,
+                "end": 305,
                 "loc": {
                   "start": {
                     "line": 15,
@@ -388,8 +388,8 @@
                 },
                 "test": {
                   "type": "BinaryExpression",
-                  "start": 241,
-                  "end": 272,
+                  "start": 244,
+                  "end": 275,
                   "loc": {
                     "start": {
                       "line": 15,
@@ -402,8 +402,8 @@
                   },
                   "left": {
                     "type": "MemberExpression",
-                    "start": 241,
-                    "end": 258,
+                    "start": 244,
+                    "end": 261,
                     "loc": {
                       "start": {
                         "line": 15,
@@ -416,8 +416,8 @@
                     },
                     "object": {
                       "type": "Identifier",
-                      "start": 241,
-                      "end": 246,
+                      "start": 244,
+                      "end": 249,
                       "loc": {
                         "start": {
                           "line": 15,
@@ -434,8 +434,8 @@
                     },
                     "property": {
                       "type": "Identifier",
-                      "start": 247,
-                      "end": 258,
+                      "start": 250,
+                      "end": 261,
                       "loc": {
                         "start": {
                           "line": 15,
@@ -455,8 +455,8 @@
                   "operator": "===",
                   "right": {
                     "type": "Identifier",
-                    "start": 263,
-                    "end": 272,
+                    "start": 266,
+                    "end": 275,
                     "loc": {
                       "start": {
                         "line": 15,
@@ -474,8 +474,8 @@
                 },
                 "consequent": {
                   "type": "BlockStatement",
-                  "start": 274,
-                  "end": 302,
+                  "start": 277,
+                  "end": 305,
                   "loc": {
                     "start": {
                       "line": 15,
@@ -489,8 +489,8 @@
                   "body": [
                     {
                       "type": "ReturnStatement",
-                      "start": 284,
-                      "end": 296,
+                      "start": 287,
+                      "end": 299,
                       "loc": {
                         "start": {
                           "line": 16,
@@ -503,8 +503,8 @@
                       },
                       "argument": {
                         "type": "BooleanLiteral",
-                        "start": 291,
-                        "end": 295,
+                        "start": 294,
+                        "end": 298,
                         "loc": {
                           "start": {
                             "line": 16,
@@ -527,8 +527,8 @@
                   {
                     "type": "CommentLine",
                     "value": " It has modified constructor",
-                    "start": 202,
-                    "end": 232,
+                    "start": 205,
+                    "end": 235,
                     "loc": {
                       "start": {
                         "line": 14,
@@ -545,8 +545,8 @@
                   {
                     "type": "CommentLine",
                     "value": " It has modified prototype",
-                    "start": 307,
-                    "end": 335,
+                    "start": 310,
+                    "end": 338,
                     "loc": {
                       "start": {
                         "line": 18,
@@ -562,8 +562,8 @@
               },
               {
                 "type": "IfStatement",
-                "start": 340,
-                "end": 413,
+                "start": 343,
+                "end": 416,
                 "loc": {
                   "start": {
                     "line": 19,
@@ -576,8 +576,8 @@
                 },
                 "test": {
                   "type": "UnaryExpression",
-                  "start": 344,
-                  "end": 382,
+                  "start": 347,
+                  "end": 385,
                   "loc": {
                     "start": {
                       "line": 19,
@@ -592,8 +592,8 @@
                   "prefix": true,
                   "argument": {
                     "type": "CallExpression",
-                    "start": 345,
-                    "end": 382,
+                    "start": 348,
+                    "end": 385,
                     "loc": {
                       "start": {
                         "line": 19,
@@ -606,8 +606,8 @@
                     },
                     "callee": {
                       "type": "Identifier",
-                      "start": 345,
-                      "end": 353,
+                      "start": 348,
+                      "end": 356,
                       "loc": {
                         "start": {
                           "line": 19,
@@ -625,8 +625,8 @@
                     "arguments": [
                       {
                         "type": "MemberExpression",
-                        "start": 354,
-                        "end": 381,
+                        "start": 357,
+                        "end": 384,
                         "loc": {
                           "start": {
                             "line": 19,
@@ -639,8 +639,8 @@
                         },
                         "object": {
                           "type": "MemberExpression",
-                          "start": 354,
-                          "end": 371,
+                          "start": 357,
+                          "end": 374,
                           "loc": {
                             "start": {
                               "line": 19,
@@ -653,8 +653,8 @@
                           },
                           "object": {
                             "type": "Identifier",
-                            "start": 354,
-                            "end": 359,
+                            "start": 357,
+                            "end": 362,
                             "loc": {
                               "start": {
                                 "line": 19,
@@ -670,8 +670,8 @@
                           },
                           "property": {
                             "type": "Identifier",
-                            "start": 360,
-                            "end": 371,
+                            "start": 363,
+                            "end": 374,
                             "loc": {
                               "start": {
                                 "line": 19,
@@ -689,8 +689,8 @@
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 372,
-                          "end": 381,
+                          "start": 375,
+                          "end": 384,
                           "loc": {
                             "start": {
                               "line": 19,
@@ -716,8 +716,8 @@
                 },
                 "consequent": {
                   "type": "BlockStatement",
-                  "start": 384,
-                  "end": 413,
+                  "start": 387,
+                  "end": 416,
                   "loc": {
                     "start": {
                       "line": 19,
@@ -731,8 +731,8 @@
                   "body": [
                     {
                       "type": "ReturnStatement",
-                      "start": 394,
-                      "end": 407,
+                      "start": 397,
+                      "end": 410,
                       "loc": {
                         "start": {
                           "line": 20,
@@ -745,8 +745,8 @@
                       },
                       "argument": {
                         "type": "BooleanLiteral",
-                        "start": 401,
-                        "end": 406,
+                        "start": 404,
+                        "end": 409,
                         "loc": {
                           "start": {
                             "line": 20,
@@ -769,8 +769,8 @@
                   {
                     "type": "CommentLine",
                     "value": " It has modified prototype",
-                    "start": 307,
-                    "end": 335,
+                    "start": 310,
+                    "end": 338,
                     "loc": {
                       "start": {
                         "line": 18,
@@ -787,8 +787,8 @@
                   {
                     "type": "CommentLine",
                     "value": " If constructor does not have an Object-specific method",
-                    "start": 418,
-                    "end": 475,
+                    "start": 421,
+                    "end": 478,
                     "loc": {
                       "start": {
                         "line": 22,
@@ -804,8 +804,8 @@
               },
               {
                 "type": "IfStatement",
-                "start": 480,
-                "end": 598,
+                "start": 483,
+                "end": 601,
                 "loc": {
                   "start": {
                     "line": 23,
@@ -818,8 +818,8 @@
                 },
                 "test": {
                   "type": "UnaryExpression",
-                  "start": 484,
-                  "end": 567,
+                  "start": 487,
+                  "end": 570,
                   "loc": {
                     "start": {
                       "line": 23,
@@ -834,8 +834,8 @@
                   "prefix": true,
                   "argument": {
                     "type": "CallExpression",
-                    "start": 485,
-                    "end": 567,
+                    "start": 488,
+                    "end": 570,
                     "loc": {
                       "start": {
                         "line": 23,
@@ -848,8 +848,8 @@
                     },
                     "callee": {
                       "type": "MemberExpression",
-                      "start": 485,
-                      "end": 521,
+                      "start": 488,
+                      "end": 524,
                       "loc": {
                         "start": {
                           "line": 23,
@@ -862,8 +862,8 @@
                       },
                       "object": {
                         "type": "MemberExpression",
-                        "start": 485,
-                        "end": 516,
+                        "start": 488,
+                        "end": 519,
                         "loc": {
                           "start": {
                             "line": 23,
@@ -876,8 +876,8 @@
                         },
                         "object": {
                           "type": "MemberExpression",
-                          "start": 485,
-                          "end": 501,
+                          "start": 488,
+                          "end": 504,
                           "loc": {
                             "start": {
                               "line": 23,
@@ -890,8 +890,8 @@
                           },
                           "object": {
                             "type": "Identifier",
-                            "start": 485,
-                            "end": 491,
+                            "start": 488,
+                            "end": 494,
                             "loc": {
                               "start": {
                                 "line": 23,
@@ -908,8 +908,8 @@
                           },
                           "property": {
                             "type": "Identifier",
-                            "start": 492,
-                            "end": 501,
+                            "start": 495,
+                            "end": 504,
                             "loc": {
                               "start": {
                                 "line": 23,
@@ -928,8 +928,8 @@
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 502,
-                          "end": 516,
+                          "start": 505,
+                          "end": 519,
                           "loc": {
                             "start": {
                               "line": 23,
@@ -948,8 +948,8 @@
                       },
                       "property": {
                         "type": "Identifier",
-                        "start": 517,
-                        "end": 521,
+                        "start": 520,
+                        "end": 524,
                         "loc": {
                           "start": {
                             "line": 23,
@@ -969,8 +969,8 @@
                     "arguments": [
                       {
                         "type": "MemberExpression",
-                        "start": 522,
-                        "end": 549,
+                        "start": 525,
+                        "end": 552,
                         "loc": {
                           "start": {
                             "line": 23,
@@ -983,8 +983,8 @@
                         },
                         "object": {
                           "type": "MemberExpression",
-                          "start": 522,
-                          "end": 539,
+                          "start": 525,
+                          "end": 542,
                           "loc": {
                             "start": {
                               "line": 23,
@@ -997,8 +997,8 @@
                           },
                           "object": {
                             "type": "Identifier",
-                            "start": 522,
-                            "end": 527,
+                            "start": 525,
+                            "end": 530,
                             "loc": {
                               "start": {
                                 "line": 23,
@@ -1014,8 +1014,8 @@
                           },
                           "property": {
                             "type": "Identifier",
-                            "start": 528,
-                            "end": 539,
+                            "start": 531,
+                            "end": 542,
                             "loc": {
                               "start": {
                                 "line": 23,
@@ -1033,8 +1033,8 @@
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 540,
-                          "end": 549,
+                          "start": 543,
+                          "end": 552,
                           "loc": {
                             "start": {
                               "line": 23,
@@ -1052,8 +1052,8 @@
                       },
                       {
                         "type": "StringLiteral",
-                        "start": 551,
-                        "end": 566,
+                        "start": 554,
+                        "end": 569,
                         "loc": {
                           "start": {
                             "line": 23,
@@ -1080,8 +1080,8 @@
                 },
                 "consequent": {
                   "type": "BlockStatement",
-                  "start": 569,
-                  "end": 598,
+                  "start": 572,
+                  "end": 601,
                   "loc": {
                     "start": {
                       "line": 23,
@@ -1095,8 +1095,8 @@
                   "body": [
                     {
                       "type": "ReturnStatement",
-                      "start": 579,
-                      "end": 592,
+                      "start": 582,
+                      "end": 595,
                       "loc": {
                         "start": {
                           "line": 24,
@@ -1109,8 +1109,8 @@
                       },
                       "argument": {
                         "type": "BooleanLiteral",
-                        "start": 586,
-                        "end": 591,
+                        "start": 589,
+                        "end": 594,
                         "loc": {
                           "start": {
                             "line": 24,
@@ -1133,8 +1133,8 @@
                   {
                     "type": "CommentLine",
                     "value": " If constructor does not have an Object-specific method",
-                    "start": 418,
-                    "end": 475,
+                    "start": 421,
+                    "end": 478,
                     "loc": {
                       "start": {
                         "line": 22,
@@ -1151,8 +1151,8 @@
                   {
                     "type": "CommentLine",
                     "value": " Most likely a plain Object",
-                    "start": 603,
-                    "end": 632,
+                    "start": 606,
+                    "end": 635,
                     "loc": {
                       "start": {
                         "line": 26,
@@ -1168,8 +1168,8 @@
               },
               {
                 "type": "ReturnStatement",
-                "start": 637,
-                "end": 649,
+                "start": 640,
+                "end": 652,
                 "loc": {
                   "start": {
                     "line": 27,
@@ -1182,8 +1182,8 @@
                 },
                 "argument": {
                   "type": "BooleanLiteral",
-                  "start": 644,
-                  "end": 648,
+                  "start": 647,
+                  "end": 651,
                   "loc": {
                     "start": {
                       "line": 27,
@@ -1201,8 +1201,8 @@
                   {
                     "type": "CommentLine",
                     "value": " Most likely a plain Object",
-                    "start": 603,
-                    "end": 632,
+                    "start": 606,
+                    "end": 635,
                     "loc": {
                       "start": {
                         "line": 26,
@@ -1223,8 +1223,8 @@
             {
               "type": "CommentBlock",
               "value": "*\n * @desc\n *\n * @lineNumber\n * 3\n * @param\n * {unknown} value\n ",
-              "start": 39,
-              "end": 107,
+              "start": 42,
+              "end": 110,
               "loc": {
                 "start": {
                   "line": 2,
@@ -1243,8 +1243,8 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @desc\n *\n * @lineNumber\n * 3\n * @param\n * {unknown} value\n ",
-            "start": 39,
-            "end": 107,
+            "start": 42,
+            "end": 110,
             "loc": {
               "start": {
                 "line": 2,
@@ -1265,8 +1265,8 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @desc\n *\n * @lineNumber\n * 3\n * @param\n * {unknown} value\n ",
-      "start": 39,
-      "end": 107,
+      "start": 42,
+      "end": 110,
       "loc": {
         "start": {
           "line": 2,
@@ -1281,8 +1281,8 @@
     {
       "type": "CommentLine",
       "value": " It has modified constructor",
-      "start": 202,
-      "end": 232,
+      "start": 205,
+      "end": 235,
       "loc": {
         "start": {
           "line": 14,
@@ -1297,8 +1297,8 @@
     {
       "type": "CommentLine",
       "value": " It has modified prototype",
-      "start": 307,
-      "end": 335,
+      "start": 310,
+      "end": 338,
       "loc": {
         "start": {
           "line": 18,
@@ -1313,8 +1313,8 @@
     {
       "type": "CommentLine",
       "value": " If constructor does not have an Object-specific method",
-      "start": 418,
-      "end": 475,
+      "start": 421,
+      "end": 478,
       "loc": {
         "start": {
           "line": 22,
@@ -1329,8 +1329,8 @@
     {
       "type": "CommentLine",
       "value": " Most likely a plain Object",
-      "start": 603,
-      "end": 632,
+      "start": 606,
+      "end": 635,
       "loc": {
         "start": {
           "line": 26,
@@ -1487,9 +1487,9 @@
         "binop": null,
         "updateContext": null
       },
-      "value": "./isObject",
+      "value": "./isObject.js",
       "start": 25,
-      "end": 37,
+      "end": 40,
       "loc": {
         "start": {
           "line": 1,
@@ -1497,7 +1497,7 @@
         },
         "end": {
           "line": 1,
-          "column": 37
+          "column": 40
         }
       }
     },
@@ -1514,24 +1514,24 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 37,
-      "end": 38,
+      "start": 40,
+      "end": 41,
       "loc": {
         "start": {
           "line": 1,
-          "column": 37
+          "column": 40
         },
         "end": {
           "line": 1,
-          "column": 38
+          "column": 41
         }
       }
     },
     {
       "type": "CommentBlock",
       "value": "*\n * @desc\n *\n * @lineNumber\n * 3\n * @param\n * {unknown} value\n ",
-      "start": 39,
-      "end": 107,
+      "start": 42,
+      "end": 110,
       "loc": {
         "start": {
           "line": 2,
@@ -1558,8 +1558,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 108,
-      "end": 114,
+      "start": 111,
+      "end": 117,
       "loc": {
         "start": {
           "line": 10,
@@ -1585,8 +1585,8 @@
         "binop": null
       },
       "value": "function",
-      "start": 115,
-      "end": 123,
+      "start": 118,
+      "end": 126,
       "loc": {
         "start": {
           "line": 10,
@@ -1611,8 +1611,8 @@
         "binop": null
       },
       "value": "isRecord",
-      "start": 124,
-      "end": 132,
+      "start": 127,
+      "end": 135,
       "loc": {
         "start": {
           "line": 10,
@@ -1636,8 +1636,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 132,
-      "end": 133,
+      "start": 135,
+      "end": 136,
       "loc": {
         "start": {
           "line": 10,
@@ -1662,8 +1662,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 133,
-      "end": 138,
+      "start": 136,
+      "end": 141,
       "loc": {
         "start": {
           "line": 10,
@@ -1687,8 +1687,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 138,
-      "end": 139,
+      "start": 141,
+      "end": 142,
       "loc": {
         "start": {
           "line": 10,
@@ -1712,8 +1712,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 140,
-      "end": 141,
+      "start": 143,
+      "end": 144,
       "loc": {
         "start": {
           "line": 10,
@@ -1740,8 +1740,8 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 146,
-      "end": 148,
+      "start": 149,
+      "end": 151,
       "loc": {
         "start": {
           "line": 11,
@@ -1765,8 +1765,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 149,
-      "end": 150,
+      "start": 152,
+      "end": 153,
       "loc": {
         "start": {
           "line": 11,
@@ -1792,8 +1792,8 @@
         "updateContext": null
       },
       "value": "!",
-      "start": 150,
-      "end": 151,
+      "start": 153,
+      "end": 154,
       "loc": {
         "start": {
           "line": 11,
@@ -1818,8 +1818,8 @@
         "binop": null
       },
       "value": "isObject",
-      "start": 151,
-      "end": 159,
+      "start": 154,
+      "end": 162,
       "loc": {
         "start": {
           "line": 11,
@@ -1843,8 +1843,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 159,
-      "end": 160,
+      "start": 162,
+      "end": 163,
       "loc": {
         "start": {
           "line": 11,
@@ -1869,8 +1869,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 160,
-      "end": 165,
+      "start": 163,
+      "end": 168,
       "loc": {
         "start": {
           "line": 11,
@@ -1894,8 +1894,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 165,
-      "end": 166,
+      "start": 168,
+      "end": 169,
       "loc": {
         "start": {
           "line": 11,
@@ -1919,8 +1919,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 166,
-      "end": 167,
+      "start": 169,
+      "end": 170,
       "loc": {
         "start": {
           "line": 11,
@@ -1944,8 +1944,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 168,
-      "end": 169,
+      "start": 171,
+      "end": 172,
       "loc": {
         "start": {
           "line": 11,
@@ -1972,8 +1972,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 178,
-      "end": 184,
+      "start": 181,
+      "end": 187,
       "loc": {
         "start": {
           "line": 12,
@@ -2000,8 +2000,8 @@
         "updateContext": null
       },
       "value": "false",
-      "start": 185,
-      "end": 190,
+      "start": 188,
+      "end": 193,
       "loc": {
         "start": {
           "line": 12,
@@ -2026,8 +2026,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 190,
-      "end": 191,
+      "start": 193,
+      "end": 194,
       "loc": {
         "start": {
           "line": 12,
@@ -2051,8 +2051,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 196,
-      "end": 197,
+      "start": 199,
+      "end": 200,
       "loc": {
         "start": {
           "line": 13,
@@ -2067,8 +2067,8 @@
     {
       "type": "CommentLine",
       "value": " It has modified constructor",
-      "start": 202,
-      "end": 232,
+      "start": 205,
+      "end": 235,
       "loc": {
         "start": {
           "line": 14,
@@ -2095,8 +2095,8 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 237,
-      "end": 239,
+      "start": 240,
+      "end": 242,
       "loc": {
         "start": {
           "line": 15,
@@ -2120,8 +2120,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 240,
-      "end": 241,
+      "start": 243,
+      "end": 244,
       "loc": {
         "start": {
           "line": 15,
@@ -2146,8 +2146,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 241,
-      "end": 246,
+      "start": 244,
+      "end": 249,
       "loc": {
         "start": {
           "line": 15,
@@ -2172,8 +2172,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 246,
-      "end": 247,
+      "start": 249,
+      "end": 250,
       "loc": {
         "start": {
           "line": 15,
@@ -2198,8 +2198,8 @@
         "binop": null
       },
       "value": "constructor",
-      "start": 247,
-      "end": 258,
+      "start": 250,
+      "end": 261,
       "loc": {
         "start": {
           "line": 15,
@@ -2225,8 +2225,8 @@
         "updateContext": null
       },
       "value": "===",
-      "start": 259,
-      "end": 262,
+      "start": 262,
+      "end": 265,
       "loc": {
         "start": {
           "line": 15,
@@ -2251,8 +2251,8 @@
         "binop": null
       },
       "value": "undefined",
-      "start": 263,
-      "end": 272,
+      "start": 266,
+      "end": 275,
       "loc": {
         "start": {
           "line": 15,
@@ -2276,8 +2276,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 272,
-      "end": 273,
+      "start": 275,
+      "end": 276,
       "loc": {
         "start": {
           "line": 15,
@@ -2301,8 +2301,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 274,
-      "end": 275,
+      "start": 277,
+      "end": 278,
       "loc": {
         "start": {
           "line": 15,
@@ -2329,8 +2329,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 284,
-      "end": 290,
+      "start": 287,
+      "end": 293,
       "loc": {
         "start": {
           "line": 16,
@@ -2357,8 +2357,8 @@
         "updateContext": null
       },
       "value": "true",
-      "start": 291,
-      "end": 295,
+      "start": 294,
+      "end": 298,
       "loc": {
         "start": {
           "line": 16,
@@ -2383,8 +2383,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 295,
-      "end": 296,
+      "start": 298,
+      "end": 299,
       "loc": {
         "start": {
           "line": 16,
@@ -2408,8 +2408,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 301,
-      "end": 302,
+      "start": 304,
+      "end": 305,
       "loc": {
         "start": {
           "line": 17,
@@ -2424,8 +2424,8 @@
     {
       "type": "CommentLine",
       "value": " It has modified prototype",
-      "start": 307,
-      "end": 335,
+      "start": 310,
+      "end": 338,
       "loc": {
         "start": {
           "line": 18,
@@ -2452,8 +2452,8 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 340,
-      "end": 342,
+      "start": 343,
+      "end": 345,
       "loc": {
         "start": {
           "line": 19,
@@ -2477,8 +2477,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 343,
-      "end": 344,
+      "start": 346,
+      "end": 347,
       "loc": {
         "start": {
           "line": 19,
@@ -2504,8 +2504,8 @@
         "updateContext": null
       },
       "value": "!",
-      "start": 344,
-      "end": 345,
+      "start": 347,
+      "end": 348,
       "loc": {
         "start": {
           "line": 19,
@@ -2530,8 +2530,8 @@
         "binop": null
       },
       "value": "isObject",
-      "start": 345,
-      "end": 353,
+      "start": 348,
+      "end": 356,
       "loc": {
         "start": {
           "line": 19,
@@ -2555,8 +2555,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 353,
-      "end": 354,
+      "start": 356,
+      "end": 357,
       "loc": {
         "start": {
           "line": 19,
@@ -2581,8 +2581,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 354,
-      "end": 359,
+      "start": 357,
+      "end": 362,
       "loc": {
         "start": {
           "line": 19,
@@ -2607,8 +2607,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 359,
-      "end": 360,
+      "start": 362,
+      "end": 363,
       "loc": {
         "start": {
           "line": 19,
@@ -2633,8 +2633,8 @@
         "binop": null
       },
       "value": "constructor",
-      "start": 360,
-      "end": 371,
+      "start": 363,
+      "end": 374,
       "loc": {
         "start": {
           "line": 19,
@@ -2659,8 +2659,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 371,
-      "end": 372,
+      "start": 374,
+      "end": 375,
       "loc": {
         "start": {
           "line": 19,
@@ -2685,8 +2685,8 @@
         "binop": null
       },
       "value": "prototype",
-      "start": 372,
-      "end": 381,
+      "start": 375,
+      "end": 384,
       "loc": {
         "start": {
           "line": 19,
@@ -2710,8 +2710,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 381,
-      "end": 382,
+      "start": 384,
+      "end": 385,
       "loc": {
         "start": {
           "line": 19,
@@ -2735,8 +2735,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 382,
-      "end": 383,
+      "start": 385,
+      "end": 386,
       "loc": {
         "start": {
           "line": 19,
@@ -2760,8 +2760,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 384,
-      "end": 385,
+      "start": 387,
+      "end": 388,
       "loc": {
         "start": {
           "line": 19,
@@ -2788,8 +2788,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 394,
-      "end": 400,
+      "start": 397,
+      "end": 403,
       "loc": {
         "start": {
           "line": 20,
@@ -2816,8 +2816,8 @@
         "updateContext": null
       },
       "value": "false",
-      "start": 401,
-      "end": 406,
+      "start": 404,
+      "end": 409,
       "loc": {
         "start": {
           "line": 20,
@@ -2842,8 +2842,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 406,
-      "end": 407,
+      "start": 409,
+      "end": 410,
       "loc": {
         "start": {
           "line": 20,
@@ -2867,8 +2867,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 412,
-      "end": 413,
+      "start": 415,
+      "end": 416,
       "loc": {
         "start": {
           "line": 21,
@@ -2883,8 +2883,8 @@
     {
       "type": "CommentLine",
       "value": " If constructor does not have an Object-specific method",
-      "start": 418,
-      "end": 475,
+      "start": 421,
+      "end": 478,
       "loc": {
         "start": {
           "line": 22,
@@ -2911,8 +2911,8 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 480,
-      "end": 482,
+      "start": 483,
+      "end": 485,
       "loc": {
         "start": {
           "line": 23,
@@ -2936,8 +2936,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 483,
-      "end": 484,
+      "start": 486,
+      "end": 487,
       "loc": {
         "start": {
           "line": 23,
@@ -2963,8 +2963,8 @@
         "updateContext": null
       },
       "value": "!",
-      "start": 484,
-      "end": 485,
+      "start": 487,
+      "end": 488,
       "loc": {
         "start": {
           "line": 23,
@@ -2989,8 +2989,8 @@
         "binop": null
       },
       "value": "Object",
-      "start": 485,
-      "end": 491,
+      "start": 488,
+      "end": 494,
       "loc": {
         "start": {
           "line": 23,
@@ -3015,8 +3015,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 491,
-      "end": 492,
+      "start": 494,
+      "end": 495,
       "loc": {
         "start": {
           "line": 23,
@@ -3041,8 +3041,8 @@
         "binop": null
       },
       "value": "prototype",
-      "start": 492,
-      "end": 501,
+      "start": 495,
+      "end": 504,
       "loc": {
         "start": {
           "line": 23,
@@ -3067,8 +3067,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 501,
-      "end": 502,
+      "start": 504,
+      "end": 505,
       "loc": {
         "start": {
           "line": 23,
@@ -3093,8 +3093,8 @@
         "binop": null
       },
       "value": "hasOwnProperty",
-      "start": 502,
-      "end": 516,
+      "start": 505,
+      "end": 519,
       "loc": {
         "start": {
           "line": 23,
@@ -3119,8 +3119,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 516,
-      "end": 517,
+      "start": 519,
+      "end": 520,
       "loc": {
         "start": {
           "line": 23,
@@ -3145,8 +3145,8 @@
         "binop": null
       },
       "value": "call",
-      "start": 517,
-      "end": 521,
+      "start": 520,
+      "end": 524,
       "loc": {
         "start": {
           "line": 23,
@@ -3170,8 +3170,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 521,
-      "end": 522,
+      "start": 524,
+      "end": 525,
       "loc": {
         "start": {
           "line": 23,
@@ -3196,8 +3196,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 522,
-      "end": 527,
+      "start": 525,
+      "end": 530,
       "loc": {
         "start": {
           "line": 23,
@@ -3222,8 +3222,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 527,
-      "end": 528,
+      "start": 530,
+      "end": 531,
       "loc": {
         "start": {
           "line": 23,
@@ -3248,8 +3248,8 @@
         "binop": null
       },
       "value": "constructor",
-      "start": 528,
-      "end": 539,
+      "start": 531,
+      "end": 542,
       "loc": {
         "start": {
           "line": 23,
@@ -3274,8 +3274,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 539,
-      "end": 540,
+      "start": 542,
+      "end": 543,
       "loc": {
         "start": {
           "line": 23,
@@ -3300,8 +3300,8 @@
         "binop": null
       },
       "value": "prototype",
-      "start": 540,
-      "end": 549,
+      "start": 543,
+      "end": 552,
       "loc": {
         "start": {
           "line": 23,
@@ -3326,8 +3326,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 549,
-      "end": 550,
+      "start": 552,
+      "end": 553,
       "loc": {
         "start": {
           "line": 23,
@@ -3353,8 +3353,8 @@
         "updateContext": null
       },
       "value": "isPrototypeOf",
-      "start": 551,
-      "end": 566,
+      "start": 554,
+      "end": 569,
       "loc": {
         "start": {
           "line": 23,
@@ -3378,8 +3378,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 566,
-      "end": 567,
+      "start": 569,
+      "end": 570,
       "loc": {
         "start": {
           "line": 23,
@@ -3403,8 +3403,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 567,
-      "end": 568,
+      "start": 570,
+      "end": 571,
       "loc": {
         "start": {
           "line": 23,
@@ -3428,8 +3428,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 569,
-      "end": 570,
+      "start": 572,
+      "end": 573,
       "loc": {
         "start": {
           "line": 23,
@@ -3456,8 +3456,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 579,
-      "end": 585,
+      "start": 582,
+      "end": 588,
       "loc": {
         "start": {
           "line": 24,
@@ -3484,8 +3484,8 @@
         "updateContext": null
       },
       "value": "false",
-      "start": 586,
-      "end": 591,
+      "start": 589,
+      "end": 594,
       "loc": {
         "start": {
           "line": 24,
@@ -3510,8 +3510,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 591,
-      "end": 592,
+      "start": 594,
+      "end": 595,
       "loc": {
         "start": {
           "line": 24,
@@ -3535,8 +3535,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 597,
-      "end": 598,
+      "start": 600,
+      "end": 601,
       "loc": {
         "start": {
           "line": 25,
@@ -3551,8 +3551,8 @@
     {
       "type": "CommentLine",
       "value": " Most likely a plain Object",
-      "start": 603,
-      "end": 632,
+      "start": 606,
+      "end": 635,
       "loc": {
         "start": {
           "line": 26,
@@ -3579,8 +3579,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 637,
-      "end": 643,
+      "start": 640,
+      "end": 646,
       "loc": {
         "start": {
           "line": 27,
@@ -3607,8 +3607,8 @@
         "updateContext": null
       },
       "value": "true",
-      "start": 644,
-      "end": 648,
+      "start": 647,
+      "end": 651,
       "loc": {
         "start": {
           "line": 27,
@@ -3633,8 +3633,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 648,
-      "end": 649,
+      "start": 651,
+      "end": 652,
       "loc": {
         "start": {
           "line": 27,
@@ -3658,8 +3658,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 650,
-      "end": 651,
+      "start": 653,
+      "end": 654,
       "loc": {
         "start": {
           "line": 28,
@@ -3684,8 +3684,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 652,
-      "end": 652,
+      "start": 655,
+      "end": 655,
       "loc": {
         "start": {
           "line": 29,
