@@ -93,7 +93,7 @@
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-unicorn": "81.0.2",
     "eslint-plugin-unused-imports": "4.4.1",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "semantic-release": "26.0.2",
     "tsx": "^4.19.2",
     "typescript": "5.9.3",
