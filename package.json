@@ -78,7 +78,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@stylistic/eslint-plugin": "6.1.0",
+    "@stylistic/eslint-plugin": "6.1.1",
     "@types/node": "22.20.8",
     "@vitest/coverage-v8": "5.1.2",
     "cheerio": "1.2.0",
