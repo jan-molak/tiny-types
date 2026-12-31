@@ -22,9 +22,9 @@ const TYPE_BRAND_PREFIX = 'tiny-types/instance/';
  * }
  *
  * @param {Constructor<T>} type
- * @returns {Predicate<T>}
+ * @returns {Predicate<T, T>}
  */
-export function isInstanceOf<T>(type: new (...args: any[]) => T): Predicate<T> {
+export function isInstanceOf<T>(type: new (...args: any[]) => T): Predicate<T, T> {
     return Predicate.to(`be instance of ${type.name}`, (value: T) => {
         // First try native instanceof (works when same module format)
         if (value instanceof type) {

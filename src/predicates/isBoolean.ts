@@ -12,8 +12,8 @@ import { Predicate } from './Predicate.js';
  *     }
  * }
  *
- * @returns {Predicate<boolean>}
+ * @returns {Predicate<boolean, boolean>}
  */
-export function isBoolean(): Predicate<boolean> {
+export function isBoolean(): Predicate<boolean, boolean> {
     return Predicate.to(`be a boolean value`, (value: boolean) => typeof value === 'boolean');
 }

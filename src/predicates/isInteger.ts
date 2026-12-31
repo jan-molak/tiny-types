@@ -12,9 +12,9 @@ import { Predicate } from './Predicate.js';
  *     }
  * }
  *
- * @returns {Predicate<number>}
+ * @returns {Predicate<number, number>}
  */
-export function isInteger(): Predicate<number> {
+export function isInteger(): Predicate<number, number> {
     return Predicate.to(`be an integer`, (value: number) =>
         typeof value === 'number' &&
         Number.isFinite(value) &&

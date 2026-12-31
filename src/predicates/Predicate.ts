@@ -59,9 +59,27 @@ export type Condition<T> = (value: T) => boolean;
  *     }
  * }
  *
+ * @example <caption>A predicate that checks the type of the value can say what it guarantees,
+ *  so that {@link ensure} narrows the type of the value it returns:</caption>
+ *
+ * import { ensure, Predicate } from 'tiny-types';
+ *
+ * function isString(): Predicate<string, string> {
+ *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');
+ * }
+ *
+ * const name: string = ensure('name', process.env.NAME, isString());
+ *
  * @access public
  */
-export abstract class Predicate<T> {
+export abstract class Predicate<T, Guaranteed = unknown> {
+
+    /**
+     * @desc Never set: carries the type that a value which meets this predicate is guaranteed to have,
+     * such as `string` for {@link isString}, for {@link ensure} to narrow the type of the value it returns.
+     * A predicate that doesn't say, as `unknown`, guarantees nothing about the type of the value.
+     */
+    declare readonly '~guaranteed'?: Guaranteed;
 
     /**
      * @desc A factory method instantiating a single-condition predicate.
@@ -76,12 +94,12 @@ export abstract class Predicate<T> {
      * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean
      *                                   indicating whether or not the condition is met. For example:
      *                                   `(value: V) => !! value`
-     * @returns {Predicate<V>}
+     * @returns {Predicate<V, G>} - a predicate that guarantees the value is a `G`, if its return type says so
      *
      * @static
      */
-    static to<V>(description: string, condition: Condition<V>): Predicate<V> {
-        return new SingleConditionPredicate<V>(description, condition);
+    static to<V, G = unknown>(description: string, condition: Condition<V>): Predicate<V, G> {
+        return new SingleConditionPredicate<V, G>(description, condition);
     }
 
     abstract check(value: T): Result<T>;
@@ -90,7 +108,7 @@ export abstract class Predicate<T> {
 /**
  * @access private
  */
-class SingleConditionPredicate<T> extends Predicate<T> {
+class SingleConditionPredicate<T, Guaranteed> extends Predicate<T, Guaranteed> {
     constructor(
         private readonly description: string,
         private readonly isMetBy: Condition<T>,

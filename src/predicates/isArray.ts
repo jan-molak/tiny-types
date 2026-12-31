@@ -15,8 +15,8 @@ import { Predicate } from './Predicate.js';
  *   }
  * }
  *
- * @returns {Predicate<T[]>}
+ * @returns {Predicate<T[], T[]>}
  */
-export function isArray<T>(): Predicate<T[]> {
+export function isArray<T>(): Predicate<T[], T[]> {
     return Predicate.to(`be an array`, (value: T[]) => Array.isArray(value));
 }

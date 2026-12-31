@@ -13,8 +13,8 @@ import { Predicate } from './Predicate.js';
  *
  *  ensure('plain object', {}, isPlainObject());
  *
- * @returns {Predicate<string>}
+ * @returns {Predicate<T, T>}
  */
-export function isPlainObject<T extends object = object>(): Predicate<T> {
+export function isPlainObject<T extends object = object>(): Predicate<T, T> {
     return Predicate.to(`be a plain object`, (value: T) => isRecord(value));
 }

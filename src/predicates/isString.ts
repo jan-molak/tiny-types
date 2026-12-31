@@ -12,8 +12,8 @@ import { Predicate } from './Predicate.js';
  *     }
  * }
  *
- * @returns {Predicate<string>}
+ * @returns {Predicate<string, string>}
  */
-export function isString(): Predicate<string> {
+export function isString(): Predicate<string, string> {
     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');
 }
