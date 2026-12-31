@@ -88,9 +88,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  *     }
  * }
  *
- * @returns {Predicate&lt;boolean&gt;}
+ * @returns {Predicate&lt;boolean, boolean&gt;}
  */
-export function isBoolean(): Predicate&lt;boolean&gt; {
+export function isBoolean(): Predicate&lt;boolean, boolean&gt; {
     return Predicate.to(`be a boolean value`, (value: boolean) =&gt; typeof value === &apos;boolean&apos;);
 }
 </code></pre>

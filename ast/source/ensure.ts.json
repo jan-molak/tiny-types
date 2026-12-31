@@ -1,28 +1,28 @@
 {
   "type": "File",
   "start": 0,
-  "end": 1482,
+  "end": 1927,
   "loc": {
     "start": {
       "line": 1,
       "column": 0
     },
     "end": {
-      "line": 47,
+      "line": 53,
       "column": 0
     }
   },
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 1482,
+    "end": 1927,
     "loc": {
       "start": {
         "line": 1,
         "column": 0
       },
       "end": {
-        "line": 47,
+        "line": 53,
         "column": 0
       }
     },
@@ -165,32 +165,32 @@
         "trailingComments": [
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 27\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {Array} predicates\n * @return\n * {T}\n ",
+            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 34\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {undefined} predicates\n ",
             "start": 54,
-            "end": 204,
+            "end": 190,
             "loc": {
               "start": {
                 "line": 2,
                 "column": 0
               },
               "end": {
-                "line": 15,
+                "line": 13,
                 "column": 3
               }
             }
           },
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function\n ",
-            "start": 205,
-            "end": 1192,
+            "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @example <caption>Narrowing the type of a value that might be missing</caption>\n * import { ensure, isNotBlank } from 'tiny-types'\n *\n * const baseApiUrl: string = ensure('baseApiUrl', process.env.BASE_API_URL, isNotBlank())\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function,\n *  typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n *  that passes {@link isNotBlank}\n ",
+            "start": 191,
+            "end": 1552,
             "loc": {
               "start": {
-                "line": 16,
+                "line": 14,
                 "column": 0
               },
               "end": {
-                "line": 39,
+                "line": 44,
                 "column": 3
               }
             }
@@ -199,15 +199,15 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 1193,
-        "end": 1481,
+        "start": 1553,
+        "end": 1926,
         "loc": {
           "start": {
-            "line": 40,
+            "line": 45,
             "column": 0
           },
           "end": {
-            "line": 46,
+            "line": 52,
             "column": 1
           }
         },
@@ -215,29 +215,29 @@
         "source": null,
         "declaration": {
           "type": "FunctionDeclaration",
-          "start": 1200,
-          "end": 1481,
+          "start": 1560,
+          "end": 1926,
           "loc": {
             "start": {
-              "line": 40,
+              "line": 45,
               "column": 7
             },
             "end": {
-              "line": 46,
+              "line": 52,
               "column": 1
             }
           },
           "id": {
             "type": "Identifier",
-            "start": 1209,
-            "end": 1215,
+            "start": 1569,
+            "end": 1575,
             "loc": {
               "start": {
-                "line": 40,
+                "line": 45,
                 "column": 16
               },
               "end": {
-                "line": 40,
+                "line": 45,
                 "column": 22
               },
               "identifierName": "ensure"
@@ -251,15 +251,15 @@
           "params": [
             {
               "type": "Identifier",
-              "start": 1216,
-              "end": 1220,
+              "start": 1576,
+              "end": 1580,
               "loc": {
                 "start": {
-                  "line": 40,
+                  "line": 45,
                   "column": 23
                 },
                 "end": {
-                  "line": 40,
+                  "line": 45,
                   "column": 27
                 },
                 "identifierName": "name"
@@ -268,15 +268,15 @@
             },
             {
               "type": "Identifier",
-              "start": 1222,
-              "end": 1227,
+              "start": 1582,
+              "end": 1587,
               "loc": {
                 "start": {
-                  "line": 40,
+                  "line": 45,
                   "column": 29
                 },
                 "end": {
-                  "line": 40,
+                  "line": 45,
                   "column": 34
                 },
                 "identifierName": "value"
@@ -285,29 +285,29 @@
             },
             {
               "type": "RestElement",
-              "start": 1229,
-              "end": 1242,
+              "start": 1589,
+              "end": 1602,
               "loc": {
                 "start": {
-                  "line": 40,
+                  "line": 45,
                   "column": 36
                 },
                 "end": {
-                  "line": 40,
+                  "line": 45,
                   "column": 49
                 }
               },
               "argument": {
                 "type": "Identifier",
-                "start": 1232,
-                "end": 1242,
+                "start": 1592,
+                "end": 1602,
                 "loc": {
                   "start": {
-                    "line": 40,
+                    "line": 45,
                     "column": 39
                   },
                   "end": {
-                    "line": 40,
+                    "line": 45,
                     "column": 49
                   },
                   "identifierName": "predicates"
@@ -318,59 +318,59 @@
           ],
           "body": {
             "type": "BlockStatement",
-            "start": 1244,
-            "end": 1481,
+            "start": 1604,
+            "end": 1926,
             "loc": {
               "start": {
-                "line": 40,
+                "line": 45,
                 "column": 51
               },
               "end": {
-                "line": 46,
+                "line": 52,
                 "column": 1
               }
             },
             "body": [
               {
                 "type": "VariableDeclaration",
-                "start": 1250,
-                "end": 1297,
+                "start": 1610,
+                "end": 1657,
                 "loc": {
                   "start": {
-                    "line": 41,
+                    "line": 46,
                     "column": 4
                   },
                   "end": {
-                    "line": 41,
+                    "line": 46,
                     "column": 51
                   }
                 },
                 "declarations": [
                   {
                     "type": "VariableDeclarator",
-                    "start": 1256,
-                    "end": 1296,
+                    "start": 1616,
+                    "end": 1656,
                     "loc": {
                       "start": {
-                        "line": 41,
+                        "line": 46,
                         "column": 10
                       },
                       "end": {
-                        "line": 41,
+                        "line": 46,
                         "column": 50
                       }
                     },
                     "id": {
                       "type": "Identifier",
-                      "start": 1256,
-                      "end": 1262,
+                      "start": 1616,
+                      "end": 1622,
                       "loc": {
                         "start": {
-                          "line": 41,
+                          "line": 46,
                           "column": 10
                         },
                         "end": {
-                          "line": 41,
+                          "line": 46,
                           "column": 16
                         },
                         "identifierName": "result"
@@ -379,57 +379,57 @@
                     },
                     "init": {
                       "type": "CallExpression",
-                      "start": 1265,
-                      "end": 1296,
+                      "start": 1625,
+                      "end": 1656,
                       "loc": {
                         "start": {
-                          "line": 41,
+                          "line": 46,
                           "column": 19
                         },
                         "end": {
-                          "line": 41,
+                          "line": 46,
                           "column": 50
                         }
                       },
                       "callee": {
                         "type": "MemberExpression",
-                        "start": 1265,
-                        "end": 1289,
+                        "start": 1625,
+                        "end": 1649,
                         "loc": {
                           "start": {
-                            "line": 41,
+                            "line": 46,
                             "column": 19
                           },
                           "end": {
-                            "line": 41,
+                            "line": 46,
                             "column": 43
                           }
                         },
                         "object": {
                           "type": "CallExpression",
-                          "start": 1265,
-                          "end": 1283,
+                          "start": 1625,
+                          "end": 1643,
                           "loc": {
                             "start": {
-                              "line": 41,
+                              "line": 46,
                               "column": 19
                             },
                             "end": {
-                              "line": 41,
+                              "line": 46,
                               "column": 37
                             }
                           },
                           "callee": {
                             "type": "Identifier",
-                            "start": 1265,
-                            "end": 1268,
+                            "start": 1625,
+                            "end": 1628,
                             "loc": {
                               "start": {
-                                "line": 41,
+                                "line": 46,
                                 "column": 19
                               },
                               "end": {
-                                "line": 41,
+                                "line": 46,
                                 "column": 22
                               },
                               "identifierName": "and"
@@ -439,29 +439,29 @@
                           "arguments": [
                             {
                               "type": "SpreadElement",
-                              "start": 1269,
-                              "end": 1282,
+                              "start": 1629,
+                              "end": 1642,
                               "loc": {
                                 "start": {
-                                  "line": 41,
+                                  "line": 46,
                                   "column": 23
                                 },
                                 "end": {
-                                  "line": 41,
+                                  "line": 46,
                                   "column": 36
                                 }
                               },
                               "argument": {
                                 "type": "Identifier",
-                                "start": 1272,
-                                "end": 1282,
+                                "start": 1632,
+                                "end": 1642,
                                 "loc": {
                                   "start": {
-                                    "line": 41,
+                                    "line": 46,
                                     "column": 26
                                   },
                                   "end": {
-                                    "line": 41,
+                                    "line": 46,
                                     "column": 36
                                   },
                                   "identifierName": "predicates"
@@ -473,15 +473,15 @@
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 1284,
-                          "end": 1289,
+                          "start": 1644,
+                          "end": 1649,
                           "loc": {
                             "start": {
-                              "line": 41,
+                              "line": 46,
                               "column": 38
                             },
                             "end": {
-                              "line": 41,
+                              "line": 46,
                               "column": 43
                             },
                             "identifierName": "check"
@@ -493,15 +493,15 @@
                       "arguments": [
                         {
                           "type": "Identifier",
-                          "start": 1290,
-                          "end": 1295,
+                          "start": 1650,
+                          "end": 1655,
                           "loc": {
                             "start": {
-                              "line": 41,
+                              "line": 46,
                               "column": 44
                             },
                             "end": {
-                              "line": 41,
+                              "line": 46,
                               "column": 49
                             },
                             "identifierName": "value"
@@ -516,43 +516,43 @@
               },
               {
                 "type": "IfStatement",
-                "start": 1302,
-                "end": 1454,
+                "start": 1662,
+                "end": 1814,
                 "loc": {
                   "start": {
-                    "line": 42,
+                    "line": 47,
                     "column": 4
                   },
                   "end": {
-                    "line": 44,
+                    "line": 49,
                     "column": 5
                   }
                 },
                 "test": {
                   "type": "BinaryExpression",
-                  "start": 1306,
-                  "end": 1331,
+                  "start": 1666,
+                  "end": 1691,
                   "loc": {
                     "start": {
-                      "line": 42,
+                      "line": 47,
                       "column": 8
                     },
                     "end": {
-                      "line": 42,
+                      "line": 47,
                       "column": 33
                     }
                   },
                   "left": {
                     "type": "Identifier",
-                    "start": 1306,
-                    "end": 1312,
+                    "start": 1666,
+                    "end": 1672,
                     "loc": {
                       "start": {
-                        "line": 42,
+                        "line": 47,
                         "column": 8
                       },
                       "end": {
-                        "line": 42,
+                        "line": 47,
                         "column": 14
                       },
                       "identifierName": "result"
@@ -562,15 +562,15 @@
                   "operator": "instanceof",
                   "right": {
                     "type": "Identifier",
-                    "start": 1324,
-                    "end": 1331,
+                    "start": 1684,
+                    "end": 1691,
                     "loc": {
                       "start": {
-                        "line": 42,
+                        "line": 47,
                         "column": 26
                       },
                       "end": {
-                        "line": 42,
+                        "line": 47,
                         "column": 33
                       },
                       "identifierName": "Failure"
@@ -580,58 +580,58 @@
                 },
                 "consequent": {
                   "type": "BlockStatement",
-                  "start": 1333,
-                  "end": 1454,
+                  "start": 1693,
+                  "end": 1814,
                   "loc": {
                     "start": {
-                      "line": 42,
+                      "line": 47,
                       "column": 35
                     },
                     "end": {
-                      "line": 44,
+                      "line": 49,
                       "column": 5
                     }
                   },
                   "body": [
                     {
                       "type": "ThrowStatement",
-                      "start": 1343,
-                      "end": 1399,
+                      "start": 1703,
+                      "end": 1759,
                       "loc": {
                         "start": {
-                          "line": 43,
+                          "line": 48,
                           "column": 8
                         },
                         "end": {
-                          "line": 43,
+                          "line": 48,
                           "column": 64
                         }
                       },
                       "argument": {
                         "type": "NewExpression",
-                        "start": 1349,
-                        "end": 1398,
+                        "start": 1709,
+                        "end": 1758,
                         "loc": {
                           "start": {
-                            "line": 43,
+                            "line": 48,
                             "column": 14
                           },
                           "end": {
-                            "line": 43,
+                            "line": 48,
                             "column": 63
                           }
                         },
                         "callee": {
                           "type": "Identifier",
-                          "start": 1353,
-                          "end": 1358,
+                          "start": 1713,
+                          "end": 1718,
                           "loc": {
                             "start": {
-                              "line": 43,
+                              "line": 48,
                               "column": 18
                             },
                             "end": {
-                              "line": 43,
+                              "line": 48,
                               "column": 23
                             },
                             "identifierName": "Error"
@@ -641,30 +641,30 @@
                         "arguments": [
                           {
                             "type": "TemplateLiteral",
-                            "start": 1359,
-                            "end": 1397,
+                            "start": 1719,
+                            "end": 1757,
                             "loc": {
                               "start": {
-                                "line": 43,
+                                "line": 48,
                                 "column": 24
                               },
                               "end": {
-                                "line": 43,
+                                "line": 48,
                                 "column": 62
                               }
                             },
                             "expressions": [
                               {
                                 "type": "Identifier",
-                                "start": 1362,
-                                "end": 1366,
+                                "start": 1722,
+                                "end": 1726,
                                 "loc": {
                                   "start": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 27
                                   },
                                   "end": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 31
                                   },
                                   "identifierName": "name"
@@ -673,29 +673,29 @@
                               },
                               {
                                 "type": "MemberExpression",
-                                "start": 1377,
-                                "end": 1395,
+                                "start": 1737,
+                                "end": 1755,
                                 "loc": {
                                   "start": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 42
                                   },
                                   "end": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 60
                                   }
                                 },
                                 "object": {
                                   "type": "Identifier",
-                                  "start": 1377,
-                                  "end": 1383,
+                                  "start": 1737,
+                                  "end": 1743,
                                   "loc": {
                                     "start": {
-                                      "line": 43,
+                                      "line": 48,
                                       "column": 42
                                     },
                                     "end": {
-                                      "line": 43,
+                                      "line": 48,
                                       "column": 48
                                     },
                                     "identifierName": "result"
@@ -704,15 +704,15 @@
                                 },
                                 "property": {
                                   "type": "Identifier",
-                                  "start": 1384,
-                                  "end": 1395,
+                                  "start": 1744,
+                                  "end": 1755,
                                   "loc": {
                                     "start": {
-                                      "line": 43,
+                                      "line": 48,
                                       "column": 49
                                     },
                                     "end": {
-                                      "line": 43,
+                                      "line": 48,
                                       "column": 60
                                     },
                                     "identifierName": "description"
@@ -725,15 +725,15 @@
                             "quasis": [
                               {
                                 "type": "TemplateElement",
-                                "start": 1360,
-                                "end": 1360,
+                                "start": 1720,
+                                "end": 1720,
                                 "loc": {
                                   "start": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 25
                                   },
                                   "end": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 25
                                   }
                                 },
@@ -745,15 +745,15 @@
                               },
                               {
                                 "type": "TemplateElement",
-                                "start": 1367,
-                                "end": 1375,
+                                "start": 1727,
+                                "end": 1735,
                                 "loc": {
                                   "start": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 32
                                   },
                                   "end": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 40
                                   }
                                 },
@@ -765,15 +765,15 @@
                               },
                               {
                                 "type": "TemplateElement",
-                                "start": 1396,
-                                "end": 1396,
+                                "start": 1756,
+                                "end": 1756,
                                 "loc": {
                                   "start": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 61
                                   },
                                   "end": {
-                                    "line": 43,
+                                    "line": 48,
                                     "column": 61
                                   }
                                 },
@@ -791,15 +791,15 @@
                         {
                           "type": "CommentLine",
                           "value": " eslint-disable-line unicorn/prefer-type-error",
-                          "start": 1400,
-                          "end": 1448,
+                          "start": 1760,
+                          "end": 1808,
                           "loc": {
                             "start": {
-                              "line": 43,
+                              "line": 48,
                               "column": 65
                             },
                             "end": {
-                              "line": 43,
+                              "line": 48,
                               "column": 113
                             }
                           }
@@ -807,74 +807,113 @@
                       ]
                     }
                   ],
-                  "directives": []
+                  "directives": [],
+                  "trailingComments": null
                 },
-                "alternate": null
+                "alternate": null,
+                "trailingComments": [
+                  {
+                    "type": "CommentLine",
+                    "value": " the predicates guarantee what the narrower type says, once they've all passed",
+                    "start": 1819,
+                    "end": 1899,
+                    "loc": {
+                      "start": {
+                        "line": 50,
+                        "column": 4
+                      },
+                      "end": {
+                        "line": 50,
+                        "column": 84
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "type": "ReturnStatement",
-                "start": 1459,
-                "end": 1479,
+                "start": 1904,
+                "end": 1924,
                 "loc": {
                   "start": {
-                    "line": 45,
+                    "line": 51,
                     "column": 4
                   },
                   "end": {
-                    "line": 45,
+                    "line": 51,
                     "column": 24
                   }
                 },
                 "argument": {
                   "type": "MemberExpression",
-                  "start": 1466,
-                  "end": 1478,
+                  "start": 1911,
+                  "end": 1923,
                   "loc": {
                     "start": {
-                      "line": 45,
+                      "line": 51,
                       "column": 11
                     },
                     "end": {
-                      "line": 45,
+                      "line": 51,
                       "column": 23
                     }
                   },
                   "object": {
                     "type": "Identifier",
-                    "start": 1466,
-                    "end": 1472,
+                    "start": 1911,
+                    "end": 1917,
                     "loc": {
                       "start": {
-                        "line": 45,
+                        "line": 51,
                         "column": 11
                       },
                       "end": {
-                        "line": 45,
+                        "line": 51,
                         "column": 17
                       },
                       "identifierName": "result"
                     },
-                    "name": "result"
+                    "name": "result",
+                    "leadingComments": null
                   },
                   "property": {
                     "type": "Identifier",
-                    "start": 1473,
-                    "end": 1478,
+                    "start": 1918,
+                    "end": 1923,
                     "loc": {
                       "start": {
-                        "line": 45,
+                        "line": 51,
                         "column": 18
                       },
                       "end": {
-                        "line": 45,
+                        "line": 51,
                         "column": 23
                       },
                       "identifierName": "value"
                     },
                     "name": "value"
                   },
-                  "computed": false
-                }
+                  "computed": false,
+                  "leadingComments": null
+                },
+                "leadingComments": [
+                  {
+                    "type": "CommentLine",
+                    "value": " the predicates guarantee what the narrower type says, once they've all passed",
+                    "start": 1819,
+                    "end": 1899,
+                    "loc": {
+                      "start": {
+                        "line": 50,
+                        "column": 4
+                      },
+                      "end": {
+                        "line": 50,
+                        "column": 84
+                      }
+                    }
+                  }
+                ]
               }
             ],
             "directives": []
@@ -882,32 +921,32 @@
           "leadingComments": [
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 27\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {Array} predicates\n * @return\n * {T}\n ",
+              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 34\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {undefined} predicates\n ",
               "start": 54,
-              "end": 204,
+              "end": 190,
               "loc": {
                 "start": {
                   "line": 2,
                   "column": 0
                 },
                 "end": {
-                  "line": 15,
+                  "line": 13,
                   "column": 3
                 }
               }
             },
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function\n ",
-              "start": 205,
-              "end": 1192,
+              "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @example <caption>Narrowing the type of a value that might be missing</caption>\n * import { ensure, isNotBlank } from 'tiny-types'\n *\n * const baseApiUrl: string = ensure('baseApiUrl', process.env.BASE_API_URL, isNotBlank())\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function,\n *  typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n *  that passes {@link isNotBlank}\n ",
+              "start": 191,
+              "end": 1552,
               "loc": {
                 "start": {
-                  "line": 16,
+                  "line": 14,
                   "column": 0
                 },
                 "end": {
-                  "line": 39,
+                  "line": 44,
                   "column": 3
                 }
               }
@@ -918,32 +957,32 @@
         "leadingComments": [
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 27\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {Array} predicates\n * @return\n * {T}\n ",
+            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 34\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {undefined} predicates\n ",
             "start": 54,
-            "end": 204,
+            "end": 190,
             "loc": {
               "start": {
                 "line": 2,
                 "column": 0
               },
               "end": {
-                "line": 15,
+                "line": 13,
                 "column": 3
               }
             }
           },
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function\n ",
-            "start": 205,
-            "end": 1192,
+            "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @example <caption>Narrowing the type of a value that might be missing</caption>\n * import { ensure, isNotBlank } from 'tiny-types'\n *\n * const baseApiUrl: string = ensure('baseApiUrl', process.env.BASE_API_URL, isNotBlank())\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function,\n *  typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n *  that passes {@link isNotBlank}\n ",
+            "start": 191,
+            "end": 1552,
             "loc": {
               "start": {
-                "line": 16,
+                "line": 14,
                 "column": 0
               },
               "end": {
-                "line": 39,
+                "line": 44,
                 "column": 3
               }
             }
@@ -956,32 +995,32 @@
   "comments": [
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 27\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {Array} predicates\n * @return\n * {T}\n ",
+      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 34\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {undefined} predicates\n ",
       "start": 54,
-      "end": 204,
+      "end": 190,
       "loc": {
         "start": {
           "line": 2,
           "column": 0
         },
         "end": {
-          "line": 15,
+          "line": 13,
           "column": 3
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function\n ",
-      "start": 205,
-      "end": 1192,
+      "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @example <caption>Narrowing the type of a value that might be missing</caption>\n * import { ensure, isNotBlank } from 'tiny-types'\n *\n * const baseApiUrl: string = ensure('baseApiUrl', process.env.BASE_API_URL, isNotBlank())\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function,\n *  typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n *  that passes {@link isNotBlank}\n ",
+      "start": 191,
+      "end": 1552,
       "loc": {
         "start": {
-          "line": 16,
+          "line": 14,
           "column": 0
         },
         "end": {
-          "line": 39,
+          "line": 44,
           "column": 3
         }
       }
@@ -989,16 +1028,32 @@
     {
       "type": "CommentLine",
       "value": " eslint-disable-line unicorn/prefer-type-error",
-      "start": 1400,
-      "end": 1448,
+      "start": 1760,
+      "end": 1808,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 65
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 113
+        }
+      }
+    },
+    {
+      "type": "CommentLine",
+      "value": " the predicates guarantee what the narrower type says, once they've all passed",
+      "start": 1819,
+      "end": 1899,
+      "loc": {
+        "start": {
+          "line": 50,
+          "column": 4
+        },
+        "end": {
+          "line": 50,
+          "column": 84
         }
       }
     }
@@ -1241,32 +1296,32 @@
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 27\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {Array} predicates\n * @return\n * {T}\n ",
+      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 34\n * @param\n * {string} name\n * @param\n * {T} value\n * @param\n * {undefined} predicates\n ",
       "start": 54,
-      "end": 204,
+      "end": 190,
       "loc": {
         "start": {
           "line": 2,
           "column": 0
         },
         "end": {
-          "line": 15,
+          "line": 13,
           "column": 3
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function\n ",
-      "start": 205,
-      "end": 1192,
+      "value": "*\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @example <caption>Narrowing the type of a value that might be missing</caption>\n * import { ensure, isNotBlank } from 'tiny-types'\n *\n * const baseApiUrl: string = ensure('baseApiUrl', process.env.BASE_API_URL, isNotBlank())\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function,\n *  typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n *  that passes {@link isNotBlank}\n ",
+      "start": 191,
+      "end": 1552,
       "loc": {
         "start": {
-          "line": 16,
+          "line": 14,
           "column": 0
         },
         "end": {
-          "line": 39,
+          "line": 44,
           "column": 3
         }
       }
@@ -1286,15 +1341,15 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 1193,
-      "end": 1199,
+      "start": 1553,
+      "end": 1559,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 0
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 6
         }
       }
@@ -1313,15 +1368,15 @@
         "binop": null
       },
       "value": "function",
-      "start": 1200,
-      "end": 1208,
+      "start": 1560,
+      "end": 1568,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 7
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 15
         }
       }
@@ -1339,15 +1394,15 @@
         "binop": null
       },
       "value": "ensure",
-      "start": 1209,
-      "end": 1215,
+      "start": 1569,
+      "end": 1575,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 16
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 22
         }
       }
@@ -1364,15 +1419,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1215,
-      "end": 1216,
+      "start": 1575,
+      "end": 1576,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 22
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 23
         }
       }
@@ -1390,15 +1445,15 @@
         "binop": null
       },
       "value": "name",
-      "start": 1216,
-      "end": 1220,
+      "start": 1576,
+      "end": 1580,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 23
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 27
         }
       }
@@ -1416,15 +1471,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1220,
-      "end": 1221,
+      "start": 1580,
+      "end": 1581,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 27
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 28
         }
       }
@@ -1442,15 +1497,15 @@
         "binop": null
       },
       "value": "value",
-      "start": 1222,
-      "end": 1227,
+      "start": 1582,
+      "end": 1587,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 29
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 34
         }
       }
@@ -1468,15 +1523,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1227,
-      "end": 1228,
+      "start": 1587,
+      "end": 1588,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 34
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 35
         }
       }
@@ -1494,15 +1549,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1229,
-      "end": 1232,
+      "start": 1589,
+      "end": 1592,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 36
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 39
         }
       }
@@ -1520,15 +1575,15 @@
         "binop": null
       },
       "value": "predicates",
-      "start": 1232,
-      "end": 1242,
+      "start": 1592,
+      "end": 1602,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 39
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 49
         }
       }
@@ -1545,15 +1600,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1242,
-      "end": 1243,
+      "start": 1602,
+      "end": 1603,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 49
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 50
         }
       }
@@ -1570,15 +1625,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1244,
-      "end": 1245,
+      "start": 1604,
+      "end": 1605,
       "loc": {
         "start": {
-          "line": 40,
+          "line": 45,
           "column": 51
         },
         "end": {
-          "line": 40,
+          "line": 45,
           "column": 52
         }
       }
@@ -1598,15 +1653,15 @@
         "updateContext": null
       },
       "value": "const",
-      "start": 1250,
-      "end": 1255,
+      "start": 1610,
+      "end": 1615,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 4
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 9
         }
       }
@@ -1624,15 +1679,15 @@
         "binop": null
       },
       "value": "result",
-      "start": 1256,
-      "end": 1262,
+      "start": 1616,
+      "end": 1622,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 10
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 16
         }
       }
@@ -1651,15 +1706,15 @@
         "updateContext": null
       },
       "value": "=",
-      "start": 1263,
-      "end": 1264,
+      "start": 1623,
+      "end": 1624,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 17
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 18
         }
       }
@@ -1677,15 +1732,15 @@
         "binop": null
       },
       "value": "and",
-      "start": 1265,
-      "end": 1268,
+      "start": 1625,
+      "end": 1628,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 19
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 22
         }
       }
@@ -1702,15 +1757,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1268,
-      "end": 1269,
+      "start": 1628,
+      "end": 1629,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 22
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 23
         }
       }
@@ -1728,15 +1783,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1269,
-      "end": 1272,
+      "start": 1629,
+      "end": 1632,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 23
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 26
         }
       }
@@ -1754,15 +1809,15 @@
         "binop": null
       },
       "value": "predicates",
-      "start": 1272,
-      "end": 1282,
+      "start": 1632,
+      "end": 1642,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 26
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 36
         }
       }
@@ -1779,15 +1834,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1282,
-      "end": 1283,
+      "start": 1642,
+      "end": 1643,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 36
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 37
         }
       }
@@ -1805,15 +1860,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1283,
-      "end": 1284,
+      "start": 1643,
+      "end": 1644,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 37
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 38
         }
       }
@@ -1831,15 +1886,15 @@
         "binop": null
       },
       "value": "check",
-      "start": 1284,
-      "end": 1289,
+      "start": 1644,
+      "end": 1649,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 38
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 43
         }
       }
@@ -1856,15 +1911,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1289,
-      "end": 1290,
+      "start": 1649,
+      "end": 1650,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 43
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 44
         }
       }
@@ -1882,15 +1937,15 @@
         "binop": null
       },
       "value": "value",
-      "start": 1290,
-      "end": 1295,
+      "start": 1650,
+      "end": 1655,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 44
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 49
         }
       }
@@ -1907,15 +1962,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1295,
-      "end": 1296,
+      "start": 1655,
+      "end": 1656,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 49
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 50
         }
       }
@@ -1933,15 +1988,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1296,
-      "end": 1297,
+      "start": 1656,
+      "end": 1657,
       "loc": {
         "start": {
-          "line": 41,
+          "line": 46,
           "column": 50
         },
         "end": {
-          "line": 41,
+          "line": 46,
           "column": 51
         }
       }
@@ -1961,15 +2016,15 @@
         "updateContext": null
       },
       "value": "if",
-      "start": 1302,
-      "end": 1304,
+      "start": 1662,
+      "end": 1664,
       "loc": {
         "start": {
-          "line": 42,
+          "line": 47,
           "column": 4
         },
         "end": {
-          "line": 42,
+          "line": 47,
           "column": 6
         }
       }
@@ -1986,15 +2041,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1305,
-      "end": 1306,
+      "start": 1665,
+      "end": 1666,
       "loc": {
         "start": {
-          "line": 42,
+          "line": 47,
           "column": 7
         },
         "end": {
-          "line": 42,
+          "line": 47,
           "column": 8
         }
       }
@@ -2012,15 +2067,15 @@
         "binop": null
       },
       "value": "result",
-      "start": 1306,
-      "end": 1312,
+      "start": 1666,
+      "end": 1672,
       "loc": {
         "start": {
-          "line": 42,
+          "line": 47,
           "column": 8
         },
         "end": {
-          "line": 42,
+          "line": 47,
           "column": 14
         }
       }
@@ -2040,15 +2095,15 @@
         "updateContext": null
       },
       "value": "instanceof",
-      "start": 1313,
-      "end": 1323,
+      "start": 1673,
+      "end": 1683,
       "loc": {
         "start": {
-          "line": 42,
+          "line": 47,
           "column": 15
         },
         "end": {
-          "line": 42,
+          "line": 47,
           "column": 25
         }
       }
@@ -2066,15 +2121,15 @@
         "binop": null
       },
       "value": "Failure",
-      "start": 1324,
-      "end": 1331,
+      "start": 1684,
+      "end": 1691,
       "loc": {
         "start": {
-          "line": 42,
+          "line": 47,
           "column": 26
         },
         "end": {
-          "line": 42,
+          "line": 47,
           "column": 33
         }
       }
@@ -2091,15 +2146,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1331,
-      "end": 1332,
+      "start": 1691,
+      "end": 1692,
       "loc": {
         "start": {
-          "line": 42,
+          "line": 47,
           "column": 33
         },
         "end": {
-          "line": 42,
+          "line": 47,
           "column": 34
         }
       }
@@ -2116,15 +2171,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1333,
-      "end": 1334,
+      "start": 1693,
+      "end": 1694,
       "loc": {
         "start": {
-          "line": 42,
+          "line": 47,
           "column": 35
         },
         "end": {
-          "line": 42,
+          "line": 47,
           "column": 36
         }
       }
@@ -2144,15 +2199,15 @@
         "updateContext": null
       },
       "value": "throw",
-      "start": 1343,
-      "end": 1348,
+      "start": 1703,
+      "end": 1708,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 8
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 13
         }
       }
@@ -2172,15 +2227,15 @@
         "updateContext": null
       },
       "value": "new",
-      "start": 1349,
-      "end": 1352,
+      "start": 1709,
+      "end": 1712,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 14
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 17
         }
       }
@@ -2198,15 +2253,15 @@
         "binop": null
       },
       "value": "Error",
-      "start": 1353,
-      "end": 1358,
+      "start": 1713,
+      "end": 1718,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 18
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 23
         }
       }
@@ -2223,15 +2278,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1358,
-      "end": 1359,
+      "start": 1718,
+      "end": 1719,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 23
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 24
         }
       }
@@ -2248,15 +2303,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1359,
-      "end": 1360,
+      "start": 1719,
+      "end": 1720,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 24
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 25
         }
       }
@@ -2275,15 +2330,15 @@
         "updateContext": null
       },
       "value": "",
-      "start": 1360,
-      "end": 1360,
+      "start": 1720,
+      "end": 1720,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 25
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 25
         }
       }
@@ -2300,15 +2355,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1360,
-      "end": 1362,
+      "start": 1720,
+      "end": 1722,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 25
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 27
         }
       }
@@ -2326,15 +2381,15 @@
         "binop": null
       },
       "value": "name",
-      "start": 1362,
-      "end": 1366,
+      "start": 1722,
+      "end": 1726,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 27
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 31
         }
       }
@@ -2351,15 +2406,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1366,
-      "end": 1367,
+      "start": 1726,
+      "end": 1727,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 31
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 32
         }
       }
@@ -2378,15 +2433,15 @@
         "updateContext": null
       },
       "value": " should ",
-      "start": 1367,
-      "end": 1375,
+      "start": 1727,
+      "end": 1735,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 32
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 40
         }
       }
@@ -2403,15 +2458,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1375,
-      "end": 1377,
+      "start": 1735,
+      "end": 1737,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 40
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 42
         }
       }
@@ -2429,15 +2484,15 @@
         "binop": null
       },
       "value": "result",
-      "start": 1377,
-      "end": 1383,
+      "start": 1737,
+      "end": 1743,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 42
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 48
         }
       }
@@ -2455,15 +2510,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1383,
-      "end": 1384,
+      "start": 1743,
+      "end": 1744,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 48
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 49
         }
       }
@@ -2481,15 +2536,15 @@
         "binop": null
       },
       "value": "description",
-      "start": 1384,
-      "end": 1395,
+      "start": 1744,
+      "end": 1755,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 49
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 60
         }
       }
@@ -2506,15 +2561,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1395,
-      "end": 1396,
+      "start": 1755,
+      "end": 1756,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 60
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 61
         }
       }
@@ -2533,15 +2588,15 @@
         "updateContext": null
       },
       "value": "",
-      "start": 1396,
-      "end": 1396,
+      "start": 1756,
+      "end": 1756,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 61
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 61
         }
       }
@@ -2558,15 +2613,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1396,
-      "end": 1397,
+      "start": 1756,
+      "end": 1757,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 61
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 62
         }
       }
@@ -2583,15 +2638,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1397,
-      "end": 1398,
+      "start": 1757,
+      "end": 1758,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 62
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 63
         }
       }
@@ -2609,15 +2664,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1398,
-      "end": 1399,
+      "start": 1758,
+      "end": 1759,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 63
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 64
         }
       }
@@ -2625,15 +2680,15 @@
     {
       "type": "CommentLine",
       "value": " eslint-disable-line unicorn/prefer-type-error",
-      "start": 1400,
-      "end": 1448,
+      "start": 1760,
+      "end": 1808,
       "loc": {
         "start": {
-          "line": 43,
+          "line": 48,
           "column": 65
         },
         "end": {
-          "line": 43,
+          "line": 48,
           "column": 113
         }
       }
@@ -2650,16 +2705,32 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1453,
-      "end": 1454,
+      "start": 1813,
+      "end": 1814,
       "loc": {
         "start": {
-          "line": 44,
+          "line": 49,
           "column": 4
         },
         "end": {
-          "line": 44,
+          "line": 49,
           "column": 5
+        }
+      }
+    },
+    {
+      "type": "CommentLine",
+      "value": " the predicates guarantee what the narrower type says, once they've all passed",
+      "start": 1819,
+      "end": 1899,
+      "loc": {
+        "start": {
+          "line": 50,
+          "column": 4
+        },
+        "end": {
+          "line": 50,
+          "column": 84
         }
       }
     },
@@ -2678,15 +2749,15 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 1459,
-      "end": 1465,
+      "start": 1904,
+      "end": 1910,
       "loc": {
         "start": {
-          "line": 45,
+          "line": 51,
           "column": 4
         },
         "end": {
-          "line": 45,
+          "line": 51,
           "column": 10
         }
       }
@@ -2704,15 +2775,15 @@
         "binop": null
       },
       "value": "result",
-      "start": 1466,
-      "end": 1472,
+      "start": 1911,
+      "end": 1917,
       "loc": {
         "start": {
-          "line": 45,
+          "line": 51,
           "column": 11
         },
         "end": {
-          "line": 45,
+          "line": 51,
           "column": 17
         }
       }
@@ -2730,15 +2801,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1472,
-      "end": 1473,
+      "start": 1917,
+      "end": 1918,
       "loc": {
         "start": {
-          "line": 45,
+          "line": 51,
           "column": 17
         },
         "end": {
-          "line": 45,
+          "line": 51,
           "column": 18
         }
       }
@@ -2756,15 +2827,15 @@
         "binop": null
       },
       "value": "value",
-      "start": 1473,
-      "end": 1478,
+      "start": 1918,
+      "end": 1923,
       "loc": {
         "start": {
-          "line": 45,
+          "line": 51,
           "column": 18
         },
         "end": {
-          "line": 45,
+          "line": 51,
           "column": 23
         }
       }
@@ -2782,15 +2853,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1478,
-      "end": 1479,
+      "start": 1923,
+      "end": 1924,
       "loc": {
         "start": {
-          "line": 45,
+          "line": 51,
           "column": 23
         },
         "end": {
-          "line": 45,
+          "line": 51,
           "column": 24
         }
       }
@@ -2807,15 +2878,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1480,
-      "end": 1481,
+      "start": 1925,
+      "end": 1926,
       "loc": {
         "start": {
-          "line": 46,
+          "line": 52,
           "column": 0
         },
         "end": {
-          "line": 46,
+          "line": 52,
           "column": 1
         }
       }
@@ -2833,15 +2904,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 1482,
-      "end": 1482,
+      "start": 1927,
+      "end": 1927,
       "loc": {
         "start": {
-          "line": 47,
+          "line": 53,
           "column": 0
         },
         "end": {
-          "line": 47,
+          "line": 53,
           "column": 0
         }
       }

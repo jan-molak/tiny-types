@@ -89,9 +89,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  *     }
  * }
  *
- * @returns {Predicate&lt;string&gt;}
+ * @returns {Predicate&lt;string, string&gt;}
  */
-export function isNotBlank(): Predicate&lt;string&gt; {
+export function isNotBlank(): Predicate&lt;string, string&gt; {
     return Predicate.to(`not be blank`, (value: string) =&gt; typeof value === &apos;string&apos; &amp;&amp; value !== &apos;&apos;);
 }
 </code></pre>

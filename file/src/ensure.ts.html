@@ -94,20 +94,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  *   }
  * }
  *
+ * @example &lt;caption&gt;Narrowing the type of a value that might be missing&lt;/caption&gt;
+ * import { ensure, isNotBlank } from &apos;tiny-types&apos;
+ *
+ * const baseApiUrl: string = ensure(&apos;baseApiUrl&apos;, process.env.BASE_API_URL, isNotBlank())
+ *
  * @param {string} name - the name of the value to check.
  *      This name will be included in the error message should the check fail
  * @param {T} value - the argument to check
  * @param {...Array&lt;Predicate&lt;T&gt;&gt;} predicates - a list of predicates to check the value against
- * @returns {T} - if the original value passes all the predicates, it&apos;s returned from the function
+ * @returns {T} - if the original value passes all the predicates, it&apos;s returned from the function,
+ *  typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`
+ *  that passes {@link isNotBlank}
  */
-export function ensure&lt;T&gt;(name: string, value: T, ...predicates: Array&lt;Predicate&lt;T&gt;&gt;): T {
-    const result = and(...predicates).check(value);
+export function ensure&lt;T, G1 = unknown, G2 = unknown, G3 = unknown&gt;(
+    name: string,
+    value: T,
+    ...predicates: [ Predicate&lt;T, G1&gt;?, Predicate&lt;T, G2&gt;?, Predicate&lt;T, G3&gt;?, ...Array&lt;Predicate&lt;T&gt;&gt; ]
+): T &amp; G1 &amp; G2 &amp; G3 {
+    const result = and(...(predicates as Array&lt;Predicate&lt;T&gt;&gt;)).check(value);
 
     if (result instanceof Failure) {
         throw new Error(`${ name } should ${ result.description }`);    // eslint-disable-line unicorn/prefer-type-error
     }
 
-    return result.value;
+    // the predicates guarantee what the narrower type says, once they&apos;ve all passed
+    return result.value as T &amp; G1 &amp; G2 &amp; G3;
 }
 </code></pre>
 

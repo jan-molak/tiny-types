@@ -74,13 +74,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </nav>
 
 <div class="content" data-ice="content"><div class="header-notice">
-  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {Predicate} from &apos;<span><a href="file/src/predicates/Predicate.ts.html#lineNumber84">tiny-types/lib/predicates/Predicate</a></span>&apos;</code></pre></div>
+  <div data-ice="importPath" class="import-path"><pre class="prettyprint"><code data-ice="importPathCode">import {Predicate} from &apos;<span><a href="file/src/predicates/Predicate.ts.html#lineNumber94">tiny-types/lib/predicates/Predicate</a></span>&apos;</code></pre></div>
   <span data-ice="access">public</span>
   <span data-ice="kind">class</span>
   
   
   
-  <span data-ice="source">| <span><a href="file/src/predicates/Predicate.ts.html#lineNumber84">source</a></span></span>
+  <span data-ice="source">| <span><a href="file/src/predicates/Predicate.ts.html#lineNumber94">source</a></span></span>
 </div>
 
 <div class="self-detail detail">
@@ -143,6 +143,17 @@ class IsDefined&lt;T&gt; extends Predicate&lt;T&gt; {
     }
 }</code></pre>
     </div>
+<div class="example-doc" data-ice="exampleDoc">
+      <div class="example-caption" data-ice="exampleCaption">A predicate that checks the type of the value can say what type it guarantees:</div>
+      <pre class="prettyprint source-code"><code data-ice="exampleCode">
+import { ensure, Predicate } from &apos;tiny-types&apos;;
+
+function isString(): Predicate&lt;string, string&gt; {
+    return Predicate.to(`be a string`, (value: string) =&gt; typeof value === &apos;string&apos;);
+}
+
+const name: string = ensure(&apos;name&apos;, process.env.NAME, isString());</code></pre>
+    </div>
 </div>
 
   
@@ -169,7 +180,7 @@ class IsDefined&lt;T&gt; extends Predicate&lt;T&gt; {
           
           
           
-          <span class="code" data-ice="name"><span><a href="class/src/predicates/Predicate.ts~Predicate.html#static-method-to">to</a></span></span><span class="code" data-ice="signature">(description: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, condition: <span>Condition</span>&lt;<span>V</span>&gt;): <span><a href="class/src/predicates/Predicate.ts~Predicate.html">Predicate</a></span>&lt;<span>V</span>&gt;</span>
+          <span class="code" data-ice="name"><span><a href="class/src/predicates/Predicate.ts~Predicate.html#static-method-to">to</a></span></span><span class="code" data-ice="signature">(description: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, condition: <span>Condition</span>&lt;<span>V</span>&gt;): <span><a href="class/src/predicates/Predicate.ts~Predicate.html">Predicate</a></span>&lt;<span>V</span>, <span>G</span>&gt;</span>
         </p>
       </div>
       <div>
@@ -204,11 +215,11 @@ class IsDefined&lt;T&gt; extends Predicate&lt;T&gt; {
     
     
     
-    <span class="code" data-ice="name">to</span><span class="code" data-ice="signature">(description: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, condition: <span>Condition</span>&lt;<span>V</span>&gt;): <span><a href="class/src/predicates/Predicate.ts~Predicate.html">Predicate</a></span>&lt;<span>V</span>&gt;</span>
+    <span class="code" data-ice="name">to</span><span class="code" data-ice="signature">(description: <span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">string</a></span>, condition: <span>Condition</span>&lt;<span>V</span>&gt;): <span><a href="class/src/predicates/Predicate.ts~Predicate.html">Predicate</a></span>&lt;<span>V</span>, <span>G</span>&gt;</span>
     <span class="right-info">
       
       
-      <span data-ice="source"><span><a href="file/src/predicates/Predicate.ts.html#lineNumber114">source</a></span></span>
+      <span data-ice="source"><span><a href="file/src/predicates/Predicate.ts.html#lineNumber124">source</a></span></span>
     </span>
   </h3>
 
@@ -257,8 +268,9 @@ You can use it instead of extending the {Predicate} to save some keystrokes.</p>
     <table>
       <tbody>
         <tr>
-          <td class="return-type code" data-ice="returnType"><span><a href="class/src/predicates/Predicate.ts~Predicate.html">Predicate</a></span>&lt;<span>V</span>&gt;</td>
-          
+          <td class="return-type code" data-ice="returnType"><span><a href="class/src/predicates/Predicate.ts~Predicate.html">Predicate</a></span>&lt;<span>V</span>, <span>G</span>&gt;</td>
+          <td class="return-desc" data-ice="returnDescription"><p>a predicate that guarantees the value is a <code>G</code>, if its return type says so</p>
+</td>
         </tr>
       </tbody>
     </table>

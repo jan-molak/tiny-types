@@ -1,7 +1,7 @@
 {
   "type": "File",
   "start": 0,
-  "end": 591,
+  "end": 600,
   "loc": {
     "start": {
       "line": 1,
@@ -15,7 +15,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 591,
+    "end": 600,
     "loc": {
       "start": {
         "line": 1,
@@ -132,9 +132,9 @@
           },
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean>}\n ",
+            "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean, boolean>}\n ",
             "start": 121,
-            "end": 472,
+            "end": 481,
             "loc": {
               "start": {
                 "line": 10,
@@ -150,8 +150,8 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 473,
-        "end": 590,
+        "start": 482,
+        "end": 599,
         "loc": {
           "start": {
             "line": 24,
@@ -166,8 +166,8 @@
         "source": null,
         "declaration": {
           "type": "FunctionDeclaration",
-          "start": 480,
-          "end": 590,
+          "start": 489,
+          "end": 599,
           "loc": {
             "start": {
               "line": 24,
@@ -180,8 +180,8 @@
           },
           "id": {
             "type": "Identifier",
-            "start": 489,
-            "end": 498,
+            "start": 498,
+            "end": 507,
             "loc": {
               "start": {
                 "line": 24,
@@ -202,8 +202,8 @@
           "params": [],
           "body": {
             "type": "BlockStatement",
-            "start": 501,
-            "end": 590,
+            "start": 510,
+            "end": 599,
             "loc": {
               "start": {
                 "line": 24,
@@ -217,8 +217,8 @@
             "body": [
               {
                 "type": "ReturnStatement",
-                "start": 507,
-                "end": 588,
+                "start": 516,
+                "end": 597,
                 "loc": {
                   "start": {
                     "line": 25,
@@ -231,8 +231,8 @@
                 },
                 "argument": {
                   "type": "CallExpression",
-                  "start": 514,
-                  "end": 587,
+                  "start": 523,
+                  "end": 596,
                   "loc": {
                     "start": {
                       "line": 25,
@@ -245,8 +245,8 @@
                   },
                   "callee": {
                     "type": "MemberExpression",
-                    "start": 514,
-                    "end": 526,
+                    "start": 523,
+                    "end": 535,
                     "loc": {
                       "start": {
                         "line": 25,
@@ -259,8 +259,8 @@
                     },
                     "object": {
                       "type": "Identifier",
-                      "start": 514,
-                      "end": 523,
+                      "start": 523,
+                      "end": 532,
                       "loc": {
                         "start": {
                           "line": 25,
@@ -276,8 +276,8 @@
                     },
                     "property": {
                       "type": "Identifier",
-                      "start": 524,
-                      "end": 526,
+                      "start": 533,
+                      "end": 535,
                       "loc": {
                         "start": {
                           "line": 25,
@@ -296,8 +296,8 @@
                   "arguments": [
                     {
                       "type": "TemplateLiteral",
-                      "start": 527,
-                      "end": 547,
+                      "start": 536,
+                      "end": 556,
                       "loc": {
                         "start": {
                           "line": 25,
@@ -312,8 +312,8 @@
                       "quasis": [
                         {
                           "type": "TemplateElement",
-                          "start": 528,
-                          "end": 546,
+                          "start": 537,
+                          "end": 555,
                           "loc": {
                             "start": {
                               "line": 25,
@@ -334,8 +334,8 @@
                     },
                     {
                       "type": "ArrowFunctionExpression",
-                      "start": 549,
-                      "end": 586,
+                      "start": 558,
+                      "end": 595,
                       "loc": {
                         "start": {
                           "line": 25,
@@ -353,8 +353,8 @@
                       "params": [
                         {
                           "type": "Identifier",
-                          "start": 550,
-                          "end": 555,
+                          "start": 559,
+                          "end": 564,
                           "loc": {
                             "start": {
                               "line": 25,
@@ -371,8 +371,8 @@
                       ],
                       "body": {
                         "type": "BinaryExpression",
-                        "start": 560,
-                        "end": 586,
+                        "start": 569,
+                        "end": 595,
                         "loc": {
                           "start": {
                             "line": 25,
@@ -385,8 +385,8 @@
                         },
                         "left": {
                           "type": "UnaryExpression",
-                          "start": 560,
-                          "end": 572,
+                          "start": 569,
+                          "end": 581,
                           "loc": {
                             "start": {
                               "line": 25,
@@ -401,8 +401,8 @@
                           "prefix": true,
                           "argument": {
                             "type": "Identifier",
-                            "start": 567,
-                            "end": 572,
+                            "start": 576,
+                            "end": 581,
                             "loc": {
                               "start": {
                                 "line": 25,
@@ -423,8 +423,8 @@
                         "operator": "===",
                         "right": {
                           "type": "StringLiteral",
-                          "start": 577,
-                          "end": 586,
+                          "start": 586,
+                          "end": 595,
                           "loc": {
                             "start": {
                               "line": 25,
@@ -468,9 +468,9 @@
             },
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean>}\n ",
+              "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean, boolean>}\n ",
               "start": 121,
-              "end": 472,
+              "end": 481,
               "loc": {
                 "start": {
                   "line": 10,
@@ -504,9 +504,9 @@
           },
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean>}\n ",
+            "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean, boolean>}\n ",
             "start": 121,
-            "end": 472,
+            "end": 481,
             "loc": {
               "start": {
                 "line": 10,
@@ -542,9 +542,9 @@
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean>}\n ",
+      "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean, boolean>}\n ",
       "start": 121,
-      "end": 472,
+      "end": 481,
       "loc": {
         "start": {
           "line": 10,
@@ -759,9 +759,9 @@
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean>}\n ",
+      "value": "*\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean, boolean>}\n ",
       "start": 121,
-      "end": 472,
+      "end": 481,
       "loc": {
         "start": {
           "line": 10,
@@ -788,8 +788,8 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 473,
-      "end": 479,
+      "start": 482,
+      "end": 488,
       "loc": {
         "start": {
           "line": 24,
@@ -815,8 +815,8 @@
         "binop": null
       },
       "value": "function",
-      "start": 480,
-      "end": 488,
+      "start": 489,
+      "end": 497,
       "loc": {
         "start": {
           "line": 24,
@@ -841,8 +841,8 @@
         "binop": null
       },
       "value": "isBoolean",
-      "start": 489,
-      "end": 498,
+      "start": 498,
+      "end": 507,
       "loc": {
         "start": {
           "line": 24,
@@ -866,8 +866,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 498,
-      "end": 499,
+      "start": 507,
+      "end": 508,
       "loc": {
         "start": {
           "line": 24,
@@ -891,8 +891,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 499,
-      "end": 500,
+      "start": 508,
+      "end": 509,
       "loc": {
         "start": {
           "line": 24,
@@ -916,8 +916,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 501,
-      "end": 502,
+      "start": 510,
+      "end": 511,
       "loc": {
         "start": {
           "line": 24,
@@ -944,8 +944,8 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 507,
-      "end": 513,
+      "start": 516,
+      "end": 522,
       "loc": {
         "start": {
           "line": 25,
@@ -970,8 +970,8 @@
         "binop": null
       },
       "value": "Predicate",
-      "start": 514,
-      "end": 523,
+      "start": 523,
+      "end": 532,
       "loc": {
         "start": {
           "line": 25,
@@ -996,8 +996,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 523,
-      "end": 524,
+      "start": 532,
+      "end": 533,
       "loc": {
         "start": {
           "line": 25,
@@ -1022,8 +1022,8 @@
         "binop": null
       },
       "value": "to",
-      "start": 524,
-      "end": 526,
+      "start": 533,
+      "end": 535,
       "loc": {
         "start": {
           "line": 25,
@@ -1047,8 +1047,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 526,
-      "end": 527,
+      "start": 535,
+      "end": 536,
       "loc": {
         "start": {
           "line": 25,
@@ -1072,8 +1072,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 527,
-      "end": 528,
+      "start": 536,
+      "end": 537,
       "loc": {
         "start": {
           "line": 25,
@@ -1099,8 +1099,8 @@
         "updateContext": null
       },
       "value": "be a boolean value",
-      "start": 528,
-      "end": 546,
+      "start": 537,
+      "end": 555,
       "loc": {
         "start": {
           "line": 25,
@@ -1124,8 +1124,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 546,
-      "end": 547,
+      "start": 555,
+      "end": 556,
       "loc": {
         "start": {
           "line": 25,
@@ -1150,8 +1150,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 547,
-      "end": 548,
+      "start": 556,
+      "end": 557,
       "loc": {
         "start": {
           "line": 25,
@@ -1175,8 +1175,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 549,
-      "end": 550,
+      "start": 558,
+      "end": 559,
       "loc": {
         "start": {
           "line": 25,
@@ -1201,8 +1201,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 550,
-      "end": 555,
+      "start": 559,
+      "end": 564,
       "loc": {
         "start": {
           "line": 25,
@@ -1226,8 +1226,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 555,
-      "end": 556,
+      "start": 564,
+      "end": 565,
       "loc": {
         "start": {
           "line": 25,
@@ -1252,8 +1252,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 557,
-      "end": 559,
+      "start": 566,
+      "end": 568,
       "loc": {
         "start": {
           "line": 25,
@@ -1280,8 +1280,8 @@
         "updateContext": null
       },
       "value": "typeof",
-      "start": 560,
-      "end": 566,
+      "start": 569,
+      "end": 575,
       "loc": {
         "start": {
           "line": 25,
@@ -1306,8 +1306,8 @@
         "binop": null
       },
       "value": "value",
-      "start": 567,
-      "end": 572,
+      "start": 576,
+      "end": 581,
       "loc": {
         "start": {
           "line": 25,
@@ -1333,8 +1333,8 @@
         "updateContext": null
       },
       "value": "===",
-      "start": 573,
-      "end": 576,
+      "start": 582,
+      "end": 585,
       "loc": {
         "start": {
           "line": 25,
@@ -1360,8 +1360,8 @@
         "updateContext": null
       },
       "value": "boolean",
-      "start": 577,
-      "end": 586,
+      "start": 586,
+      "end": 595,
       "loc": {
         "start": {
           "line": 25,
@@ -1385,8 +1385,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 586,
-      "end": 587,
+      "start": 595,
+      "end": 596,
       "loc": {
         "start": {
           "line": 25,
@@ -1411,8 +1411,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 587,
-      "end": 588,
+      "start": 596,
+      "end": 597,
       "loc": {
         "start": {
           "line": 25,
@@ -1436,8 +1436,8 @@
         "postfix": false,
         "binop": null
       },
-      "start": 589,
-      "end": 590,
+      "start": 598,
+      "end": 599,
       "loc": {
         "start": {
           "line": 26,
@@ -1462,8 +1462,8 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 591,
-      "end": 591,
+      "start": 600,
+      "end": 600,
       "loc": {
         "start": {
           "line": 27,

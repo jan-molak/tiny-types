@@ -86,9 +86,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  *     ensure(&apos;callback&apos;, callback, isFunction());
  * }
  *
- * @returns {Predicate&lt;Function&gt;}
+ * @returns {Predicate&lt;Function, Function&gt;}
  */
-export function isFunction(): Predicate&lt;(...args: any[]) =&gt; any&gt; {
+export function isFunction(): Predicate&lt;(...args: any[]) =&gt; any, (...args: any[]) =&gt; any&gt; {
     return Predicate.to(`be a function`, (value: (...args: any[]) =&gt; any) =&gt;
         typeof value === &apos;function&apos;
     );

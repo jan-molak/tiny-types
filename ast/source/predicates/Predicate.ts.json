@@ -1,28 +1,28 @@
 {
   "type": "File",
   "start": 0,
-  "end": 3551,
+  "end": 4022,
   "loc": {
     "start": {
       "line": 1,
       "column": 0
     },
     "end": {
-      "line": 150,
+      "line": 160,
       "column": 0
     }
   },
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 3551,
+    "end": 4022,
     "loc": {
       "start": {
         "line": 1,
         "column": 0
       },
       "end": {
-        "line": 150,
+        "line": 160,
         "column": 0
       }
     },
@@ -999,7 +999,7 @@
           "trailingComments": [
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 64\n ",
+              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 74\n ",
               "start": 499,
               "end": 549,
               "loc": {
@@ -1015,16 +1015,16 @@
             },
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @access public\n ",
+              "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n *\n * import { ensure, Predicate } from 'tiny-types';\n *\n * function isString(): Predicate<string, string> {\n *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n * }\n *\n * const name: string = ensure('name', process.env.NAME, isString());\n *\n * @access public\n ",
               "start": 550,
-              "end": 1697,
+              "end": 2086,
               "loc": {
                 "start": {
                   "line": 47,
                   "column": 0
                 },
                 "end": {
-                  "line": 83,
+                  "line": 93,
                   "column": 3
                 }
               }
@@ -1068,7 +1068,7 @@
         "trailingComments": [
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 64\n ",
+            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 74\n ",
             "start": 499,
             "end": 549,
             "loc": {
@@ -1084,16 +1084,16 @@
           },
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @access public\n ",
+            "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n *\n * import { ensure, Predicate } from 'tiny-types';\n *\n * function isString(): Predicate<string, string> {\n *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n * }\n *\n * const name: string = ensure('name', process.env.NAME, isString());\n *\n * @access public\n ",
             "start": 550,
-            "end": 1697,
+            "end": 2086,
             "loc": {
               "start": {
                 "line": 47,
                 "column": 0
               },
               "end": {
-                "line": 83,
+                "line": 93,
                 "column": 3
               }
             }
@@ -1102,15 +1102,15 @@
       },
       {
         "type": "ExportNamedDeclaration",
-        "start": 1698,
-        "end": 2980,
+        "start": 2087,
+        "end": 3450,
         "loc": {
           "start": {
-            "line": 84,
+            "line": 94,
             "column": 0
           },
           "end": {
-            "line": 117,
+            "line": 127,
             "column": 1
           }
         },
@@ -1118,29 +1118,29 @@
         "source": null,
         "declaration": {
           "type": "ClassDeclaration",
-          "start": 1705,
-          "end": 2980,
+          "start": 2094,
+          "end": 3450,
           "loc": {
             "start": {
-              "line": 84,
+              "line": 94,
               "column": 7
             },
             "end": {
-              "line": 117,
+              "line": 127,
               "column": 1
             }
           },
           "id": {
             "type": "Identifier",
-            "start": 1711,
-            "end": 1720,
+            "start": 2100,
+            "end": 2109,
             "loc": {
               "start": {
-                "line": 84,
+                "line": 94,
                 "column": 13
               },
               "end": {
-                "line": 84,
+                "line": 94,
                 "column": 22
               },
               "identifierName": "Predicate"
@@ -1151,30 +1151,30 @@
           "superClass": null,
           "body": {
             "type": "ClassBody",
-            "start": 1721,
-            "end": 2980,
+            "start": 2110,
+            "end": 3450,
             "loc": {
               "start": {
-                "line": 84,
+                "line": 94,
                 "column": 23
               },
               "end": {
-                "line": 117,
+                "line": 127,
                 "column": 1
               }
             },
             "body": [
               {
                 "type": "ClassMethod",
-                "start": 2868,
-                "end": 2978,
+                "start": 3338,
+                "end": 3448,
                 "loc": {
                   "start": {
-                    "line": 114,
+                    "line": 124,
                     "column": 4
                   },
                   "end": {
-                    "line": 116,
+                    "line": 126,
                     "column": 5
                   }
                 },
@@ -1182,15 +1182,15 @@
                 "computed": false,
                 "key": {
                   "type": "Identifier",
-                  "start": 2875,
-                  "end": 2877,
+                  "start": 3345,
+                  "end": 3347,
                   "loc": {
                     "start": {
-                      "line": 114,
+                      "line": 124,
                       "column": 11
                     },
                     "end": {
-                      "line": 114,
+                      "line": 124,
                       "column": 13
                     },
                     "identifierName": "to"
@@ -1205,15 +1205,15 @@
                 "params": [
                   {
                     "type": "Identifier",
-                    "start": 2878,
-                    "end": 2889,
+                    "start": 3348,
+                    "end": 3359,
                     "loc": {
                       "start": {
-                        "line": 114,
+                        "line": 124,
                         "column": 14
                       },
                       "end": {
-                        "line": 114,
+                        "line": 124,
                         "column": 25
                       },
                       "identifierName": "description"
@@ -1222,15 +1222,15 @@
                   },
                   {
                     "type": "Identifier",
-                    "start": 2891,
-                    "end": 2900,
+                    "start": 3361,
+                    "end": 3370,
                     "loc": {
                       "start": {
-                        "line": 114,
+                        "line": 124,
                         "column": 27
                       },
                       "end": {
-                        "line": 114,
+                        "line": 124,
                         "column": 36
                       },
                       "identifierName": "condition"
@@ -1240,58 +1240,58 @@
                 ],
                 "body": {
                   "type": "BlockStatement",
-                  "start": 2902,
-                  "end": 2978,
+                  "start": 3372,
+                  "end": 3448,
                   "loc": {
                     "start": {
-                      "line": 114,
+                      "line": 124,
                       "column": 38
                     },
                     "end": {
-                      "line": 116,
+                      "line": 126,
                       "column": 5
                     }
                   },
                   "body": [
                     {
                       "type": "ReturnStatement",
-                      "start": 2912,
-                      "end": 2972,
+                      "start": 3382,
+                      "end": 3442,
                       "loc": {
                         "start": {
-                          "line": 115,
+                          "line": 125,
                           "column": 8
                         },
                         "end": {
-                          "line": 115,
+                          "line": 125,
                           "column": 68
                         }
                       },
                       "argument": {
                         "type": "NewExpression",
-                        "start": 2919,
-                        "end": 2971,
+                        "start": 3389,
+                        "end": 3441,
                         "loc": {
                           "start": {
-                            "line": 115,
+                            "line": 125,
                             "column": 15
                           },
                           "end": {
-                            "line": 115,
+                            "line": 125,
                             "column": 67
                           }
                         },
                         "callee": {
                           "type": "Identifier",
-                          "start": 2923,
-                          "end": 2947,
+                          "start": 3393,
+                          "end": 3417,
                           "loc": {
                             "start": {
-                              "line": 115,
+                              "line": 125,
                               "column": 19
                             },
                             "end": {
-                              "line": 115,
+                              "line": 125,
                               "column": 43
                             },
                             "identifierName": "SingleConditionPredicate"
@@ -1301,15 +1301,15 @@
                         "arguments": [
                           {
                             "type": "Identifier",
-                            "start": 2948,
-                            "end": 2959,
+                            "start": 3418,
+                            "end": 3429,
                             "loc": {
                               "start": {
-                                "line": 115,
+                                "line": 125,
                                 "column": 44
                               },
                               "end": {
-                                "line": 115,
+                                "line": 125,
                                 "column": 55
                               },
                               "identifierName": "description"
@@ -1318,15 +1318,15 @@
                           },
                           {
                             "type": "Identifier",
-                            "start": 2961,
-                            "end": 2970,
+                            "start": 3431,
+                            "end": 3440,
                             "loc": {
                               "start": {
-                                "line": 115,
+                                "line": 125,
                                 "column": 57
                               },
                               "end": {
-                                "line": 115,
+                                "line": 125,
                                 "column": 66
                               },
                               "identifierName": "condition"
@@ -1342,32 +1342,32 @@
                 "leadingComments": [
                   {
                     "type": "CommentBlock",
-                    "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 83\n     * @param\n     * {string} description\n     * @param\n     * {Condition} condition\n     * @return\n     * {Predicate}\n     ",
-                    "start": 1727,
-                    "end": 1916,
+                    "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 100\n     * @param\n     * {string} description\n     * @param\n     * {Condition} condition\n     * @return\n     * {Predicate}\n     ",
+                    "start": 2116,
+                    "end": 2306,
                     "loc": {
                       "start": {
-                        "line": 85,
+                        "line": 95,
                         "column": 4
                       },
                       "end": {
-                        "line": 96,
+                        "line": 106,
                         "column": 7
                       }
                     }
                   },
                   {
                     "type": "CommentBlock",
-                    "value": "*\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V>}\n     *\n     * @static\n     ",
-                    "start": 1921,
-                    "end": 2863,
+                    "value": "*\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V, G>} - a predicate that guarantees the value is a `G`, if its return type says so\n     *\n     * @static\n     ",
+                    "start": 2311,
+                    "end": 3333,
                     "loc": {
                       "start": {
-                        "line": 97,
+                        "line": 107,
                         "column": 4
                       },
                       "end": {
-                        "line": 113,
+                        "line": 123,
                         "column": 7
                       }
                     }
@@ -1380,7 +1380,7 @@
           "leadingComments": [
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 64\n ",
+              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 74\n ",
               "start": 499,
               "end": 549,
               "loc": {
@@ -1396,16 +1396,16 @@
             },
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @access public\n ",
+              "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n *\n * import { ensure, Predicate } from 'tiny-types';\n *\n * function isString(): Predicate<string, string> {\n *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n * }\n *\n * const name: string = ensure('name', process.env.NAME, isString());\n *\n * @access public\n ",
               "start": 550,
-              "end": 1697,
+              "end": 2086,
               "loc": {
                 "start": {
                   "line": 47,
                   "column": 0
                 },
                 "end": {
-                  "line": 83,
+                  "line": 93,
                   "column": 3
                 }
               }
@@ -1414,16 +1414,16 @@
           "trailingComments": [
             {
               "type": "CommentBlock",
-              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 93\n ",
-              "start": 2981,
-              "end": 3031,
+              "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 110\n ",
+              "start": 3451,
+              "end": 3502,
               "loc": {
                 "start": {
-                  "line": 118,
+                  "line": 128,
                   "column": 0
                 },
                 "end": {
-                  "line": 123,
+                  "line": 133,
                   "column": 3
                 }
               }
@@ -1431,15 +1431,15 @@
             {
               "type": "CommentBlock",
               "value": "*\n * @access private\n ",
-              "start": 3032,
-              "end": 3058,
+              "start": 3503,
+              "end": 3529,
               "loc": {
                 "start": {
-                  "line": 124,
+                  "line": 134,
                   "column": 0
                 },
                 "end": {
-                  "line": 126,
+                  "line": 136,
                   "column": 3
                 }
               }
@@ -1449,7 +1449,7 @@
         "leadingComments": [
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 64\n ",
+            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 74\n ",
             "start": 499,
             "end": 549,
             "loc": {
@@ -1465,16 +1465,16 @@
           },
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @access public\n ",
+            "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n *\n * import { ensure, Predicate } from 'tiny-types';\n *\n * function isString(): Predicate<string, string> {\n *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n * }\n *\n * const name: string = ensure('name', process.env.NAME, isString());\n *\n * @access public\n ",
             "start": 550,
-            "end": 1697,
+            "end": 2086,
             "loc": {
               "start": {
                 "line": 47,
                 "column": 0
               },
               "end": {
-                "line": 83,
+                "line": 93,
                 "column": 3
               }
             }
@@ -1483,16 +1483,16 @@
         "trailingComments": [
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 93\n ",
-            "start": 2981,
-            "end": 3031,
+            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 110\n ",
+            "start": 3451,
+            "end": 3502,
             "loc": {
               "start": {
-                "line": 118,
+                "line": 128,
                 "column": 0
               },
               "end": {
-                "line": 123,
+                "line": 133,
                 "column": 3
               }
             }
@@ -1500,15 +1500,15 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @access private\n ",
-            "start": 3032,
-            "end": 3058,
+            "start": 3503,
+            "end": 3529,
             "loc": {
               "start": {
-                "line": 124,
+                "line": 134,
                 "column": 0
               },
               "end": {
-                "line": 126,
+                "line": 136,
                 "column": 3
               }
             }
@@ -1517,29 +1517,29 @@
       },
       {
         "type": "ClassDeclaration",
-        "start": 3059,
-        "end": 3550,
+        "start": 3530,
+        "end": 4021,
         "loc": {
           "start": {
-            "line": 127,
+            "line": 137,
             "column": 0
           },
           "end": {
-            "line": 149,
+            "line": 159,
             "column": 1
           }
         },
         "id": {
           "type": "Identifier",
-          "start": 3065,
-          "end": 3089,
+          "start": 3536,
+          "end": 3560,
           "loc": {
             "start": {
-              "line": 127,
+              "line": 137,
               "column": 6
             },
             "end": {
-              "line": 127,
+              "line": 137,
               "column": 30
             },
             "identifierName": "SingleConditionPredicate"
@@ -1549,15 +1549,15 @@
         },
         "superClass": {
           "type": "Identifier",
-          "start": 3098,
-          "end": 3107,
+          "start": 3569,
+          "end": 3578,
           "loc": {
             "start": {
-              "line": 127,
+              "line": 137,
               "column": 39
             },
             "end": {
-              "line": 127,
+              "line": 137,
               "column": 48
             },
             "identifierName": "Predicate"
@@ -1566,30 +1566,30 @@
         },
         "body": {
           "type": "ClassBody",
-          "start": 3108,
-          "end": 3550,
+          "start": 3579,
+          "end": 4021,
           "loc": {
             "start": {
-              "line": 127,
+              "line": 137,
               "column": 49
             },
             "end": {
-              "line": 149,
+              "line": 159,
               "column": 1
             }
           },
           "body": [
             {
               "type": "ClassMethod",
-              "start": 3114,
-              "end": 3244,
+              "start": 3585,
+              "end": 3715,
               "loc": {
                 "start": {
-                  "line": 128,
+                  "line": 138,
                   "column": 4
                 },
                 "end": {
-                  "line": 132,
+                  "line": 142,
                   "column": 5
                 }
               },
@@ -1597,15 +1597,15 @@
               "computed": false,
               "key": {
                 "type": "Identifier",
-                "start": 3114,
-                "end": 3125,
+                "start": 3585,
+                "end": 3596,
                 "loc": {
                   "start": {
-                    "line": 128,
+                    "line": 138,
                     "column": 4
                   },
                   "end": {
-                    "line": 128,
+                    "line": 138,
                     "column": 15
                   },
                   "identifierName": "constructor"
@@ -1620,15 +1620,15 @@
               "params": [
                 {
                   "type": "Identifier",
-                  "start": 3126,
-                  "end": 3137,
+                  "start": 3597,
+                  "end": 3608,
                   "loc": {
                     "start": {
-                      "line": 128,
+                      "line": 138,
                       "column": 16
                     },
                     "end": {
-                      "line": 128,
+                      "line": 138,
                       "column": 27
                     },
                     "identifierName": "description"
@@ -1637,15 +1637,15 @@
                 },
                 {
                   "type": "Identifier",
-                  "start": 3139,
-                  "end": 3146,
+                  "start": 3610,
+                  "end": 3617,
                   "loc": {
                     "start": {
-                      "line": 128,
+                      "line": 138,
                       "column": 29
                     },
                     "end": {
-                      "line": 128,
+                      "line": 138,
                       "column": 36
                     },
                     "identifierName": "isMetBy"
@@ -1655,58 +1655,58 @@
               ],
               "body": {
                 "type": "BlockStatement",
-                "start": 3148,
-                "end": 3244,
+                "start": 3619,
+                "end": 3715,
                 "loc": {
                   "start": {
-                    "line": 128,
+                    "line": 138,
                     "column": 38
                   },
                   "end": {
-                    "line": 132,
+                    "line": 142,
                     "column": 5
                   }
                 },
                 "body": [
                   {
                     "type": "ExpressionStatement",
-                    "start": 3158,
-                    "end": 3166,
+                    "start": 3629,
+                    "end": 3637,
                     "loc": {
                       "start": {
-                        "line": 129,
+                        "line": 139,
                         "column": 8
                       },
                       "end": {
-                        "line": 129,
+                        "line": 139,
                         "column": 16
                       }
                     },
                     "expression": {
                       "type": "CallExpression",
-                      "start": 3158,
-                      "end": 3165,
+                      "start": 3629,
+                      "end": 3636,
                       "loc": {
                         "start": {
-                          "line": 129,
+                          "line": 139,
                           "column": 8
                         },
                         "end": {
-                          "line": 129,
+                          "line": 139,
                           "column": 15
                         }
                       },
                       "callee": {
                         "type": "Super",
-                        "start": 3158,
-                        "end": 3163,
+                        "start": 3629,
+                        "end": 3634,
                         "loc": {
                           "start": {
-                            "line": 129,
+                            "line": 139,
                             "column": 8
                           },
                           "end": {
-                            "line": 129,
+                            "line": 139,
                             "column": 13
                           }
                         }
@@ -1716,73 +1716,73 @@
                   },
                   {
                     "type": "ExpressionStatement",
-                    "start": 3175,
-                    "end": 3206,
+                    "start": 3646,
+                    "end": 3677,
                     "loc": {
                       "start": {
-                        "line": 130,
+                        "line": 140,
                         "column": 8
                       },
                       "end": {
-                        "line": 130,
+                        "line": 140,
                         "column": 39
                       }
                     },
                     "expression": {
                       "type": "AssignmentExpression",
-                      "start": 3175,
-                      "end": 3205,
+                      "start": 3646,
+                      "end": 3676,
                       "loc": {
                         "start": {
-                          "line": 130,
+                          "line": 140,
                           "column": 8
                         },
                         "end": {
-                          "line": 130,
+                          "line": 140,
                           "column": 38
                         }
                       },
                       "operator": "=",
                       "left": {
                         "type": "MemberExpression",
-                        "start": 3175,
-                        "end": 3191,
+                        "start": 3646,
+                        "end": 3662,
                         "loc": {
                           "start": {
-                            "line": 130,
+                            "line": 140,
                             "column": 8
                           },
                           "end": {
-                            "line": 130,
+                            "line": 140,
                             "column": 24
                           }
                         },
                         "object": {
                           "type": "ThisExpression",
-                          "start": 3175,
-                          "end": 3179,
+                          "start": 3646,
+                          "end": 3650,
                           "loc": {
                             "start": {
-                              "line": 130,
+                              "line": 140,
                               "column": 8
                             },
                             "end": {
-                              "line": 130,
+                              "line": 140,
                               "column": 12
                             }
                           }
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 3180,
-                          "end": 3191,
+                          "start": 3651,
+                          "end": 3662,
                           "loc": {
                             "start": {
-                              "line": 130,
+                              "line": 140,
                               "column": 13
                             },
                             "end": {
-                              "line": 130,
+                              "line": 140,
                               "column": 24
                             },
                             "identifierName": "description"
@@ -1793,15 +1793,15 @@
                       },
                       "right": {
                         "type": "Identifier",
-                        "start": 3194,
-                        "end": 3205,
+                        "start": 3665,
+                        "end": 3676,
                         "loc": {
                           "start": {
-                            "line": 130,
+                            "line": 140,
                             "column": 27
                           },
                           "end": {
-                            "line": 130,
+                            "line": 140,
                             "column": 38
                           },
                           "identifierName": "description"
@@ -1812,73 +1812,73 @@
                   },
                   {
                     "type": "ExpressionStatement",
-                    "start": 3215,
-                    "end": 3238,
+                    "start": 3686,
+                    "end": 3709,
                     "loc": {
                       "start": {
-                        "line": 131,
+                        "line": 141,
                         "column": 8
                       },
                       "end": {
-                        "line": 131,
+                        "line": 141,
                         "column": 31
                       }
                     },
                     "expression": {
                       "type": "AssignmentExpression",
-                      "start": 3215,
-                      "end": 3237,
+                      "start": 3686,
+                      "end": 3708,
                       "loc": {
                         "start": {
-                          "line": 131,
+                          "line": 141,
                           "column": 8
                         },
                         "end": {
-                          "line": 131,
+                          "line": 141,
                           "column": 30
                         }
                       },
                       "operator": "=",
                       "left": {
                         "type": "MemberExpression",
-                        "start": 3215,
-                        "end": 3227,
+                        "start": 3686,
+                        "end": 3698,
                         "loc": {
                           "start": {
-                            "line": 131,
+                            "line": 141,
                             "column": 8
                           },
                           "end": {
-                            "line": 131,
+                            "line": 141,
                             "column": 20
                           }
                         },
                         "object": {
                           "type": "ThisExpression",
-                          "start": 3215,
-                          "end": 3219,
+                          "start": 3686,
+                          "end": 3690,
                           "loc": {
                             "start": {
-                              "line": 131,
+                              "line": 141,
                               "column": 8
                             },
                             "end": {
-                              "line": 131,
+                              "line": 141,
                               "column": 12
                             }
                           }
                         },
                         "property": {
                           "type": "Identifier",
-                          "start": 3220,
-                          "end": 3227,
+                          "start": 3691,
+                          "end": 3698,
                           "loc": {
                             "start": {
-                              "line": 131,
+                              "line": 141,
                               "column": 13
                             },
                             "end": {
-                              "line": 131,
+                              "line": 141,
                               "column": 20
                             },
                             "identifierName": "isMetBy"
@@ -1889,15 +1889,15 @@
                       },
                       "right": {
                         "type": "Identifier",
-                        "start": 3230,
-                        "end": 3237,
+                        "start": 3701,
+                        "end": 3708,
                         "loc": {
                           "start": {
-                            "line": 131,
+                            "line": 141,
                             "column": 23
                           },
                           "end": {
-                            "line": 131,
+                            "line": 141,
                             "column": 30
                           },
                           "identifierName": "isMetBy"
@@ -1913,16 +1913,16 @@
               "trailingComments": [
                 {
                   "type": "CommentBlock",
-                  "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 102\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
-                  "start": 3249,
-                  "end": 3382,
+                  "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 119\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
+                  "start": 3720,
+                  "end": 3853,
                   "loc": {
                     "start": {
-                      "line": 133,
+                      "line": 143,
                       "column": 4
                     },
                     "end": {
-                      "line": 142,
+                      "line": 152,
                       "column": 7
                     }
                   }
@@ -1930,15 +1930,15 @@
                 {
                   "type": "CommentBlock",
                   "value": "* @override ",
-                  "start": 3387,
-                  "end": 3403,
+                  "start": 3858,
+                  "end": 3874,
                   "loc": {
                     "start": {
-                      "line": 143,
+                      "line": 153,
                       "column": 4
                     },
                     "end": {
-                      "line": 143,
+                      "line": 153,
                       "column": 20
                     }
                   }
@@ -1947,15 +1947,15 @@
             },
             {
               "type": "ClassMethod",
-              "start": 3408,
-              "end": 3548,
+              "start": 3879,
+              "end": 4019,
               "loc": {
                 "start": {
-                  "line": 144,
+                  "line": 154,
                   "column": 4
                 },
                 "end": {
-                  "line": 148,
+                  "line": 158,
                   "column": 5
                 }
               },
@@ -1963,15 +1963,15 @@
               "computed": false,
               "key": {
                 "type": "Identifier",
-                "start": 3408,
-                "end": 3413,
+                "start": 3879,
+                "end": 3884,
                 "loc": {
                   "start": {
-                    "line": 144,
+                    "line": 154,
                     "column": 4
                   },
                   "end": {
-                    "line": 144,
+                    "line": 154,
                     "column": 9
                   },
                   "identifierName": "check"
@@ -1987,15 +1987,15 @@
               "params": [
                 {
                   "type": "Identifier",
-                  "start": 3414,
-                  "end": 3419,
+                  "start": 3885,
+                  "end": 3890,
                   "loc": {
                     "start": {
-                      "line": 144,
+                      "line": 154,
                       "column": 10
                     },
                     "end": {
-                      "line": 144,
+                      "line": 154,
                       "column": 15
                     },
                     "identifierName": "value"
@@ -2005,101 +2005,101 @@
               ],
               "body": {
                 "type": "BlockStatement",
-                "start": 3421,
-                "end": 3548,
+                "start": 3892,
+                "end": 4019,
                 "loc": {
                   "start": {
-                    "line": 144,
+                    "line": 154,
                     "column": 17
                   },
                   "end": {
-                    "line": 148,
+                    "line": 158,
                     "column": 5
                   }
                 },
                 "body": [
                   {
                     "type": "ReturnStatement",
-                    "start": 3431,
-                    "end": 3542,
+                    "start": 3902,
+                    "end": 4013,
                     "loc": {
                       "start": {
-                        "line": 145,
+                        "line": 155,
                         "column": 8
                       },
                       "end": {
-                        "line": 147,
+                        "line": 157,
                         "column": 51
                       }
                     },
                     "argument": {
                       "type": "ConditionalExpression",
-                      "start": 3438,
-                      "end": 3541,
+                      "start": 3909,
+                      "end": 4012,
                       "loc": {
                         "start": {
-                          "line": 145,
+                          "line": 155,
                           "column": 15
                         },
                         "end": {
-                          "line": 147,
+                          "line": 157,
                           "column": 50
                         }
                       },
                       "test": {
                         "type": "CallExpression",
-                        "start": 3438,
-                        "end": 3457,
+                        "start": 3909,
+                        "end": 3928,
                         "loc": {
                           "start": {
-                            "line": 145,
+                            "line": 155,
                             "column": 15
                           },
                           "end": {
-                            "line": 145,
+                            "line": 155,
                             "column": 34
                           }
                         },
                         "callee": {
                           "type": "MemberExpression",
-                          "start": 3438,
-                          "end": 3450,
+                          "start": 3909,
+                          "end": 3921,
                           "loc": {
                             "start": {
-                              "line": 145,
+                              "line": 155,
                               "column": 15
                             },
                             "end": {
-                              "line": 145,
+                              "line": 155,
                               "column": 27
                             }
                           },
                           "object": {
                             "type": "ThisExpression",
-                            "start": 3438,
-                            "end": 3442,
+                            "start": 3909,
+                            "end": 3913,
                             "loc": {
                               "start": {
-                                "line": 145,
+                                "line": 155,
                                 "column": 15
                               },
                               "end": {
-                                "line": 145,
+                                "line": 155,
                                 "column": 19
                               }
                             }
                           },
                           "property": {
                             "type": "Identifier",
-                            "start": 3443,
-                            "end": 3450,
+                            "start": 3914,
+                            "end": 3921,
                             "loc": {
                               "start": {
-                                "line": 145,
+                                "line": 155,
                                 "column": 20
                               },
                               "end": {
-                                "line": 145,
+                                "line": 155,
                                 "column": 27
                               },
                               "identifierName": "isMetBy"
@@ -2111,15 +2111,15 @@
                         "arguments": [
                           {
                             "type": "Identifier",
-                            "start": 3451,
-                            "end": 3456,
+                            "start": 3922,
+                            "end": 3927,
                             "loc": {
                               "start": {
-                                "line": 145,
+                                "line": 155,
                                 "column": 28
                               },
                               "end": {
-                                "line": 145,
+                                "line": 155,
                                 "column": 33
                               },
                               "identifierName": "value"
@@ -2130,29 +2130,29 @@
                       },
                       "consequent": {
                         "type": "NewExpression",
-                        "start": 3472,
-                        "end": 3490,
+                        "start": 3943,
+                        "end": 3961,
                         "loc": {
                           "start": {
-                            "line": 146,
+                            "line": 156,
                             "column": 14
                           },
                           "end": {
-                            "line": 146,
+                            "line": 156,
                             "column": 32
                           }
                         },
                         "callee": {
                           "type": "Identifier",
-                          "start": 3476,
-                          "end": 3483,
+                          "start": 3947,
+                          "end": 3954,
                           "loc": {
                             "start": {
-                              "line": 146,
+                              "line": 156,
                               "column": 18
                             },
                             "end": {
-                              "line": 146,
+                              "line": 156,
                               "column": 25
                             },
                             "identifierName": "Success"
@@ -2162,15 +2162,15 @@
                         "arguments": [
                           {
                             "type": "Identifier",
-                            "start": 3484,
-                            "end": 3489,
+                            "start": 3955,
+                            "end": 3960,
                             "loc": {
                               "start": {
-                                "line": 146,
+                                "line": 156,
                                 "column": 26
                               },
                               "end": {
-                                "line": 146,
+                                "line": 156,
                                 "column": 31
                               },
                               "identifierName": "value"
@@ -2181,29 +2181,29 @@
                       },
                       "alternate": {
                         "type": "NewExpression",
-                        "start": 3505,
-                        "end": 3541,
+                        "start": 3976,
+                        "end": 4012,
                         "loc": {
                           "start": {
-                            "line": 147,
+                            "line": 157,
                             "column": 14
                           },
                           "end": {
-                            "line": 147,
+                            "line": 157,
                             "column": 50
                           }
                         },
                         "callee": {
                           "type": "Identifier",
-                          "start": 3509,
-                          "end": 3516,
+                          "start": 3980,
+                          "end": 3987,
                           "loc": {
                             "start": {
-                              "line": 147,
+                              "line": 157,
                               "column": 18
                             },
                             "end": {
-                              "line": 147,
+                              "line": 157,
                               "column": 25
                             },
                             "identifierName": "Failure"
@@ -2213,15 +2213,15 @@
                         "arguments": [
                           {
                             "type": "Identifier",
-                            "start": 3517,
-                            "end": 3522,
+                            "start": 3988,
+                            "end": 3993,
                             "loc": {
                               "start": {
-                                "line": 147,
+                                "line": 157,
                                 "column": 26
                               },
                               "end": {
-                                "line": 147,
+                                "line": 157,
                                 "column": 31
                               },
                               "identifierName": "value"
@@ -2230,44 +2230,44 @@
                           },
                           {
                             "type": "MemberExpression",
-                            "start": 3524,
-                            "end": 3540,
+                            "start": 3995,
+                            "end": 4011,
                             "loc": {
                               "start": {
-                                "line": 147,
+                                "line": 157,
                                 "column": 33
                               },
                               "end": {
-                                "line": 147,
+                                "line": 157,
                                 "column": 49
                               }
                             },
                             "object": {
                               "type": "ThisExpression",
-                              "start": 3524,
-                              "end": 3528,
+                              "start": 3995,
+                              "end": 3999,
                               "loc": {
                                 "start": {
-                                  "line": 147,
+                                  "line": 157,
                                   "column": 33
                                 },
                                 "end": {
-                                  "line": 147,
+                                  "line": 157,
                                   "column": 37
                                 }
                               }
                             },
                             "property": {
                               "type": "Identifier",
-                              "start": 3529,
-                              "end": 3540,
+                              "start": 4000,
+                              "end": 4011,
                               "loc": {
                                 "start": {
-                                  "line": 147,
+                                  "line": 157,
                                   "column": 38
                                 },
                                 "end": {
-                                  "line": 147,
+                                  "line": 157,
                                   "column": 49
                                 },
                                 "identifierName": "description"
@@ -2286,16 +2286,16 @@
               "leadingComments": [
                 {
                   "type": "CommentBlock",
-                  "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 102\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
-                  "start": 3249,
-                  "end": 3382,
+                  "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 119\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
+                  "start": 3720,
+                  "end": 3853,
                   "loc": {
                     "start": {
-                      "line": 133,
+                      "line": 143,
                       "column": 4
                     },
                     "end": {
-                      "line": 142,
+                      "line": 152,
                       "column": 7
                     }
                   }
@@ -2303,15 +2303,15 @@
                 {
                   "type": "CommentBlock",
                   "value": "* @override ",
-                  "start": 3387,
-                  "end": 3403,
+                  "start": 3858,
+                  "end": 3874,
                   "loc": {
                     "start": {
-                      "line": 143,
+                      "line": 153,
                       "column": 4
                     },
                     "end": {
-                      "line": 143,
+                      "line": 153,
                       "column": 20
                     }
                   }
@@ -2323,16 +2323,16 @@
         "leadingComments": [
           {
             "type": "CommentBlock",
-            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 93\n ",
-            "start": 2981,
-            "end": 3031,
+            "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 110\n ",
+            "start": 3451,
+            "end": 3502,
             "loc": {
               "start": {
-                "line": 118,
+                "line": 128,
                 "column": 0
               },
               "end": {
-                "line": 123,
+                "line": 133,
                 "column": 3
               }
             }
@@ -2340,15 +2340,15 @@
           {
             "type": "CommentBlock",
             "value": "*\n * @access private\n ",
-            "start": 3032,
-            "end": 3058,
+            "start": 3503,
+            "end": 3529,
             "loc": {
               "start": {
-                "line": 124,
+                "line": 134,
                 "column": 0
               },
               "end": {
-                "line": 126,
+                "line": 136,
                 "column": 3
               }
             }
@@ -2457,7 +2457,7 @@
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 64\n ",
+      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 74\n ",
       "start": 499,
       "end": 549,
       "loc": {
@@ -2473,64 +2473,64 @@
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @access public\n ",
+      "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n *\n * import { ensure, Predicate } from 'tiny-types';\n *\n * function isString(): Predicate<string, string> {\n *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n * }\n *\n * const name: string = ensure('name', process.env.NAME, isString());\n *\n * @access public\n ",
       "start": 550,
-      "end": 1697,
+      "end": 2086,
       "loc": {
         "start": {
           "line": 47,
           "column": 0
         },
         "end": {
-          "line": 83,
+          "line": 93,
           "column": 3
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 83\n     * @param\n     * {string} description\n     * @param\n     * {Condition} condition\n     * @return\n     * {Predicate}\n     ",
-      "start": 1727,
-      "end": 1916,
+      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 100\n     * @param\n     * {string} description\n     * @param\n     * {Condition} condition\n     * @return\n     * {Predicate}\n     ",
+      "start": 2116,
+      "end": 2306,
       "loc": {
         "start": {
-          "line": 85,
+          "line": 95,
           "column": 4
         },
         "end": {
-          "line": 96,
+          "line": 106,
           "column": 7
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V>}\n     *\n     * @static\n     ",
-      "start": 1921,
-      "end": 2863,
+      "value": "*\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V, G>} - a predicate that guarantees the value is a `G`, if its return type says so\n     *\n     * @static\n     ",
+      "start": 2311,
+      "end": 3333,
       "loc": {
         "start": {
-          "line": 97,
+          "line": 107,
           "column": 4
-        },
-        "end": {
-          "line": 113,
-          "column": 7
-        }
-      }
-    },
-    {
-      "type": "CommentBlock",
-      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 93\n ",
-      "start": 2981,
-      "end": 3031,
-      "loc": {
-        "start": {
-          "line": 118,
-          "column": 0
         },
         "end": {
           "line": 123,
+          "column": 7
+        }
+      }
+    },
+    {
+      "type": "CommentBlock",
+      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 110\n ",
+      "start": 3451,
+      "end": 3502,
+      "loc": {
+        "start": {
+          "line": 128,
+          "column": 0
+        },
+        "end": {
+          "line": 133,
           "column": 3
         }
       }
@@ -2538,31 +2538,31 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @access private\n ",
-      "start": 3032,
-      "end": 3058,
+      "start": 3503,
+      "end": 3529,
       "loc": {
         "start": {
-          "line": 124,
+          "line": 134,
           "column": 0
         },
         "end": {
-          "line": 126,
+          "line": 136,
           "column": 3
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 102\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
-      "start": 3249,
-      "end": 3382,
+      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 119\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
+      "start": 3720,
+      "end": 3853,
       "loc": {
         "start": {
-          "line": 133,
+          "line": 143,
           "column": 4
         },
         "end": {
-          "line": 142,
+          "line": 152,
           "column": 7
         }
       }
@@ -2570,15 +2570,15 @@
     {
       "type": "CommentBlock",
       "value": "* @override ",
-      "start": 3387,
-      "end": 3403,
+      "start": 3858,
+      "end": 3874,
       "loc": {
         "start": {
-          "line": 143,
+          "line": 153,
           "column": 4
         },
         "end": {
-          "line": 143,
+          "line": 153,
           "column": 20
         }
       }
@@ -3991,7 +3991,7 @@
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 64\n ",
+      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 74\n ",
       "start": 499,
       "end": 549,
       "loc": {
@@ -4007,16 +4007,16 @@
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @access public\n ",
+      "value": "*\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n *\n * import { ensure, Predicate } from 'tiny-types';\n *\n * function isString(): Predicate<string, string> {\n *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n * }\n *\n * const name: string = ensure('name', process.env.NAME, isString());\n *\n * @access public\n ",
       "start": 550,
-      "end": 1697,
+      "end": 2086,
       "loc": {
         "start": {
           "line": 47,
           "column": 0
         },
         "end": {
-          "line": 83,
+          "line": 93,
           "column": 3
         }
       }
@@ -4036,15 +4036,15 @@
         "updateContext": null
       },
       "value": "export",
-      "start": 1698,
-      "end": 1704,
+      "start": 2087,
+      "end": 2093,
       "loc": {
         "start": {
-          "line": 84,
+          "line": 94,
           "column": 0
         },
         "end": {
-          "line": 84,
+          "line": 94,
           "column": 6
         }
       }
@@ -4064,15 +4064,15 @@
         "updateContext": null
       },
       "value": "class",
-      "start": 1705,
-      "end": 1710,
+      "start": 2094,
+      "end": 2099,
       "loc": {
         "start": {
-          "line": 84,
+          "line": 94,
           "column": 7
         },
         "end": {
-          "line": 84,
+          "line": 94,
           "column": 12
         }
       }
@@ -4090,15 +4090,15 @@
         "binop": null
       },
       "value": "Predicate",
-      "start": 1711,
-      "end": 1720,
+      "start": 2100,
+      "end": 2109,
       "loc": {
         "start": {
-          "line": 84,
+          "line": 94,
           "column": 13
         },
         "end": {
-          "line": 84,
+          "line": 94,
           "column": 22
         }
       }
@@ -4115,47 +4115,47 @@
         "postfix": false,
         "binop": null
       },
-      "start": 1721,
-      "end": 1722,
+      "start": 2110,
+      "end": 2111,
       "loc": {
         "start": {
-          "line": 84,
+          "line": 94,
           "column": 23
         },
         "end": {
-          "line": 84,
+          "line": 94,
           "column": 24
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 83\n     * @param\n     * {string} description\n     * @param\n     * {Condition} condition\n     * @return\n     * {Predicate}\n     ",
-      "start": 1727,
-      "end": 1916,
+      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 100\n     * @param\n     * {string} description\n     * @param\n     * {Condition} condition\n     * @return\n     * {Predicate}\n     ",
+      "start": 2116,
+      "end": 2306,
       "loc": {
         "start": {
-          "line": 85,
+          "line": 95,
           "column": 4
         },
         "end": {
-          "line": 96,
+          "line": 106,
           "column": 7
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V>}\n     *\n     * @static\n     ",
-      "start": 1921,
-      "end": 2863,
+      "value": "*\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V, G>} - a predicate that guarantees the value is a `G`, if its return type says so\n     *\n     * @static\n     ",
+      "start": 2311,
+      "end": 3333,
       "loc": {
         "start": {
-          "line": 97,
+          "line": 107,
           "column": 4
         },
         "end": {
-          "line": 113,
+          "line": 123,
           "column": 7
         }
       }
@@ -4173,15 +4173,15 @@
         "binop": null
       },
       "value": "static",
-      "start": 2868,
-      "end": 2874,
+      "start": 3338,
+      "end": 3344,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 4
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 10
         }
       }
@@ -4199,15 +4199,15 @@
         "binop": null
       },
       "value": "to",
-      "start": 2875,
-      "end": 2877,
+      "start": 3345,
+      "end": 3347,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 11
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 13
         }
       }
@@ -4224,15 +4224,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 2877,
-      "end": 2878,
+      "start": 3347,
+      "end": 3348,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 13
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 14
         }
       }
@@ -4250,15 +4250,15 @@
         "binop": null
       },
       "value": "description",
-      "start": 2878,
-      "end": 2889,
+      "start": 3348,
+      "end": 3359,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 14
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 25
         }
       }
@@ -4276,15 +4276,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 2889,
-      "end": 2890,
+      "start": 3359,
+      "end": 3360,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 25
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 26
         }
       }
@@ -4302,15 +4302,15 @@
         "binop": null
       },
       "value": "condition",
-      "start": 2891,
-      "end": 2900,
+      "start": 3361,
+      "end": 3370,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 27
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 36
         }
       }
@@ -4327,15 +4327,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 2900,
-      "end": 2901,
+      "start": 3370,
+      "end": 3371,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 36
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 37
         }
       }
@@ -4352,15 +4352,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 2902,
-      "end": 2903,
+      "start": 3372,
+      "end": 3373,
       "loc": {
         "start": {
-          "line": 114,
+          "line": 124,
           "column": 38
         },
         "end": {
-          "line": 114,
+          "line": 124,
           "column": 39
         }
       }
@@ -4380,15 +4380,15 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 2912,
-      "end": 2918,
+      "start": 3382,
+      "end": 3388,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 8
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 14
         }
       }
@@ -4408,15 +4408,15 @@
         "updateContext": null
       },
       "value": "new",
-      "start": 2919,
-      "end": 2922,
+      "start": 3389,
+      "end": 3392,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 15
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 18
         }
       }
@@ -4434,15 +4434,15 @@
         "binop": null
       },
       "value": "SingleConditionPredicate",
-      "start": 2923,
-      "end": 2947,
+      "start": 3393,
+      "end": 3417,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 19
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 43
         }
       }
@@ -4459,15 +4459,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 2947,
-      "end": 2948,
+      "start": 3417,
+      "end": 3418,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 43
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 44
         }
       }
@@ -4485,15 +4485,15 @@
         "binop": null
       },
       "value": "description",
-      "start": 2948,
-      "end": 2959,
+      "start": 3418,
+      "end": 3429,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 44
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 55
         }
       }
@@ -4511,15 +4511,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 2959,
-      "end": 2960,
+      "start": 3429,
+      "end": 3430,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 55
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 56
         }
       }
@@ -4537,15 +4537,15 @@
         "binop": null
       },
       "value": "condition",
-      "start": 2961,
-      "end": 2970,
+      "start": 3431,
+      "end": 3440,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 57
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 66
         }
       }
@@ -4562,15 +4562,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 2970,
-      "end": 2971,
+      "start": 3440,
+      "end": 3441,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 66
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 67
         }
       }
@@ -4588,15 +4588,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 2971,
-      "end": 2972,
+      "start": 3441,
+      "end": 3442,
       "loc": {
         "start": {
-          "line": 115,
+          "line": 125,
           "column": 67
         },
         "end": {
-          "line": 115,
+          "line": 125,
           "column": 68
         }
       }
@@ -4613,15 +4613,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 2977,
-      "end": 2978,
+      "start": 3447,
+      "end": 3448,
       "loc": {
         "start": {
-          "line": 116,
+          "line": 126,
           "column": 4
         },
         "end": {
-          "line": 116,
+          "line": 126,
           "column": 5
         }
       }
@@ -4638,31 +4638,31 @@
         "postfix": false,
         "binop": null
       },
-      "start": 2979,
-      "end": 2980,
+      "start": 3449,
+      "end": 3450,
       "loc": {
         "start": {
-          "line": 117,
+          "line": 127,
           "column": 0
         },
         "end": {
-          "line": 117,
+          "line": 127,
           "column": 1
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 93\n ",
-      "start": 2981,
-      "end": 3031,
+      "value": "*\n * @desc\n * undefined\n * @lineNumber\n * 110\n ",
+      "start": 3451,
+      "end": 3502,
       "loc": {
         "start": {
-          "line": 118,
+          "line": 128,
           "column": 0
         },
         "end": {
-          "line": 123,
+          "line": 133,
           "column": 3
         }
       }
@@ -4670,15 +4670,15 @@
     {
       "type": "CommentBlock",
       "value": "*\n * @access private\n ",
-      "start": 3032,
-      "end": 3058,
+      "start": 3503,
+      "end": 3529,
       "loc": {
         "start": {
-          "line": 124,
+          "line": 134,
           "column": 0
         },
         "end": {
-          "line": 126,
+          "line": 136,
           "column": 3
         }
       }
@@ -4698,15 +4698,15 @@
         "updateContext": null
       },
       "value": "class",
-      "start": 3059,
-      "end": 3064,
+      "start": 3530,
+      "end": 3535,
       "loc": {
         "start": {
-          "line": 127,
+          "line": 137,
           "column": 0
         },
         "end": {
-          "line": 127,
+          "line": 137,
           "column": 5
         }
       }
@@ -4724,15 +4724,15 @@
         "binop": null
       },
       "value": "SingleConditionPredicate",
-      "start": 3065,
-      "end": 3089,
+      "start": 3536,
+      "end": 3560,
       "loc": {
         "start": {
-          "line": 127,
+          "line": 137,
           "column": 6
         },
         "end": {
-          "line": 127,
+          "line": 137,
           "column": 30
         }
       }
@@ -4752,15 +4752,15 @@
         "updateContext": null
       },
       "value": "extends",
-      "start": 3090,
-      "end": 3097,
+      "start": 3561,
+      "end": 3568,
       "loc": {
         "start": {
-          "line": 127,
+          "line": 137,
           "column": 31
         },
         "end": {
-          "line": 127,
+          "line": 137,
           "column": 38
         }
       }
@@ -4778,15 +4778,15 @@
         "binop": null
       },
       "value": "Predicate",
-      "start": 3098,
-      "end": 3107,
+      "start": 3569,
+      "end": 3578,
       "loc": {
         "start": {
-          "line": 127,
+          "line": 137,
           "column": 39
         },
         "end": {
-          "line": 127,
+          "line": 137,
           "column": 48
         }
       }
@@ -4803,15 +4803,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3108,
-      "end": 3109,
+      "start": 3579,
+      "end": 3580,
       "loc": {
         "start": {
-          "line": 127,
+          "line": 137,
           "column": 49
         },
         "end": {
-          "line": 127,
+          "line": 137,
           "column": 50
         }
       }
@@ -4829,15 +4829,15 @@
         "binop": null
       },
       "value": "constructor",
-      "start": 3114,
-      "end": 3125,
+      "start": 3585,
+      "end": 3596,
       "loc": {
         "start": {
-          "line": 128,
+          "line": 138,
           "column": 4
         },
         "end": {
-          "line": 128,
+          "line": 138,
           "column": 15
         }
       }
@@ -4854,15 +4854,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3125,
-      "end": 3126,
+      "start": 3596,
+      "end": 3597,
       "loc": {
         "start": {
-          "line": 128,
+          "line": 138,
           "column": 15
         },
         "end": {
-          "line": 128,
+          "line": 138,
           "column": 16
         }
       }
@@ -4880,15 +4880,15 @@
         "binop": null
       },
       "value": "description",
-      "start": 3126,
-      "end": 3137,
+      "start": 3597,
+      "end": 3608,
       "loc": {
         "start": {
-          "line": 128,
+          "line": 138,
           "column": 16
         },
         "end": {
-          "line": 128,
+          "line": 138,
           "column": 27
         }
       }
@@ -4906,15 +4906,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3137,
-      "end": 3138,
+      "start": 3608,
+      "end": 3609,
       "loc": {
         "start": {
-          "line": 128,
+          "line": 138,
           "column": 27
         },
         "end": {
-          "line": 128,
+          "line": 138,
           "column": 28
         }
       }
@@ -4932,15 +4932,15 @@
         "binop": null
       },
       "value": "isMetBy",
-      "start": 3139,
-      "end": 3146,
+      "start": 3610,
+      "end": 3617,
       "loc": {
         "start": {
-          "line": 128,
+          "line": 138,
           "column": 29
         },
         "end": {
-          "line": 128,
+          "line": 138,
           "column": 36
         }
       }
@@ -4957,15 +4957,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3146,
-      "end": 3147,
+      "start": 3617,
+      "end": 3618,
       "loc": {
         "start": {
-          "line": 128,
+          "line": 138,
           "column": 36
         },
         "end": {
-          "line": 128,
+          "line": 138,
           "column": 37
         }
       }
@@ -4982,15 +4982,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3148,
-      "end": 3149,
+      "start": 3619,
+      "end": 3620,
       "loc": {
         "start": {
-          "line": 128,
+          "line": 138,
           "column": 38
         },
         "end": {
-          "line": 128,
+          "line": 138,
           "column": 39
         }
       }
@@ -5010,15 +5010,15 @@
         "updateContext": null
       },
       "value": "super",
-      "start": 3158,
-      "end": 3163,
+      "start": 3629,
+      "end": 3634,
       "loc": {
         "start": {
-          "line": 129,
+          "line": 139,
           "column": 8
         },
         "end": {
-          "line": 129,
+          "line": 139,
           "column": 13
         }
       }
@@ -5035,15 +5035,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3163,
-      "end": 3164,
+      "start": 3634,
+      "end": 3635,
       "loc": {
         "start": {
-          "line": 129,
+          "line": 139,
           "column": 13
         },
         "end": {
-          "line": 129,
+          "line": 139,
           "column": 14
         }
       }
@@ -5060,15 +5060,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3164,
-      "end": 3165,
+      "start": 3635,
+      "end": 3636,
       "loc": {
         "start": {
-          "line": 129,
+          "line": 139,
           "column": 14
         },
         "end": {
-          "line": 129,
+          "line": 139,
           "column": 15
         }
       }
@@ -5086,15 +5086,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3165,
-      "end": 3166,
+      "start": 3636,
+      "end": 3637,
       "loc": {
         "start": {
-          "line": 129,
+          "line": 139,
           "column": 15
         },
         "end": {
-          "line": 129,
+          "line": 139,
           "column": 16
         }
       }
@@ -5114,15 +5114,15 @@
         "updateContext": null
       },
       "value": "this",
-      "start": 3175,
-      "end": 3179,
+      "start": 3646,
+      "end": 3650,
       "loc": {
         "start": {
-          "line": 130,
+          "line": 140,
           "column": 8
         },
         "end": {
-          "line": 130,
+          "line": 140,
           "column": 12
         }
       }
@@ -5140,15 +5140,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3179,
-      "end": 3180,
+      "start": 3650,
+      "end": 3651,
       "loc": {
         "start": {
-          "line": 130,
+          "line": 140,
           "column": 12
         },
         "end": {
-          "line": 130,
+          "line": 140,
           "column": 13
         }
       }
@@ -5166,15 +5166,15 @@
         "binop": null
       },
       "value": "description",
-      "start": 3180,
-      "end": 3191,
+      "start": 3651,
+      "end": 3662,
       "loc": {
         "start": {
-          "line": 130,
+          "line": 140,
           "column": 13
         },
         "end": {
-          "line": 130,
+          "line": 140,
           "column": 24
         }
       }
@@ -5193,15 +5193,15 @@
         "updateContext": null
       },
       "value": "=",
-      "start": 3192,
-      "end": 3193,
+      "start": 3663,
+      "end": 3664,
       "loc": {
         "start": {
-          "line": 130,
+          "line": 140,
           "column": 25
         },
         "end": {
-          "line": 130,
+          "line": 140,
           "column": 26
         }
       }
@@ -5219,15 +5219,15 @@
         "binop": null
       },
       "value": "description",
-      "start": 3194,
-      "end": 3205,
+      "start": 3665,
+      "end": 3676,
       "loc": {
         "start": {
-          "line": 130,
+          "line": 140,
           "column": 27
         },
         "end": {
-          "line": 130,
+          "line": 140,
           "column": 38
         }
       }
@@ -5245,15 +5245,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3205,
-      "end": 3206,
+      "start": 3676,
+      "end": 3677,
       "loc": {
         "start": {
-          "line": 130,
+          "line": 140,
           "column": 38
         },
         "end": {
-          "line": 130,
+          "line": 140,
           "column": 39
         }
       }
@@ -5273,15 +5273,15 @@
         "updateContext": null
       },
       "value": "this",
-      "start": 3215,
-      "end": 3219,
+      "start": 3686,
+      "end": 3690,
       "loc": {
         "start": {
-          "line": 131,
+          "line": 141,
           "column": 8
         },
         "end": {
-          "line": 131,
+          "line": 141,
           "column": 12
         }
       }
@@ -5299,15 +5299,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3219,
-      "end": 3220,
+      "start": 3690,
+      "end": 3691,
       "loc": {
         "start": {
-          "line": 131,
+          "line": 141,
           "column": 12
         },
         "end": {
-          "line": 131,
+          "line": 141,
           "column": 13
         }
       }
@@ -5325,15 +5325,15 @@
         "binop": null
       },
       "value": "isMetBy",
-      "start": 3220,
-      "end": 3227,
+      "start": 3691,
+      "end": 3698,
       "loc": {
         "start": {
-          "line": 131,
+          "line": 141,
           "column": 13
         },
         "end": {
-          "line": 131,
+          "line": 141,
           "column": 20
         }
       }
@@ -5352,15 +5352,15 @@
         "updateContext": null
       },
       "value": "=",
-      "start": 3228,
-      "end": 3229,
+      "start": 3699,
+      "end": 3700,
       "loc": {
         "start": {
-          "line": 131,
+          "line": 141,
           "column": 21
         },
         "end": {
-          "line": 131,
+          "line": 141,
           "column": 22
         }
       }
@@ -5378,15 +5378,15 @@
         "binop": null
       },
       "value": "isMetBy",
-      "start": 3230,
-      "end": 3237,
+      "start": 3701,
+      "end": 3708,
       "loc": {
         "start": {
-          "line": 131,
+          "line": 141,
           "column": 23
         },
         "end": {
-          "line": 131,
+          "line": 141,
           "column": 30
         }
       }
@@ -5404,15 +5404,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3237,
-      "end": 3238,
+      "start": 3708,
+      "end": 3709,
       "loc": {
         "start": {
-          "line": 131,
+          "line": 141,
           "column": 30
         },
         "end": {
-          "line": 131,
+          "line": 141,
           "column": 31
         }
       }
@@ -5429,31 +5429,31 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3243,
-      "end": 3244,
+      "start": 3714,
+      "end": 3715,
       "loc": {
         "start": {
-          "line": 132,
+          "line": 142,
           "column": 4
         },
         "end": {
-          "line": 132,
+          "line": 142,
           "column": 5
         }
       }
     },
     {
       "type": "CommentBlock",
-      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 102\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
-      "start": 3249,
-      "end": 3382,
+      "value": "*\n     * @desc\n     * undefined\n     * @lineNumber\n     * 119\n     * @param\n     * {T} value\n     * @return\n     * {Result}\n     ",
+      "start": 3720,
+      "end": 3853,
       "loc": {
         "start": {
-          "line": 133,
+          "line": 143,
           "column": 4
         },
         "end": {
-          "line": 142,
+          "line": 152,
           "column": 7
         }
       }
@@ -5461,15 +5461,15 @@
     {
       "type": "CommentBlock",
       "value": "* @override ",
-      "start": 3387,
-      "end": 3403,
+      "start": 3858,
+      "end": 3874,
       "loc": {
         "start": {
-          "line": 143,
+          "line": 153,
           "column": 4
         },
         "end": {
-          "line": 143,
+          "line": 153,
           "column": 20
         }
       }
@@ -5487,15 +5487,15 @@
         "binop": null
       },
       "value": "check",
-      "start": 3408,
-      "end": 3413,
+      "start": 3879,
+      "end": 3884,
       "loc": {
         "start": {
-          "line": 144,
+          "line": 154,
           "column": 4
         },
         "end": {
-          "line": 144,
+          "line": 154,
           "column": 9
         }
       }
@@ -5512,15 +5512,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3413,
-      "end": 3414,
+      "start": 3884,
+      "end": 3885,
       "loc": {
         "start": {
-          "line": 144,
+          "line": 154,
           "column": 9
         },
         "end": {
-          "line": 144,
+          "line": 154,
           "column": 10
         }
       }
@@ -5538,15 +5538,15 @@
         "binop": null
       },
       "value": "value",
-      "start": 3414,
-      "end": 3419,
+      "start": 3885,
+      "end": 3890,
       "loc": {
         "start": {
-          "line": 144,
+          "line": 154,
           "column": 10
         },
         "end": {
-          "line": 144,
+          "line": 154,
           "column": 15
         }
       }
@@ -5563,15 +5563,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3419,
-      "end": 3420,
+      "start": 3890,
+      "end": 3891,
       "loc": {
         "start": {
-          "line": 144,
+          "line": 154,
           "column": 15
         },
         "end": {
-          "line": 144,
+          "line": 154,
           "column": 16
         }
       }
@@ -5588,15 +5588,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3421,
-      "end": 3422,
+      "start": 3892,
+      "end": 3893,
       "loc": {
         "start": {
-          "line": 144,
+          "line": 154,
           "column": 17
         },
         "end": {
-          "line": 144,
+          "line": 154,
           "column": 18
         }
       }
@@ -5616,15 +5616,15 @@
         "updateContext": null
       },
       "value": "return",
-      "start": 3431,
-      "end": 3437,
+      "start": 3902,
+      "end": 3908,
       "loc": {
         "start": {
-          "line": 145,
+          "line": 155,
           "column": 8
         },
         "end": {
-          "line": 145,
+          "line": 155,
           "column": 14
         }
       }
@@ -5644,15 +5644,15 @@
         "updateContext": null
       },
       "value": "this",
-      "start": 3438,
-      "end": 3442,
+      "start": 3909,
+      "end": 3913,
       "loc": {
         "start": {
-          "line": 145,
+          "line": 155,
           "column": 15
         },
         "end": {
-          "line": 145,
+          "line": 155,
           "column": 19
         }
       }
@@ -5670,15 +5670,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3442,
-      "end": 3443,
+      "start": 3913,
+      "end": 3914,
       "loc": {
         "start": {
-          "line": 145,
+          "line": 155,
           "column": 19
         },
         "end": {
-          "line": 145,
+          "line": 155,
           "column": 20
         }
       }
@@ -5696,15 +5696,15 @@
         "binop": null
       },
       "value": "isMetBy",
-      "start": 3443,
-      "end": 3450,
+      "start": 3914,
+      "end": 3921,
       "loc": {
         "start": {
-          "line": 145,
+          "line": 155,
           "column": 20
         },
         "end": {
-          "line": 145,
+          "line": 155,
           "column": 27
         }
       }
@@ -5721,15 +5721,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3450,
-      "end": 3451,
+      "start": 3921,
+      "end": 3922,
       "loc": {
         "start": {
-          "line": 145,
+          "line": 155,
           "column": 27
         },
         "end": {
-          "line": 145,
+          "line": 155,
           "column": 28
         }
       }
@@ -5747,15 +5747,15 @@
         "binop": null
       },
       "value": "value",
-      "start": 3451,
-      "end": 3456,
+      "start": 3922,
+      "end": 3927,
       "loc": {
         "start": {
-          "line": 145,
+          "line": 155,
           "column": 28
         },
         "end": {
-          "line": 145,
+          "line": 155,
           "column": 33
         }
       }
@@ -5772,15 +5772,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3456,
-      "end": 3457,
+      "start": 3927,
+      "end": 3928,
       "loc": {
         "start": {
-          "line": 145,
+          "line": 155,
           "column": 33
         },
         "end": {
-          "line": 145,
+          "line": 155,
           "column": 34
         }
       }
@@ -5798,15 +5798,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3470,
-      "end": 3471,
+      "start": 3941,
+      "end": 3942,
       "loc": {
         "start": {
-          "line": 146,
+          "line": 156,
           "column": 12
         },
         "end": {
-          "line": 146,
+          "line": 156,
           "column": 13
         }
       }
@@ -5826,15 +5826,15 @@
         "updateContext": null
       },
       "value": "new",
-      "start": 3472,
-      "end": 3475,
+      "start": 3943,
+      "end": 3946,
       "loc": {
         "start": {
-          "line": 146,
+          "line": 156,
           "column": 14
         },
         "end": {
-          "line": 146,
+          "line": 156,
           "column": 17
         }
       }
@@ -5852,15 +5852,15 @@
         "binop": null
       },
       "value": "Success",
-      "start": 3476,
-      "end": 3483,
+      "start": 3947,
+      "end": 3954,
       "loc": {
         "start": {
-          "line": 146,
+          "line": 156,
           "column": 18
         },
         "end": {
-          "line": 146,
+          "line": 156,
           "column": 25
         }
       }
@@ -5877,15 +5877,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3483,
-      "end": 3484,
+      "start": 3954,
+      "end": 3955,
       "loc": {
         "start": {
-          "line": 146,
+          "line": 156,
           "column": 25
         },
         "end": {
-          "line": 146,
+          "line": 156,
           "column": 26
         }
       }
@@ -5903,15 +5903,15 @@
         "binop": null
       },
       "value": "value",
-      "start": 3484,
-      "end": 3489,
+      "start": 3955,
+      "end": 3960,
       "loc": {
         "start": {
-          "line": 146,
+          "line": 156,
           "column": 26
         },
         "end": {
-          "line": 146,
+          "line": 156,
           "column": 31
         }
       }
@@ -5928,15 +5928,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3489,
-      "end": 3490,
+      "start": 3960,
+      "end": 3961,
       "loc": {
         "start": {
-          "line": 146,
+          "line": 156,
           "column": 31
         },
         "end": {
-          "line": 146,
+          "line": 156,
           "column": 32
         }
       }
@@ -5954,15 +5954,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3503,
-      "end": 3504,
+      "start": 3974,
+      "end": 3975,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 12
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 13
         }
       }
@@ -5982,15 +5982,15 @@
         "updateContext": null
       },
       "value": "new",
-      "start": 3505,
-      "end": 3508,
+      "start": 3976,
+      "end": 3979,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 14
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 17
         }
       }
@@ -6008,15 +6008,15 @@
         "binop": null
       },
       "value": "Failure",
-      "start": 3509,
-      "end": 3516,
+      "start": 3980,
+      "end": 3987,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 18
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 25
         }
       }
@@ -6033,15 +6033,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3516,
-      "end": 3517,
+      "start": 3987,
+      "end": 3988,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 25
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 26
         }
       }
@@ -6059,15 +6059,15 @@
         "binop": null
       },
       "value": "value",
-      "start": 3517,
-      "end": 3522,
+      "start": 3988,
+      "end": 3993,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 26
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 31
         }
       }
@@ -6085,15 +6085,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3522,
-      "end": 3523,
+      "start": 3993,
+      "end": 3994,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 31
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 32
         }
       }
@@ -6113,15 +6113,15 @@
         "updateContext": null
       },
       "value": "this",
-      "start": 3524,
-      "end": 3528,
+      "start": 3995,
+      "end": 3999,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 33
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 37
         }
       }
@@ -6139,15 +6139,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3528,
-      "end": 3529,
+      "start": 3999,
+      "end": 4000,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 37
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 38
         }
       }
@@ -6165,15 +6165,15 @@
         "binop": null
       },
       "value": "description",
-      "start": 3529,
-      "end": 3540,
+      "start": 4000,
+      "end": 4011,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 38
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 49
         }
       }
@@ -6190,15 +6190,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3540,
-      "end": 3541,
+      "start": 4011,
+      "end": 4012,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 49
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 50
         }
       }
@@ -6216,15 +6216,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3541,
-      "end": 3542,
+      "start": 4012,
+      "end": 4013,
       "loc": {
         "start": {
-          "line": 147,
+          "line": 157,
           "column": 50
         },
         "end": {
-          "line": 147,
+          "line": 157,
           "column": 51
         }
       }
@@ -6241,15 +6241,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3547,
-      "end": 3548,
+      "start": 4018,
+      "end": 4019,
       "loc": {
         "start": {
-          "line": 148,
+          "line": 158,
           "column": 4
         },
         "end": {
-          "line": 148,
+          "line": 158,
           "column": 5
         }
       }
@@ -6266,15 +6266,15 @@
         "postfix": false,
         "binop": null
       },
-      "start": 3549,
-      "end": 3550,
+      "start": 4020,
+      "end": 4021,
       "loc": {
         "start": {
-          "line": 149,
+          "line": 159,
           "column": 0
         },
         "end": {
-          "line": 149,
+          "line": 159,
           "column": 1
         }
       }
@@ -6292,15 +6292,15 @@
         "binop": null,
         "updateContext": null
       },
-      "start": 3551,
-      "end": 3551,
+      "start": 4022,
+      "end": 4022,
       "loc": {
         "start": {
-          "line": 150,
+          "line": 160,
           "column": 0
         },
         "end": {
-          "line": 150,
+          "line": 160,
           "column": 0
         }
       }

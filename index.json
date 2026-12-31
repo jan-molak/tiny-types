@@ -935,7 +935,7 @@
     "__docId__": 61,
     "kind": "file",
     "name": "src/ensure.ts",
-    "content": "import { and, Failure, Predicate } from './predicates/index.js';\n\n/**\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function\n */\nexport function ensure<T>(name: string, value: T, ...predicates: Array<Predicate<T>>): T {\n    const result = and(...predicates).check(value);\n\n    if (result instanceof Failure) {\n        throw new Error(`${ name } should ${ result.description }`);    // eslint-disable-line unicorn/prefer-type-error\n    }\n\n    return result.value;\n}\n",
+    "content": "import { and, Failure, Predicate } from './predicates/index.js';\n\n/**\n * @desc The `ensure` function verifies if the value meets the specified {Predicate}s.\n *\n * @example <caption>Basic usage</caption>\n * import { ensure, isDefined } from 'tiny-types'\n *\n * const username = 'jan-molak'\n * ensure('Username', username, isDefined());\n *\n * @example <caption>Ensuring validity of a domain object upon creation</caption>\n * import { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n *\n * class Age extends TinyType {\n *   constructor(public readonly value: number) {\n *     ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n *   }\n * }\n *\n * @example <caption>Narrowing the type of a value that might be missing</caption>\n * import { ensure, isNotBlank } from 'tiny-types'\n *\n * const baseApiUrl: string = ensure('baseApiUrl', process.env.BASE_API_URL, isNotBlank())\n *\n * @param {string} name - the name of the value to check.\n *      This name will be included in the error message should the check fail\n * @param {T} value - the argument to check\n * @param {...Array<Predicate<T>>} predicates - a list of predicates to check the value against\n * @returns {T} - if the original value passes all the predicates, it's returned from the function,\n *  typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n *  that passes {@link isNotBlank}\n */\nexport function ensure<T, G1 = unknown, G2 = unknown, G3 = unknown>(\n    name: string,\n    value: T,\n    ...predicates: [ Predicate<T, G1>?, Predicate<T, G2>?, Predicate<T, G3>?, ...Array<Predicate<T>> ]\n): T & G1 & G2 & G3 {\n    const result = and(...(predicates as Array<Predicate<T>>)).check(value);\n\n    if (result instanceof Failure) {\n        throw new Error(`${ name } should ${ result.description }`);    // eslint-disable-line unicorn/prefer-type-error\n    }\n\n    // the predicates guarantee what the narrower type says, once they've all passed\n    return result.value as T & G1 & G2 & G3;\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/ensure.ts",
     "access": "public",
@@ -958,13 +958,14 @@
     "description": "The `ensure` function verifies if the value meets the specified {Predicate}s.",
     "examples": [
       "<caption>Basic usage</caption>\nimport { ensure, isDefined } from 'tiny-types'\n\nconst username = 'jan-molak'\nensure('Username', username, isDefined());",
-      "<caption>Ensuring validity of a domain object upon creation</caption>\nimport { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n\nclass Age extends TinyType {\n  constructor(public readonly value: number) {\n    ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n  }\n}"
+      "<caption>Ensuring validity of a domain object upon creation</caption>\nimport { TinyType, ensure, isDefined, isInteger, isInRange } from 'tiny-types'\n\nclass Age extends TinyType {\n  constructor(public readonly value: number) {\n    ensure('Age', value, isDefined(), isInteger(), isInRange(0, 125));\n  }\n}",
+      "<caption>Narrowing the type of a value that might be missing</caption>\nimport { ensure, isNotBlank } from 'tiny-types'\n\nconst baseApiUrl: string = ensure('baseApiUrl', process.env.BASE_API_URL, isNotBlank())"
     ],
-    "lineNumber": 40,
+    "lineNumber": 45,
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{T} - if the original value passes all the predicates, it's returned from the function"
+        "tagValue": "{T} - if the original value passes all the predicates, it's returned from the function,\n typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n that passes {@link isNotBlank}"
       }
     ],
     "params": [
@@ -1005,7 +1006,7 @@
         "T"
       ],
       "spread": false,
-      "description": "if the original value passes all the predicates, it's returned from the function"
+      "description": "if the original value passes all the predicates, it's returned from the function,\n typed as narrowly as the first three predicates guarantee, such as `string` for a `string | undefined`\n that passes {@link isNotBlank}"
     }
   },
   {
@@ -3288,7 +3289,7 @@
     "__docId__": 151,
     "kind": "file",
     "name": "src/predicates/Predicate.ts",
-    "content": "/**\n * @access public\n */\nexport abstract class Result<T> {\n    constructor(public readonly value: T) {}\n}\n\n/**\n * @access public\n */\nexport class Success<T> extends Result<T> {}\n\n/**\n * @access public\n */\nexport class Failure<T> extends Result<T> {\n    constructor(value: T, public readonly description: string) {\n        super(value);\n    }\n}\n\n/**\n * @access public\n */\nexport type Condition<T> = (value: T) => boolean;\n\n/**\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @access public\n */\nexport abstract class Predicate<T> {\n\n    /**\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V>}\n     *\n     * @static\n     */\n    static to<V>(description: string, condition: Condition<V>): Predicate<V> {\n        return new SingleConditionPredicate<V>(description, condition);\n    }\n\n    abstract check(value: T): Result<T>;\n}\n\n/**\n * @access private\n */\nclass SingleConditionPredicate<T> extends Predicate<T> {\n    constructor(\n        private readonly description: string,\n        private readonly isMetBy: Condition<T>,\n    ) {\n        super();\n    }\n\n    /** @override */\n    check(value: T): Result<T> {\n        return this.isMetBy(value)\n            ? new Success(value)\n            : new Failure(value, this.description);\n    }\n}\n",
+    "content": "/**\n * @access public\n */\nexport abstract class Result<T> {\n    constructor(public readonly value: T) {}\n}\n\n/**\n * @access public\n */\nexport class Success<T> extends Result<T> {}\n\n/**\n * @access public\n */\nexport class Failure<T> extends Result<T> {\n    constructor(value: T, public readonly description: string) {\n        super(value);\n    }\n}\n\n/**\n * @access public\n */\nexport type Condition<T> = (value: T) => boolean;\n\n/**\n * @desc Describes a {@link Condition} that the `value` should meet.\n *\n * To define a custom predicate to be used with the {@link check} function\n * you can either extend the {@link Predicate}, or use the {@link Predicate.to} factory method.\n *\n * @example <caption>Assuming we'd like to create an isDefined() predicate:</caption>\n * ensure(`some value`, value, isDefined());\n *\n * @example <caption>We can either use the Predicate.to factory method:</caption>\n *\n * import { Predicate } from 'tiny-types';\n *\n * function isDefined<T>(): Predicate<T> {\n *     return Predicate.to(`be defined`, (value: T) =>\n *         ! (value === null || value === undefined),\n *     );\n * }\n *\n * @example <caption>or extend the Predicate itself</caption>\n *\n * import { Predicate, Result, Success, Failure } from 'tiny-types';\n *\n * function isDefined<T>() {\n *   return new IsDefined<T>();\n * }\n *\n * class IsDefined<T> extends Predicate<T> {\n *     check(value: T): Result<T> {\n *       return ! (value === null || value === undefined)\n *         ? new Success(value)\n *         : new Failure(value, `be defined`);\n *     }\n * }\n *\n * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n *\n * import { ensure, Predicate } from 'tiny-types';\n *\n * function isString(): Predicate<string, string> {\n *     return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n * }\n *\n * const name: string = ensure('name', process.env.NAME, isString());\n *\n * @access public\n */\nexport abstract class Predicate<T, Guaranteed = unknown> {\n\n    /**\n     * @desc Never set: carries the type that a value which meets this predicate is guaranteed to have,\n     * such as `string` for {@link isString}, for {@link ensure} to narrow the type of the value it returns.\n     * A predicate that doesn't say, as `unknown`, guarantees nothing about the type of the value.\n     */\n    declare readonly '~guaranteed'?: Guaranteed;\n\n    /**\n     * @desc A factory method instantiating a single-condition predicate.\n     * You can use it instead of extending the {Predicate} to save some keystrokes.\n     *\n     * @example\n     * Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));\n     *\n     * @param {string} description     - The description of the condition is used by {@link check} to generate the error\n     *                                   message. The description should be similar to`be defined`,\n     *                                   `be less than some value` for the error message to make sense.\n     * @param {Condition<V>} condition - a function that takes a value of type `V` and returns a boolean\n     *                                   indicating whether or not the condition is met. For example:\n     *                                   `(value: V) => !! value`\n     * @returns {Predicate<V, G>} - a predicate that guarantees the value is a `G`, if its return type says so\n     *\n     * @static\n     */\n    static to<V, G = unknown>(description: string, condition: Condition<V>): Predicate<V, G> {\n        return new SingleConditionPredicate<V, G>(description, condition);\n    }\n\n    abstract check(value: T): Result<T>;\n}\n\n/**\n * @access private\n */\nclass SingleConditionPredicate<T, Guaranteed> extends Predicate<T, Guaranteed> {\n    constructor(\n        private readonly description: string,\n        private readonly isMetBy: Condition<T>,\n    ) {\n        super();\n    }\n\n    /** @override */\n    check(value: T): Result<T> {\n        return this.isMetBy(value)\n            ? new Success(value)\n            : new Failure(value, this.description);\n    }\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/Predicate.ts",
     "access": "public",
@@ -3423,9 +3424,10 @@
     "examples": [
       "<caption>Assuming we'd like to create an isDefined() predicate:</caption>\nensure(`some value`, value, isDefined());",
       "<caption>We can either use the Predicate.to factory method:</caption>\n\nimport { Predicate } from 'tiny-types';\n\nfunction isDefined<T>(): Predicate<T> {\n    return Predicate.to(`be defined`, (value: T) =>\n        ! (value === null || value === undefined),\n    );\n}",
-      "<caption>or extend the Predicate itself</caption>\n\nimport { Predicate, Result, Success, Failure } from 'tiny-types';\n\nfunction isDefined<T>() {\n  return new IsDefined<T>();\n}\n\nclass IsDefined<T> extends Predicate<T> {\n    check(value: T): Result<T> {\n      return ! (value === null || value === undefined)\n        ? new Success(value)\n        : new Failure(value, `be defined`);\n    }\n}"
+      "<caption>or extend the Predicate itself</caption>\n\nimport { Predicate, Result, Success, Failure } from 'tiny-types';\n\nfunction isDefined<T>() {\n  return new IsDefined<T>();\n}\n\nclass IsDefined<T> extends Predicate<T> {\n    check(value: T): Result<T> {\n      return ! (value === null || value === undefined)\n        ? new Success(value)\n        : new Failure(value, `be defined`);\n    }\n}",
+      "<caption>A predicate that checks the type of the value can say what type it guarantees:</caption>\n\nimport { ensure, Predicate } from 'tiny-types';\n\nfunction isString(): Predicate<string, string> {\n    return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n}\n\nconst name: string = ensure('name', process.env.NAME, isString());"
     ],
-    "lineNumber": 84,
+    "lineNumber": 94,
     "interface": false
   },
   {
@@ -3442,11 +3444,11 @@
     "examples": [
       "Predicate.to(`be defined`, (value: T) => ! (value === null || value === undefined));"
     ],
-    "lineNumber": 114,
+    "lineNumber": 124,
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<V>}"
+        "tagValue": "{Predicate<V, G>} - a predicate that guarantees the value is a `G`, if its return type says so"
       }
     ],
     "params": [
@@ -3474,10 +3476,10 @@
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<V>"
+        "Predicate<V, G>"
       ],
       "spread": false,
-      "description": ""
+      "description": "a predicate that guarantees the value is a `G`, if its return type says so"
     }
   },
   {
@@ -3492,7 +3494,7 @@
     "importPath": "tiny-types/lib/predicates/Predicate",
     "importStyle": null,
     "description": "",
-    "lineNumber": 127,
+    "lineNumber": 137,
     "interface": false,
     "extends": [
       "Predicate"
@@ -3510,7 +3512,7 @@
     "longname": "src/predicates/Predicate.ts~SingleConditionPredicate#constructor",
     "access": "public",
     "description": null,
-    "lineNumber": 128,
+    "lineNumber": 138,
     "undocument": true
   },
   {
@@ -3522,7 +3524,7 @@
     "longname": "src/predicates/Predicate.ts~SingleConditionPredicate#description",
     "access": "public",
     "description": null,
-    "lineNumber": 130,
+    "lineNumber": 140,
     "undocument": true,
     "type": {
       "types": [
@@ -3539,7 +3541,7 @@
     "longname": "src/predicates/Predicate.ts~SingleConditionPredicate#isMetBy",
     "access": "public",
     "description": null,
-    "lineNumber": 131,
+    "lineNumber": 141,
     "undocument": true,
     "type": {
       "types": [
@@ -3558,7 +3560,7 @@
     "longname": "src/predicates/Predicate.ts~SingleConditionPredicate#check",
     "access": "public",
     "description": null,
-    "lineNumber": 144,
+    "lineNumber": 154,
     "override": true,
     "params": [
       {
@@ -3835,7 +3837,7 @@
     "__docId__": 177,
     "kind": "file",
     "name": "src/predicates/isArray.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is an {@link Array}.\n *\n * @example\n * import { ensure, isArray, TinyType, TinyTypeOf } from 'tiny-types';\n *\n * class Name extends TinyTypeOf<string>() {}\n *\n * class Names extends TinyType {\n *   constructor(public readonly values: Name[]) {\n *      super();\n *      ensure('Names', values, isArray());\n *   }\n * }\n *\n * @returns {Predicate<T[]>}\n */\nexport function isArray<T>(): Predicate<T[]> {\n    return Predicate.to(`be an array`, (value: T[]) => Array.isArray(value));\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is an {@link Array}.\n *\n * @example\n * import { ensure, isArray, TinyType, TinyTypeOf } from 'tiny-types';\n *\n * class Name extends TinyTypeOf<string>() {}\n *\n * class Names extends TinyType {\n *   constructor(public readonly values: Name[]) {\n *      super();\n *      ensure('Names', values, isArray());\n *   }\n * }\n *\n * @returns {Predicate<T[], T[]>}\n */\nexport function isArray<T>(): Predicate<T[], T[]> {\n    return Predicate.to(`be an array`, (value: T[]) => Array.isArray(value));\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isArray.ts",
     "access": "public",
@@ -3863,13 +3865,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<T[]>}"
+        "tagValue": "{Predicate<T[], T[]>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<T[]>"
+        "Predicate<T[], T[]>"
       ],
       "spread": false,
       "description": ""
@@ -3880,7 +3882,7 @@
     "__docId__": 179,
     "kind": "file",
     "name": "src/predicates/isBoolean.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean>}\n */\nexport function isBoolean(): Predicate<boolean> {\n    return Predicate.to(`be a boolean value`, (value: boolean) => typeof value === 'boolean');\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a {@link Boolean} value.\n *\n * @example\n * import { ensure, isBoolean, TinyType } from 'tiny-types';\n *\n * class MarketingOptIn extends TinyType {\n *     constructor(public readonly value: boolean) {\n *         ensure('MarketingOptIn', value, isBoolean());\n *     }\n * }\n *\n * @returns {Predicate<boolean, boolean>}\n */\nexport function isBoolean(): Predicate<boolean, boolean> {\n    return Predicate.to(`be a boolean value`, (value: boolean) => typeof value === 'boolean');\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isBoolean.ts",
     "access": "public",
@@ -3908,13 +3910,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<boolean>}"
+        "tagValue": "{Predicate<boolean, boolean>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<boolean>"
+        "Predicate<boolean, boolean>"
       ],
       "spread": false,
       "description": ""
@@ -3925,7 +3927,7 @@
     "__docId__": 181,
     "kind": "file",
     "name": "src/predicates/isDefined.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is defined as anything other than {@link null} or {@link undefined}.\n *\n * @example\n * import { ensure, isDefined, TinyType } from 'tiny-types';\n *\n * class Name extends TinyType {\n *     constructor(public readonly value: string) {\n *       ensure('Name', value, isDefined());\n *     }\n * }\n *\n * @returns {Predicate<T>}\n */\nexport function isDefined<T>(): Predicate<T> {\n    return Predicate.to(`be defined`, (value: T) =>\n        ! (value === null || value === undefined),\n    );\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is defined as anything other than {@link null} or {@link undefined}.\n *\n * @example\n * import { ensure, isDefined, TinyType } from 'tiny-types';\n *\n * class Name extends TinyType {\n *     constructor(public readonly value: string) {\n *       ensure('Name', value, isDefined());\n *     }\n * }\n *\n * @returns {Predicate<T, NonNullable<T>>}\n */\nexport function isDefined<T>(): Predicate<T, NonNullable<T>> {\n    return Predicate.to<T, NonNullable<T>>(`be defined`, (value: T) =>\n        ! (value === null || value === undefined),\n    );\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isDefined.ts",
     "access": "public",
@@ -3953,13 +3955,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<T>}"
+        "tagValue": "{Predicate<T, NonNullable<T>>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<T>"
+        "Predicate<T, NonNullable<T>>"
       ],
       "spread": false,
       "description": ""
@@ -4065,7 +4067,7 @@
     "__docId__": 186,
     "kind": "file",
     "name": "src/predicates/isFunction.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a {@link Function}.\n *\n * @example\n * import { ensure, isFunction, TinyType } from 'tiny-types';\n *\n * function myFunction(callback: (error?: Error) => void): void {\n *     ensure('callback', callback, isFunction());\n * }\n *\n * @returns {Predicate<Function>}\n */\nexport function isFunction(): Predicate<(...args: any[]) => any> {\n    return Predicate.to(`be a function`, (value: (...args: any[]) => any) =>\n        typeof value === 'function'\n    );\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a {@link Function}.\n *\n * @example\n * import { ensure, isFunction, TinyType } from 'tiny-types';\n *\n * function myFunction(callback: (error?: Error) => void): void {\n *     ensure('callback', callback, isFunction());\n * }\n *\n * @returns {Predicate<Function, Function>}\n */\nexport function isFunction(): Predicate<(...args: any[]) => any, (...args: any[]) => any> {\n    return Predicate.to(`be a function`, (value: (...args: any[]) => any) =>\n        typeof value === 'function'\n    );\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isFunction.ts",
     "access": "public",
@@ -4093,13 +4095,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<Function>}"
+        "tagValue": "{Predicate<Function, Function>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<Function>"
+        "Predicate<Function, Function>"
       ],
       "spread": false,
       "description": ""
@@ -4288,7 +4290,7 @@
     "__docId__": 194,
     "kind": "file",
     "name": "src/predicates/isInstanceOf.ts",
-    "content": "import { isTinyType, isTinyTypeOf } from '../TinyType.js';\nimport { Predicate } from './Predicate.js';\n\n/**\n * @desc Symbol used to brand instances for cross-module identification.\n * Uses Symbol.for() to ensure the same symbol is returned across ESM/CJS boundaries.\n */\nconst TYPE_BRAND_PREFIX = 'tiny-types/instance/';\n\n/**\n * @desc Ensures that the `value` is an instance of `type`.\n * This predicate handles the dual-package hazard where the same class loaded\n * from different module formats (ESM/CJS) creates distinct constructor functions.\n *\n * @example\n * import { ensure, isInstanceOf, TinyType } from 'tiny-types';\n *\n * class Birthday extends TinyType {\n *     constructor(public readonly value: Date) {\n *         ensure('Date', value, isInstanceOf(Date));\n *     }\n * }\n *\n * @param {Constructor<T>} type\n * @returns {Predicate<T>}\n */\nexport function isInstanceOf<T>(type: new (...args: any[]) => T): Predicate<T> {\n    return Predicate.to(`be instance of ${type.name}`, (value: T) => {\n        // First try native instanceof (works when same module format)\n        if (value instanceof type) {\n            return true;\n        }\n\n        // For TinyType subclasses, use the cross-module check\n        if (isTinyTypeSubclass(type) && isTinyType(value)) {\n            // Cast needed for abstract constructor compatibility\n            return isTinyTypeOf(value, type as any);\n        }\n\n        // For non-TinyType classes, fall back to brand-based check\n        return checkBrand(value, type);\n    });\n}\n\n/**\n * @desc Checks if a constructor is a TinyType subclass\n */\nfunction isTinyTypeSubclass(type: new (...args: any[]) => unknown): boolean {\n    let proto = type.prototype;\n    while (proto !== null) {\n        if (proto.constructor && proto.constructor.name === 'TinyType') {\n            return true;\n        }\n        proto = Object.getPrototypeOf(proto);\n    }\n    return false;\n}\n\n/**\n * @desc Checks if a value has been branded with the given type name.\n * This is a fallback for non-TinyType classes that may also suffer from\n * the dual-package hazard.\n */\nfunction checkBrand(value: unknown, type: new (...args: any[]) => unknown): boolean {\n    if (value === null || typeof value !== 'object') {\n        return false;\n    }\n\n    const brandSymbol = Symbol.for(`${TYPE_BRAND_PREFIX}${type.name}`);\n    return (value as any)[brandSymbol] === true;\n}\n",
+    "content": "import { isTinyType, isTinyTypeOf } from '../TinyType.js';\nimport { Predicate } from './Predicate.js';\n\n/**\n * @desc Symbol used to brand instances for cross-module identification.\n * Uses Symbol.for() to ensure the same symbol is returned across ESM/CJS boundaries.\n */\nconst TYPE_BRAND_PREFIX = 'tiny-types/instance/';\n\n/**\n * @desc Ensures that the `value` is an instance of `type`.\n * This predicate handles the dual-package hazard where the same class loaded\n * from different module formats (ESM/CJS) creates distinct constructor functions.\n *\n * @example\n * import { ensure, isInstanceOf, TinyType } from 'tiny-types';\n *\n * class Birthday extends TinyType {\n *     constructor(public readonly value: Date) {\n *         ensure('Date', value, isInstanceOf(Date));\n *     }\n * }\n *\n * @param {Constructor<T>} type\n * @returns {Predicate<T, T>}\n */\nexport function isInstanceOf<T>(type: new (...args: any[]) => T): Predicate<T, T> {\n    return Predicate.to(`be instance of ${type.name}`, (value: T) => {\n        // First try native instanceof (works when same module format)\n        if (value instanceof type) {\n            return true;\n        }\n\n        // For TinyType subclasses, use the cross-module check\n        if (isTinyTypeSubclass(type) && isTinyType(value)) {\n            // Cast needed for abstract constructor compatibility\n            return isTinyTypeOf(value, type as any);\n        }\n\n        // For non-TinyType classes, fall back to brand-based check\n        return checkBrand(value, type);\n    });\n}\n\n/**\n * @desc Checks if a constructor is a TinyType subclass\n */\nfunction isTinyTypeSubclass(type: new (...args: any[]) => unknown): boolean {\n    let proto = type.prototype;\n    while (proto !== null) {\n        if (proto.constructor && proto.constructor.name === 'TinyType') {\n            return true;\n        }\n        proto = Object.getPrototypeOf(proto);\n    }\n    return false;\n}\n\n/**\n * @desc Checks if a value has been branded with the given type name.\n * This is a fallback for non-TinyType classes that may also suffer from\n * the dual-package hazard.\n */\nfunction checkBrand(value: unknown, type: new (...args: any[]) => unknown): boolean {\n    if (value === null || typeof value !== 'object') {\n        return false;\n    }\n\n    const brandSymbol = Symbol.for(`${TYPE_BRAND_PREFIX}${type.name}`);\n    return (value as any)[brandSymbol] === true;\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isInstanceOf.ts",
     "access": "public",
@@ -4336,7 +4338,7 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<T>}"
+        "tagValue": "{Predicate<T, T>}"
       }
     ],
     "params": [
@@ -4354,7 +4356,7 @@
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<T>"
+        "Predicate<T, T>"
       ],
       "spread": false,
       "description": ""
@@ -4430,7 +4432,7 @@
     "__docId__": 199,
     "kind": "file",
     "name": "src/predicates/isInteger.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is an integer {@link Number}.\n *\n * @example\n * import { ensure, isInteger, TinyType } from 'tiny-types';\n *\n * class AgeInYears extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Age in years', value, isInteger());\n *     }\n * }\n *\n * @returns {Predicate<number>}\n */\nexport function isInteger(): Predicate<number> {\n    return Predicate.to(`be an integer`, (value: number) =>\n        typeof value === 'number' &&\n        Number.isFinite(value) &&\n        Math.floor(value) === value,\n    );\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is an integer {@link Number}.\n *\n * @example\n * import { ensure, isInteger, TinyType } from 'tiny-types';\n *\n * class AgeInYears extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Age in years', value, isInteger());\n *     }\n * }\n *\n * @returns {Predicate<number, number>}\n */\nexport function isInteger(): Predicate<number, number> {\n    return Predicate.to(`be an integer`, (value: number) =>\n        typeof value === 'number' &&\n        Number.isFinite(value) &&\n        Math.floor(value) === value,\n    );\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isInteger.ts",
     "access": "public",
@@ -4458,13 +4460,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<number>}"
+        "tagValue": "{Predicate<number, number>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<number>"
+        "Predicate<number, number>"
       ],
       "spread": false,
       "description": ""
@@ -4587,7 +4589,7 @@
     "__docId__": 205,
     "kind": "file",
     "name": "src/predicates/isNotBlank.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc\n *  Ensures that the `value` is not an empty string.\n *\n * @example\n * import { ensure, isString, TinyType } from 'tiny-types';\n *\n * class FirstName extends TinyType {\n *     constructor(public readonly value: string) {\n *         ensure('FirstName', value, isNotBlank());\n *     }\n * }\n *\n * @returns {Predicate<string>}\n */\nexport function isNotBlank(): Predicate<string> {\n    return Predicate.to(`not be blank`, (value: string) => typeof value === 'string' && value !== '');\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc\n *  Ensures that the `value` is not an empty string.\n *\n * @example\n * import { ensure, isString, TinyType } from 'tiny-types';\n *\n * class FirstName extends TinyType {\n *     constructor(public readonly value: string) {\n *         ensure('FirstName', value, isNotBlank());\n *     }\n * }\n *\n * @returns {Predicate<string, string>}\n */\nexport function isNotBlank(): Predicate<string, string> {\n    return Predicate.to(`not be blank`, (value: string) => typeof value === 'string' && value !== '');\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isNotBlank.ts",
     "access": "public",
@@ -4615,13 +4617,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<string>}"
+        "tagValue": "{Predicate<string, string>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<string>"
+        "Predicate<string, string>"
       ],
       "spread": false,
       "description": ""
@@ -4632,7 +4634,7 @@
     "__docId__": 207,
     "kind": "file",
     "name": "src/predicates/isNumber.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a {@link Number}.\n *\n * @example\n * import { ensure, isNumber, TinyType } from 'tiny-types';\n *\n * class Percentage extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Percentage', value, isNumber());\n *     }\n * }\n *\n * @returns {Predicate<number>}\n */\nexport function isNumber(): Predicate<number> {\n    return Predicate.to(`be a number`, (value: number) => typeof value === 'number');\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a {@link Number}.\n *\n * @example\n * import { ensure, isNumber, TinyType } from 'tiny-types';\n *\n * class Percentage extends TinyType {\n *     constructor(public readonly value: number) {\n *         ensure('Percentage', value, isNumber());\n *     }\n * }\n *\n * @returns {Predicate<number, number>}\n */\nexport function isNumber(): Predicate<number, number> {\n    return Predicate.to(`be a number`, (value: number) => typeof value === 'number');\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isNumber.ts",
     "access": "public",
@@ -4660,13 +4662,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<number>}"
+        "tagValue": "{Predicate<number, number>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<number>"
+        "Predicate<number, number>"
       ],
       "spread": false,
       "description": ""
@@ -4733,7 +4735,7 @@
     "__docId__": 211,
     "kind": "file",
     "name": "src/predicates/isPlainObject.ts",
-    "content": "import { isRecord } from '../objects/index.js';\nimport { Predicate } from './Predicate.js';\n\n/**\n * @desc\n *  Ensures that the `value` is a plain {@link Object}.\n *  Based on Jon Schlinkert's implementation.\n *\n * @see https://github.com/jonschlinkert/is-plain-object\n *\n * @example\n *  import { ensure, isPlainObject } from 'tiny-types';\n *\n *  ensure('plain object', {}, isPlainObject());\n *\n * @returns {Predicate<string>}\n */\nexport function isPlainObject<T extends object = object>(): Predicate<T> {\n    return Predicate.to(`be a plain object`, (value: T) => isRecord(value));\n}\n",
+    "content": "import { isRecord } from '../objects/index.js';\nimport { Predicate } from './Predicate.js';\n\n/**\n * @desc\n *  Ensures that the `value` is a plain {@link Object}.\n *  Based on Jon Schlinkert's implementation.\n *\n * @see https://github.com/jonschlinkert/is-plain-object\n *\n * @example\n *  import { ensure, isPlainObject } from 'tiny-types';\n *\n *  ensure('plain object', {}, isPlainObject());\n *\n * @returns {Predicate<T, T>}\n */\nexport function isPlainObject<T extends object = object>(): Predicate<T, T> {\n    return Predicate.to(`be a plain object`, (value: T) => isRecord(value));\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isPlainObject.ts",
     "access": "public",
@@ -4764,13 +4766,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<string>}"
+        "tagValue": "{Predicate<T, T>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<string>"
+        "Predicate<T, T>"
       ],
       "spread": false,
       "description": ""
@@ -4781,7 +4783,7 @@
     "__docId__": 213,
     "kind": "file",
     "name": "src/predicates/isString.ts",
-    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a  {@link String}.\n *\n * @example\n * import { ensure, isString, TinyType } from 'tiny-types';\n *\n * class FirstName extends TinyType {\n *     constructor(public readonly value: string) {\n *         ensure('FirstName', value, isString());\n *     }\n * }\n *\n * @returns {Predicate<string>}\n */\nexport function isString(): Predicate<string> {\n    return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n}\n",
+    "content": "import { Predicate } from './Predicate.js';\n\n/**\n * @desc Ensures that the `value` is a  {@link String}.\n *\n * @example\n * import { ensure, isString, TinyType } from 'tiny-types';\n *\n * class FirstName extends TinyType {\n *     constructor(public readonly value: string) {\n *         ensure('FirstName', value, isString());\n *     }\n * }\n *\n * @returns {Predicate<string, string>}\n */\nexport function isString(): Predicate<string, string> {\n    return Predicate.to(`be a string`, (value: string) => typeof value === 'string');\n}\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/predicates/isString.ts",
     "access": "public",
@@ -4809,13 +4811,13 @@
     "unknown": [
       {
         "tagName": "@returns",
-        "tagValue": "{Predicate<string>}"
+        "tagValue": "{Predicate<string, string>}"
       }
     ],
     "return": {
       "nullable": null,
       "types": [
-        "Predicate<string>"
+        "Predicate<string, string>"
       ],
       "spread": false,
       "description": ""
@@ -5322,7 +5324,7 @@
   },
   {
     "kind": "packageJSON",
-    "content": "{\n  \"name\": \"tiny-types\",\n  \"version\": \"0.0.0-development\",\n  \"description\": \"A tiny library that brings Tiny Types to JavaScript and TypeScript\",\n  \"type\": \"module\",\n  \"main\": \"lib/index.js\",\n  \"module\": \"./esm/index.js\",\n  \"typings\": \"lib/index.d.ts\",\n  \"typesVersions\": {\n    \"*\": {\n      \"objects\": [\"lib/objects/index.d.ts\"]\n    }\n  },\n  \"exports\": {\n    \".\": [\n      {\n        \"types\": \"./lib/index.d.ts\",\n        \"import\": \"./esm/index.js\",\n        \"require\": \"./lib/index.js\"\n      },\n      \"./lib/index.js\"\n    ],\n    \"./objects\": [\n      {\n        \"types\": \"./lib/objects/index.d.ts\",\n        \"import\": \"./esm/objects/index.js\",\n        \"require\": \"./lib/objects/index.js\"\n      },\n      \"./lib/objects/index.js\"\n    ],\n    \"./lib/*\": \"./lib/*\",\n    \"./esm/*\": \"./esm/*\",\n    \"./package.json\": \"./package.json\"\n  },\n  \"scripts\": {\n    \"clean\": \"rimraf docs lib esm reports\",\n    \"lint\": \"eslint .\",\n    \"lint:fix\": \"npm run lint -- --fix\",\n    \"test\": \"node --import tsx node_modules/vitest/vitest.mjs run\",\n    \"test:coverage\": \"node --import tsx node_modules/vitest/vitest.mjs run --coverage\",\n    \"compile\": \"npm run compile:clean && npm run compile:esm && npm run compile:cjs && npm run compile:cjs-package\",\n    \"compile:clean\": \"rimraf lib esm\",\n    \"compile:esm\": \"tsc --project tsconfig-esm.build.json\",\n    \"compile:cjs\": \"tsc --project tsconfig-cjs.build.json\",\n    \"compile:cjs-package\": \"node -e \\\"require('fs').writeFileSync('lib/package.json', '{ \\\\\\\"type\\\\\\\": \\\\\\\"commonjs\\\\\\\" }')\\\"\",\n    \"verify\": \"npm run clean && npm run lint && npm run test && npm run compile\",\n    \"doc\": \"esdoc\",\n    \"commit\": \"git-cz\",\n    \"semantic-release\": \"semantic-release\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/jan-molak/tiny-types.git\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\",\n    \"provenance\": true\n  },\n  \"keywords\": [\n    \"design\",\n    \"patterns\",\n    \"value\",\n    \"objects\",\n    \"tiny\",\n    \"types\",\n    \"ddd\",\n    \"domain-driven\",\n    \"design\"\n  ],\n  \"author\": \"Jan Molak <jan.molak@smartcodeltd.co.uk>\",\n  \"license\": \"Apache-2.0\",\n  \"bugs\": {\n    \"url\": \"https://github.com/jan-molak/tiny-types/issues\"\n  },\n  \"homepage\": \"https://jan-molak.github.io/tiny-types/\",\n  \"engines\": {\n    \"node\": \"^22 || ^24 || ^26\"\n  },\n  \"devDependencies\": {\n    \"@eslint/js\": \"10.0.1\",\n    \"@stylistic/eslint-plugin\": \"6.1.2\",\n    \"@types/node\": \"22.20.8\",\n    \"@vitest/coverage-v8\": \"5.1.2\",\n    \"cheerio\": \"1.2.0\",\n    \"commitizen\": \"6.1.1\",\n    \"cz-conventional-changelog\": \"6.1.3\",\n    \"esdoc\": \"1.1.0\",\n    \"esdoc-importpath-plugin\": \"1.0.2\",\n    \"esdoc-inject-style-plugin\": \"1.0.0\",\n    \"esdoc-standard-plugin\": \"1.0.0\",\n    \"esdoc-typescript-plugin\": \"1.0.1\",\n    \"eslint\": \"10.17.0\",\n    \"eslint-plugin-simple-import-sort\": \"14.0.0\",\n    \"eslint-plugin-unicorn\": \"81.0.2\",\n    \"eslint-plugin-unused-imports\": \"4.4.1\",\n    \"rimraf\": \"6.1.7\",\n    \"semantic-release\": \"26.0.2\",\n    \"tsx\": \"^4.19.2\",\n    \"typescript\": \"5.9.3\",\n    \"typescript-eslint\": \"8.79.0\",\n    \"vitest\": \"5.1.2\"\n  },\n  \"config\": {\n    \"commitizen\": {\n      \"path\": \"./node_modules/cz-conventional-changelog\"\n    }\n  }\n}\n",
+    "content": "{\n  \"name\": \"tiny-types\",\n  \"version\": \"0.0.0-development\",\n  \"description\": \"A tiny library that brings Tiny Types to JavaScript and TypeScript\",\n  \"type\": \"module\",\n  \"main\": \"lib/index.js\",\n  \"module\": \"./esm/index.js\",\n  \"typings\": \"lib/index.d.ts\",\n  \"typesVersions\": {\n    \"*\": {\n      \"objects\": [\"lib/objects/index.d.ts\"]\n    }\n  },\n  \"exports\": {\n    \".\": [\n      {\n        \"types\": \"./lib/index.d.ts\",\n        \"import\": \"./esm/index.js\",\n        \"require\": \"./lib/index.js\"\n      },\n      \"./lib/index.js\"\n    ],\n    \"./objects\": [\n      {\n        \"types\": \"./lib/objects/index.d.ts\",\n        \"import\": \"./esm/objects/index.js\",\n        \"require\": \"./lib/objects/index.js\"\n      },\n      \"./lib/objects/index.js\"\n    ],\n    \"./lib/*\": \"./lib/*\",\n    \"./esm/*\": \"./esm/*\",\n    \"./package.json\": \"./package.json\"\n  },\n  \"scripts\": {\n    \"clean\": \"rimraf docs lib esm reports\",\n    \"lint\": \"eslint .\",\n    \"lint:fix\": \"npm run lint -- --fix\",\n    \"test\": \"node --import tsx node_modules/vitest/vitest.mjs run\",\n    \"test:coverage\": \"node --import tsx node_modules/vitest/vitest.mjs run --coverage\",\n    \"test:types\": \"tsc --project tsconfig.spec-types.json\",\n    \"compile\": \"npm run compile:clean && npm run compile:esm && npm run compile:cjs && npm run compile:cjs-package\",\n    \"compile:clean\": \"rimraf lib esm\",\n    \"compile:esm\": \"tsc --project tsconfig-esm.build.json\",\n    \"compile:cjs\": \"tsc --project tsconfig-cjs.build.json\",\n    \"compile:cjs-package\": \"node -e \\\"require('fs').writeFileSync('lib/package.json', '{ \\\\\\\"type\\\\\\\": \\\\\\\"commonjs\\\\\\\" }')\\\"\",\n    \"verify\": \"npm run clean && npm run lint && npm run test && npm run compile\",\n    \"doc\": \"esdoc\",\n    \"commit\": \"git-cz\",\n    \"semantic-release\": \"semantic-release\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/jan-molak/tiny-types.git\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\",\n    \"provenance\": true\n  },\n  \"keywords\": [\n    \"design\",\n    \"patterns\",\n    \"value\",\n    \"objects\",\n    \"tiny\",\n    \"types\",\n    \"ddd\",\n    \"domain-driven\",\n    \"design\"\n  ],\n  \"author\": \"Jan Molak <jan.molak@smartcodeltd.co.uk>\",\n  \"license\": \"Apache-2.0\",\n  \"bugs\": {\n    \"url\": \"https://github.com/jan-molak/tiny-types/issues\"\n  },\n  \"homepage\": \"https://jan-molak.github.io/tiny-types/\",\n  \"engines\": {\n    \"node\": \"^22 || ^24 || ^26\"\n  },\n  \"devDependencies\": {\n    \"@eslint/js\": \"10.0.1\",\n    \"@stylistic/eslint-plugin\": \"6.1.2\",\n    \"@types/node\": \"22.20.8\",\n    \"@vitest/coverage-v8\": \"5.1.2\",\n    \"cheerio\": \"1.2.0\",\n    \"commitizen\": \"6.1.1\",\n    \"cz-conventional-changelog\": \"6.1.3\",\n    \"esdoc\": \"1.1.0\",\n    \"esdoc-importpath-plugin\": \"1.0.2\",\n    \"esdoc-inject-style-plugin\": \"1.0.0\",\n    \"esdoc-standard-plugin\": \"1.0.0\",\n    \"esdoc-typescript-plugin\": \"1.0.1\",\n    \"eslint\": \"10.17.0\",\n    \"eslint-plugin-simple-import-sort\": \"14.0.0\",\n    \"eslint-plugin-unicorn\": \"81.0.2\",\n    \"eslint-plugin-unused-imports\": \"4.4.1\",\n    \"rimraf\": \"6.1.7\",\n    \"semantic-release\": \"26.0.2\",\n    \"tsx\": \"^4.19.2\",\n    \"typescript\": \"5.9.3\",\n    \"typescript-eslint\": \"8.79.0\",\n    \"vitest\": \"5.1.2\"\n  },\n  \"config\": {\n    \"commitizen\": {\n      \"path\": \"./node_modules/cz-conventional-changelog\"\n    }\n  }\n}\n",
     "longname": "/home/runner/work/tiny-types/tiny-types/package.json",
     "name": "package.json",
     "static": true,

@@ -91,9 +91,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  *   }
  * }
  *
- * @returns {Predicate&lt;T[]&gt;}
+ * @returns {Predicate&lt;T[], T[]&gt;}
  */
-export function isArray&lt;T&gt;(): Predicate&lt;T[]&gt; {
+export function isArray&lt;T&gt;(): Predicate&lt;T[], T[]&gt; {
     return Predicate.to(`be an array`, (value: T[]) =&gt; Array.isArray(value));
 }
 </code></pre>

@@ -88,9 +88,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  *     }
  * }
  *
- * @returns {Predicate&lt;number&gt;}
+ * @returns {Predicate&lt;number, number&gt;}
  */
-export function isNumber(): Predicate&lt;number&gt; {
+export function isNumber(): Predicate&lt;number, number&gt; {
     return Predicate.to(`be a number`, (value: number) =&gt; typeof value === &apos;number&apos;);
 }
 </code></pre>

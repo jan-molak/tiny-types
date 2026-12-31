@@ -88,10 +88,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  *     }
  * }
  *
- * @returns {Predicate&lt;T&gt;}
+ * @returns {Predicate&lt;T, NonNullable&lt;T&gt;&gt;}
  */
-export function isDefined&lt;T&gt;(): Predicate&lt;T&gt; {
-    return Predicate.to(`be defined`, (value: T) =&gt;
+export function isDefined&lt;T&gt;(): Predicate&lt;T, NonNullable&lt;T&gt;&gt; {
+    return Predicate.to&lt;T, NonNullable&lt;T&gt;&gt;(`be defined`, (value: T) =&gt;
         ! (value === null || value === undefined),
     );
 }
