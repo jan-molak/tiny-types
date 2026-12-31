@@ -59,8 +59,7 @@ export type Condition<T> = (value: T) => boolean;
  *     }
  * }
  *
- * @example <caption>A predicate that checks the type of the value can say what it guarantees,
- *  so that {@link ensure} narrows the type of the value it returns:</caption>
+ * @example <caption>A predicate that checks the type of the value can say what type it guarantees:</caption>
  *
  * import { ensure, Predicate } from 'tiny-types';
  *
