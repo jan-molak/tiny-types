@@ -13,8 +13,8 @@ import { Predicate } from './Predicate.js';
  *     }
  * }
  *
- * @returns {Predicate<string>}
+ * @returns {Predicate<string, string>}
  */
-export function isNotBlank(): Predicate<string> {
+export function isNotBlank(): Predicate<string, string> {
     return Predicate.to(`not be blank`, (value: string) => typeof value === 'string' && value !== '');
 }

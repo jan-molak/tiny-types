@@ -12,10 +12,10 @@ import { Predicate } from './Predicate.js';
  *     }
  * }
  *
- * @returns {Predicate<T>}
+ * @returns {Predicate<T, NonNullable<T>>}
  */
-export function isDefined<T>(): Predicate<T> {
-    return Predicate.to(`be defined`, (value: T) =>
+export function isDefined<T>(): Predicate<T, NonNullable<T>> {
+    return Predicate.to<T, NonNullable<T>>(`be defined`, (value: T) =>
         ! (value === null || value === undefined),
     );
 }

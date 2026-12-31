@@ -12,8 +12,8 @@ import { Predicate } from './Predicate.js';
  *     }
  * }
  *
- * @returns {Predicate<number>}
+ * @returns {Predicate<number, number>}
  */
-export function isNumber(): Predicate<number> {
+export function isNumber(): Predicate<number, number> {
     return Predicate.to(`be a number`, (value: number) => typeof value === 'number');
 }

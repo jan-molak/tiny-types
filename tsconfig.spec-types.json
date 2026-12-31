@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "spec/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -10,9 +10,9 @@ import { Predicate } from './Predicate.js';
  *     ensure('callback', callback, isFunction());
  * }
  *
- * @returns {Predicate<Function>}
+ * @returns {Predicate<Function, Function>}
  */
-export function isFunction(): Predicate<(...args: any[]) => any> {
+export function isFunction(): Predicate<(...args: any[]) => any, (...args: any[]) => any> {
     return Predicate.to(`be a function`, (value: (...args: any[]) => any) =>
         typeof value === 'function'
     );
