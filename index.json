@@ -5285,7 +5285,7 @@
     "__docId__": 235,
     "kind": "file",
     "name": "src/types/json.ts",
-    "content": "export type Null = null;\nexport type NonNullJSONPrimitive = string | number | boolean;\nexport type JSONPrimitive = NonNullJSONPrimitive | Null;\nexport interface JSONObject {\n    [_: string]: JSONPrimitive | JSONObject | JSONArray;\n}\nexport interface JSONArray extends Array<JSONValue> {}          // eslint-disable-line @typescript-eslint/no-empty-object-type\nexport type JSONValue = JSONPrimitive | JSONObject | JSONArray;\n",
+    "content": "export type Null = null;\nexport type NonNullJSONPrimitive = string | number | boolean;\nexport type JSONPrimitive = NonNullJSONPrimitive | Null;\n/**\n * A property of a JSON object may be `undefined`, which `JSON.stringify` leaves out,\n * so that an interface with optional properties can extend it under `strictNullChecks`.\n */\nexport interface JSONObject {\n    [_: string]: JSONPrimitive | JSONObject | JSONArray | undefined;\n}\nexport interface JSONArray extends Array<JSONValue> {}          // eslint-disable-line @typescript-eslint/no-empty-object-type\nexport type JSONValue = JSONPrimitive | JSONObject | JSONArray;\n",
     "static": true,
     "longname": "/home/runner/work/tiny-types/tiny-types/src/types/json.ts",
     "access": "public",
